@@ -1,0 +1,19 @@
+# Scanner images pinned by digest (resolved 2026-12-26) and verified tool
+# versions (from `semgrep --version` / `trivy --version` inside the images).
+# Update only together with lab/images.lock and re-captured fixtures.
+version: 1
+scanners:
+  semgrep:
+    image: semgrep/semgrep@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40
+    tool_version: "1.189.0"
+    profile: default
+    timeout_seconds: 300
+    # Single vendored rules file so check_id values stay identical to rule ids.
+    rules_file: python-dangerous.yaml
+  trivy:
+    image: aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+    tool_version: "0.77.0"
+    profile: default
+    timeout_seconds: 300
+    # Offline DB directory (relative to the repository root / data_dir).
+    cache_subdir: trivy-cache

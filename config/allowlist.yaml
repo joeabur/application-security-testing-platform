@@ -1,0 +1,46 @@
+# Approved lab targets only. Deny by default.
+# Hosts are resolved by the egress proxy; every resolved IP must be inside the
+# target's lab_cidrs. The egress proxy is the only network path from scanners.
+version: 1
+targets:
+  - id: lab-juice-shop
+    scheme: http
+    host: juice-shop
+    port: 3000
+    allowed_path_prefixes: ["/"]
+    allowed_methods: [GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS]
+    rate_limit:
+      requests_per_second: 20
+      burst: 40
+    lab_cidrs: ["172.30.0.0/24"]
+
+  - id: lab-crapi
+    scheme: http
+    host: crapi-web
+    port: 80
+    allowed_path_prefixes: ["/"]
+    allowed_methods: [GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS]
+    rate_limit:
+      requests_per_second: 20
+      burst: 40
+    lab_cidrs: ["172.30.0.0/24"]
+
+  # Owned fixture target used only by the scope-bypass lab tests (redirect and
+  # rate-limit probes). It exists only inside the lab compose network.
+  - id: lab-scope-fixture
+    scheme: http
+    host: test-target
+    port: 8000
+    allowed_path_prefixes:
+      - /ok
+      - /redirect
+      - /redirect-to-target-port
+      - /redirect-to-metadata
+      - /redirect-to-localhost
+      - /redirect-to-ip-encoding
+      - /echo
+    allowed_methods: [GET, POST]
+    rate_limit:
+      requests_per_second: 2
+      burst: 5
+    lab_cidrs: ["172.30.0.0/24"]

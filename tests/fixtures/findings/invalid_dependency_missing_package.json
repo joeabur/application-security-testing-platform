@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "id": "01900000-0000-7000-8000-000000000001",
+  "fingerprint": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+  "title": "python-subprocess-shell-true",
+  "description": "subprocess is called with shell=True.",
+  "severity": "high",
+  "confidence": "high",
+  "cwe": [
+    78
+  ],
+  "owasp": [
+    {
+      "framework": "owasp-top10-2025",
+      "id": "A05",
+      "name": "Injection"
+    }
+  ],
+  "cvss": null,
+  "target": {
+    "target_id": "lab-juice-shop",
+    "scheme": "http",
+    "host": "juice-shop",
+    "port": 3000
+  },
+  "location": {
+    "kind": "dependency"
+  },
+  "evidence": {},
+  "remediation": null,
+  "references": [
+    "https://cwe.mitre.org/data/definitions/78.html"
+  ],
+  "sources": [
+    {
+      "tool": "semgrep",
+      "tool_version": "1.189.0",
+      "rule_id": "python-subprocess-shell-true",
+      "scan_run_id": "01900000-0000-7000-8000-000000000002",
+      "finding_id": "01900000-0000-7000-8000-000000000001"
+    }
+  ],
+  "created_at": "2026-12-26T08:00:00Z"
+}

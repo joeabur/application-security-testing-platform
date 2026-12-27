@@ -1,0 +1,29 @@
+# Vendored, reviewed rules used for offline scans (no registry access at job time).
+rules:
+  - id: python-subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: >-
+      subprocess is called with shell=True. Arguments that contain untrusted
+      input can be interpreted by the shell (command injection, CWE-78).
+    metadata:
+      cwe: ["CWE-78: Improper Neutralization of Special Elements used in an OS Command"]
+      references:
+        - https://cwe.mitre.org/data/definitions/78.html
+    patterns:
+      - pattern: subprocess.$FUNC(..., shell=True, ...)
+      - pattern-not: subprocess.$FUNC("...", shell=True, ...)
+
+  - id: python-eval-untrusted
+    languages: [python]
+    severity: WARNING
+    message: >-
+      eval() evaluates a dynamic expression as Python code. Untrusted input
+      leads to arbitrary code execution (CWE-95).
+    metadata:
+      cwe: ["CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code"]
+      references:
+        - https://cwe.mitre.org/data/definitions/95.html
+    patterns:
+      - pattern: eval($X)
+      - pattern-not: eval("...")

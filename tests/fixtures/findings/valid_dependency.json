@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "id": "01900000-0000-7000-8000-000000000003",
+  "fingerprint": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+  "title": "CVE-2019-14234 in django",
+  "description": "subprocess is called with shell=True.",
+  "severity": "high",
+  "confidence": "high",
+  "cwe": [
+    78
+  ],
+  "owasp": [
+    {
+      "framework": "owasp-top10-2025",
+      "id": "A05",
+      "name": "Injection"
+    }
+  ],
+  "cvss": {
+    "version": "3.x",
+    "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "base_score": 9.8
+  },
+  "target": {
+    "target_id": "lab-juice-shop",
+    "scheme": "http",
+    "host": "juice-shop",
+    "port": 3000
+  },
+  "location": {
+    "kind": "dependency",
+    "file_path": "requirements.txt",
+    "package": {
+      "ecosystem": "pip",
+      "name": "django",
+      "version": "2.2.0",
+      "fixed_version": "2.2.4"
+    }
+  },
+  "evidence": {},
+  "remediation": null,
+  "references": [
+    "https://cwe.mitre.org/data/definitions/78.html"
+  ],
+  "sources": [
+    {
+      "tool": "trivy",
+      "tool_version": "0.77.0",
+      "rule_id": "CVE-2019-14234",
+      "scan_run_id": "01900000-0000-7000-8000-000000000004",
+      "finding_id": "01900000-0000-7000-8000-000000000003"
+    }
+  ],
+  "created_at": "2026-12-26T08:00:00Z"
+}

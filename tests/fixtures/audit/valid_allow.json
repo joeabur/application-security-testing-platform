@@ -1,0 +1,15 @@
+{
+  "seq": 1,
+  "timestamp": "2026-12-26T08:00:00.123456+00:00",
+  "actor": "token:0123456789abcdef",
+  "event_type": "auth.success",
+  "target_id": null,
+  "decision": "allow",
+  "reason": null,
+  "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "details": {
+    "scope": "jobs:read"
+  },
+  "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "entry_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

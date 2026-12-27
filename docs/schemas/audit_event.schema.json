@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/appsec-platform/audit_event.schema.json",
+  "title": "AuditEvent",
+  "description": "One entry of the append-only hash-chained platform audit log.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "seq",
+    "timestamp",
+    "actor",
+    "event_type",
+    "target_id",
+    "decision",
+    "reason",
+    "request_hash",
+    "details",
+    "prev_hash",
+    "entry_hash"
+  ],
+  "properties": {
+    "seq": { "type": "integer", "minimum": 1 },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "actor": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "event_type": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "target_id": { "type": ["string", "null"], "maxLength": 64 },
+    "decision": { "type": ["string", "null"], "maxLength": 20 },
+    "reason": { "type": ["string", "null"] },
+    "request_hash": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "details": { "type": "object" },
+    "prev_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "entry_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

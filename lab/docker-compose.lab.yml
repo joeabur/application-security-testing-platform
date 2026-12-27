@@ -1,0 +1,419 @@
+# Isolated lab: OWASP Juice Shop, OWASP crAPI, an owned scope-bypass fixture
+# target and the allowlisting egress proxy.
+#
+# Networks:
+#   scan-net (internal, no gateway) : scanners + proxy's scan-facing interface
+#   lab-net  (internal, no gateway) : lab targets + proxy's lab-facing interface
+#
+# Images are pinned by digest (resolved 2026-12-26). The crAPI chatbot and
+# chromadb services are intentionally omitted; no LLM API keys are set.
+name: appsec-lab
+
+networks:
+  scan-net:
+    name: appsec-scan-net
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.31.0.0/24
+  lab-net:
+    name: appsec-lab-net
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+  # Docker does not publish ports for containers that are only attached to
+  # internal networks. Loopback-only UI forwarders (socat, controlled by us)
+  # join edge-net + lab-net; lab targets themselves stay on lab-net only.
+  edge-net:
+    name: appsec-edge-net
+
+volumes:
+  postgresql-data:
+  mongodb-data:
+
+services:
+  egress-proxy:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: appsec-platform:local
+    container_name: appsec-egress-proxy
+    command:
+      - python
+      - -m
+      - appsec_platform.proxy
+      - --allowlist
+      - /config/allowlist.yaml
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --audit-log
+      - /var/log/appsec/proxy-audit.jsonl
+    networks:
+      scan-net:
+        ipv4_address: 172.31.0.10
+      lab-net:
+        ipv4_address: 172.30.0.10
+    volumes:
+      - ../config/allowlist.yaml:/config/allowlist.yaml:ro
+      - ../data/proxy-audit:/var/log/appsec
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import socket; s=socket.create_connection(('127.0.0.1', 8080), 2); s.close()"
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  test-target:
+    image: python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+    container_name: appsec-scope-fixture
+    command: ["python", "/app/target_server.py"]
+    user: "1000:1000"
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    networks:
+      lab-net:
+        ipv4_address: 172.30.0.20
+    volumes:
+      - ../tests/lab/target_server.py:/app/target_server.py:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ok', timeout=2)"
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Loopback-only access to the Juice Shop UI for the operator.
+  ui-juice-shop:
+    image: alpine/socat@sha256:c20bdf9720e300a0bf4995b28f795e45ff76ad1ad154a659e8e5f4e8e91e9ef6
+    container_name: appsec-ui-juice-shop
+    command: ["TCP-LISTEN:3000,fork,reuseaddr", "TCP:juice-shop:3000"]
+    networks:
+      - lab-net
+      - edge-net
+    ports:
+      - "127.0.0.1:3000:3000"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    depends_on:
+      juice-shop:
+        condition: service_started
+
+  juice-shop:
+    image: bkimminich/juice-shop@sha256:c8288fd89be5f223479806211603c3de10c62fc650bba101772f2aef5abeef0d
+    container_name: lab-juice-shop
+    networks:
+      lab-net:
+        ipv4_address: 172.30.0.30
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          memory: 700M
+
+  # Loopback-only access to the crAPI web UI (profile: crapi).
+  ui-crapi-web:
+    image: alpine/socat@sha256:c20bdf9720e300a0bf4995b28f795e45ff76ad1ad154a659e8e5f4e8e91e9ef6
+    container_name: appsec-ui-crapi-web
+    profiles: ["crapi"]
+    command: ["TCP-LISTEN:8888,fork,reuseaddr", "TCP:crapi-web:80"]
+    networks:
+      - lab-net
+      - edge-net
+    ports:
+      - "127.0.0.1:8888:8888"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    depends_on:
+      crapi-web:
+        condition: service_healthy
+
+  # ------------------------------------------------------------------ crAPI
+  # Adapted from OWASP/crAPI deploy/docker/docker-compose.yml (develop).
+  # Every image is pinned by digest. chatbot + chromadb are omitted.
+  crapi-identity:
+    image: crapi/crapi-identity@sha256:5d1db5b3ba8e02bc68711ec6fc4e35ed7cd8b87e63785ece9e7ff5b5e36c5260
+    profiles: ["crapi"]
+    networks:
+      - lab-net
+    environment:
+      LOG_LEVEL: INFO
+      DB_NAME: crapi
+      DB_USER: admin
+      DB_PASSWORD: crapisecretpassword
+      DB_HOST: postgresdb
+      DB_PORT: "5432"
+      SERVER_PORT: "8080"
+      JWT_SECRET: crapi
+      MAILHOG_HOST: mailhog
+      MAILHOG_PORT: "1025"
+      MAILHOG_DOMAIN: example.com
+      SMTP_HOST: smtp.example.com
+      SMTP_PORT: "587"
+      SMTP_EMAIL: user@example.com
+      SMTP_PASS: xxxxxxxxxxxxxx
+      SMTP_FROM: no-reply@example.com
+      SMTP_AUTH: "true"
+      SMTP_STARTTLS: "true"
+      JWT_EXPIRATION: "604800000"
+      ENABLE_SHELL_INJECTION: "false"
+      ENABLE_LOG4J: "false"
+      API_GATEWAY_URL: https://api.mypremiumdealership.com
+      TLS_ENABLED: "false"
+    depends_on:
+      postgresdb:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+      mailhog:
+        condition: service_healthy
+    healthcheck:
+      test: /app/health.sh
+      interval: 15s
+      timeout: 15s
+      retries: 20
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.8"
+          memory: 384M
+
+  crapi-community:
+    image: crapi/crapi-community@sha256:8ba0c7eda86ae065a673f1fa554d0109a24f25c5a8d65097ae024e5ee715c54e
+    profiles: ["crapi"]
+    networks:
+      - lab-net
+    environment:
+      LOG_LEVEL: INFO
+      IDENTITY_SERVICE: crapi-identity:8080
+      DB_NAME: crapi
+      DB_USER: admin
+      DB_PASSWORD: crapisecretpassword
+      DB_HOST: postgresdb
+      DB_PORT: "5432"
+      SERVER_PORT: "8087"
+      MONGO_DB_HOST: mongodb
+      MONGO_DB_PORT: "27017"
+      MONGO_DB_USER: admin
+      MONGO_DB_PASSWORD: crapisecretpassword
+      MONGO_DB_NAME: crapi
+      TLS_ENABLED: "false"
+    depends_on:
+      postgresdb:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+      crapi-identity:
+        condition: service_healthy
+    healthcheck:
+      test: /app/health.sh
+      interval: 15s
+      timeout: 15s
+      retries: 20
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.3"
+          memory: 192M
+
+  crapi-workshop:
+    image: crapi/crapi-workshop@sha256:d4d2d94d35a31e211b04d5a771881f5ae13e358e8fa0804463ae3bace05dd815
+    profiles: ["crapi"]
+    networks:
+      - lab-net
+    environment:
+      LOG_LEVEL: INFO
+      IDENTITY_SERVICE: crapi-identity:8080
+      DB_NAME: crapi
+      DB_USER: admin
+      DB_PASSWORD: crapisecretpassword
+      DB_HOST: postgresdb
+      DB_PORT: "5432"
+      SERVER_PORT: "8000"
+      MONGO_DB_HOST: mongodb
+      MONGO_DB_PORT: "27017"
+      MONGO_DB_USER: admin
+      MONGO_DB_PASSWORD: crapisecretpassword
+      MONGO_DB_NAME: crapi
+      SECRET_KEY: crapi
+      API_GATEWAY_URL: https://api.mypremiumdealership.com
+      TLS_ENABLED: "false"
+      FILES_LIMIT: "1000"
+      GUNICORN_WORKERS: "4"
+      GUNICORN_TIMEOUT: "120"
+      GUNICORN_MAX_REQUESTS: "1000"
+      GUNICORN_MAX_REQUESTS_JITTER: "50"
+      DB_CONN_MAX_AGE: "600"
+    depends_on:
+      postgresdb:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+      crapi-identity:
+        condition: service_healthy
+      crapi-community:
+        condition: service_healthy
+    healthcheck:
+      test: /app/health.sh
+      interval: 15s
+      timeout: 15s
+      retries: 20
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+
+  crapi-web:
+    image: crapi/crapi-web@sha256:b27d246c646bd33898e7d1d2095b6e7576c0993a7b81a73aa7386929493d7151
+    profiles: ["crapi"]
+    networks:
+      - lab-net
+    environment:
+      COMMUNITY_SERVICE: crapi-community:8087
+      IDENTITY_SERVICE: crapi-identity:8080
+      WORKSHOP_SERVICE: crapi-workshop:8000
+      MAILHOG_WEB_SERVICE: mailhog:8025
+      TLS_ENABLED: "false"
+    depends_on:
+      crapi-community:
+        condition: service_healthy
+      crapi-identity:
+        condition: service_healthy
+      crapi-workshop:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:80/health"]
+      interval: 15s
+      timeout: 15s
+      retries: 20
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.3"
+          memory: 128M
+
+  postgresdb:
+    image: postgres:14@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059
+    profiles: ["crapi"]
+    networks:
+      - lab-net
+    command: ["postgres", "-c", "max_connections=500"]
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: crapisecretpassword
+      POSTGRES_DB: crapi
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d crapi"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+    volumes:
+      - postgresql-data:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+  mongodb:
+    image: mongo:4.4@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    profiles: ["crapi"]
+    networks:
+      - lab-net
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: crapisecretpassword
+    healthcheck:
+      test: ["CMD-SHELL", "echo 'db.runCommand(\"ping\").ok' | mongo mongodb:27017/test --quiet"]
+      interval: 15s
+      timeout: 15s
+      retries: 20
+      start_period: 20s
+    volumes:
+      - mongodb-data:/data/db
+    deploy:
+      resources:
+        limits:
+          cpus: "0.3"
+          memory: 192M
+
+  mailhog:
+    image: crapi/mailhog@sha256:015c23f79d40c9dc1800cd0a458503b89aeda3b585a12c37d53829d6c7d61fdd
+    profiles: ["crapi"]
+    networks:
+      - lab-net
+    user: root
+    environment:
+      MH_MONGO_URI: admin:crapisecretpassword@mongodb:27017
+      MH_STORAGE: mongodb
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 8025"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.3"
+          memory: 128M
+
+  gateway-service:
+    image: crapi/gateway-service@sha256:97dade9daf0e758547b1686e2d3303c8c9b79838167f728a9211f0ee1f4622b0
+    profiles: ["crapi"]
+    networks:
+      lab-net:
+        aliases:
+          - api.mypremiumdealership.com
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo -n \"GET / HTTP/1.1\\n\\n\" > /dev/tcp/127.0.0.1/443'"]
+      interval: 15s
+      timeout: 15s
+      retries: 20
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.1"
+          memory: 64M

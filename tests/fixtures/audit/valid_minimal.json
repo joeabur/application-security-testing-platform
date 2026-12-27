@@ -1,0 +1,13 @@
+{
+  "seq": 2,
+  "timestamp": "2026-12-26T08:00:01Z",
+  "actor": "worker",
+  "event_type": "job.started",
+  "target_id": null,
+  "decision": null,
+  "reason": null,
+  "request_hash": null,
+  "details": {},
+  "prev_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "entry_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+}

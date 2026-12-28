@@ -1,0 +1,92 @@
+[
+  {
+    "schema_version": "1.0",
+    "id": "01900000-0000-7000-8000-0000000000b1",
+    "fingerprint": "0ab19b4e276b9f0944937aa43395ee9f3a036b7e82730a3de603aecaf45dd252",
+    "title": "Cross-site scripting",
+    "description": "ZAP found reflected input in the q parameter.",
+    "severity": "medium",
+    "confidence": "high",
+    "cwe": [
+      79
+    ],
+    "owasp": [],
+    "cvss": null,
+    "target": {
+      "target_id": "lab-juice-shop",
+      "scheme": "http",
+      "host": "juice-shop",
+      "port": 3000
+    },
+    "location": {
+      "kind": "endpoint",
+      "url": "http://juice-shop:3000/search?q=1",
+      "method": "GET",
+      "parameter": "q"
+    },
+    "evidence": {
+      "request_redacted": "GET /search?q=1 HTTP/1.1\nHost: juice-shop:3000\nAuthorization: [REDACTED]\n",
+      "response_redacted": "HTTP/1.1 200 OK\n\n<b>q=1</b>",
+      "notes": "zap note"
+    },
+    "remediation": "Encode output for the HTML context.",
+    "references": [
+      "https://www.zaproxy.org/docs/alerts/40012/"
+    ],
+    "sources": [
+      {
+        "tool": "zap",
+        "tool_version": "2.17.1",
+        "rule_id": "cross-site-scripting",
+        "scan_run_id": "01900000-0000-7000-8000-0000000000a1",
+        "finding_id": "01900000-0000-7000-8000-0000000000b1"
+      }
+    ],
+    "created_at": "2026-12-28T06:16:18.186901Z"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "01900000-0000-7000-8000-0000000000b2",
+    "fingerprint": "f5e516e97e8c37a11a08ff5c079512e41c036f171a5017c1de5c77e9a0461b94",
+    "title": "Reflected XSS via q",
+    "description": "Nuclei reflected the marker through q.",
+    "severity": "high",
+    "confidence": "unknown",
+    "cwe": [
+      79,
+      80
+    ],
+    "owasp": [],
+    "cvss": null,
+    "target": {
+      "target_id": "lab-juice-shop",
+      "scheme": "http",
+      "host": "juice-shop",
+      "port": 3000
+    },
+    "location": {
+      "kind": "endpoint",
+      "url": "http://juice-shop:3000/search/?q=1",
+      "method": "GET",
+      "parameter": "q"
+    },
+    "evidence": {
+      "request_redacted": "GET /search/?q=1 HTTP/1.1\nHost: juice-shop:3000\n",
+      "notes": "nuclei note"
+    },
+    "remediation": "Encode output for the HTML context.",
+    "references": [
+      "https://owasp.org/www-community/attacks/xss/"
+    ],
+    "sources": [
+      {
+        "tool": "nuclei",
+        "tool_version": "3.11.1",
+        "rule_id": "xss-reflected",
+        "scan_run_id": "01900000-0000-7000-8000-0000000000a2",
+        "finding_id": "01900000-0000-7000-8000-0000000000b2"
+      }
+    ],
+    "created_at": "2026-12-28T06:16:18.187391Z"
+  }
+]

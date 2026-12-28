@@ -1,0 +1,4 @@
+version: 1
+source_priority: [semgrep]
+aliases:
+  "semgrep:same": "semgrep:same"

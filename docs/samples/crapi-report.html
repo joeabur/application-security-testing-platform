@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<title>Security scan report - 01a2bb5e-259f-7730-9141-486bd161d1ec</title>
+<style>
+  :root { color-scheme: light; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         margin: 0 auto; max-width: 1040px; padding: 24px; color: #1f2328; line-height: 1.45; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; border-bottom: 1px solid #d0d7de; padding-bottom: 4px; margin-top: 32px; }
+  h3 { font-size: 1.05rem; margin: 0 0 8px; }
+  h4 { font-size: 0.95rem; margin: 16px 0 4px; }
+  h5 { font-size: 0.85rem; margin: 10px 0 2px; color: #57606a; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 0.9rem; }
+  th, td { border: 1px solid #d0d7de; padding: 6px 8px; text-align: left; vertical-align: top;
+           overflow-wrap: anywhere; }
+  th { background: #f6f8fa; font-weight: 600; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; }
+  pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 4px; padding: 10px;
+        white-space: pre-wrap; overflow-wrap: anywhere; margin: 4px 0 8px; }
+  .meta { font-size: 0.9rem; }
+  .muted { color: #57606a; }
+  .badge { display: inline-block; border: 1px solid #d0d7de; border-radius: 10px; padding: 1px 8px;
+           margin-right: 4px; font-size: 0.78rem; background: #f6f8fa; }
+  .sev-critical { background: #4c0519; color: #fff; border-color: #4c0519; }
+  .sev-high { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+  .sev-medium { background: #b45309; color: #fff; border-color: #b45309; }
+  .sev-low { background: #a16207; color: #fff; border-color: #a16207; }
+  .sev-info, .sev-unknown { background: #e5e7eb; color: #111827; }
+  .finding { border: 1px solid #d0d7de; border-radius: 6px; padding: 14px 16px; margin: 14px 0; }
+  .finding dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; font-size: 0.88rem; }
+  .finding dt { font-weight: 600; }
+  .finding dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 32px; font-size: 0.8rem; color: #57606a; border-top: 1px solid #d0d7de;
+           padding-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Application Security Scan Report</h1>
+  <p class="muted">Generated 2026-12-28T06:37:45.039240Z</p>
+  <table class="meta">
+    <tbody>
+      <tr><th>Job ID</th><td><code>01a2bb5e-259f-7730-9141-486bd161d1ec</code></td></tr>
+      <tr><th>Target</th><td>lab-crapi</td></tr>
+      <tr><th>Job status</th><td>completed</td></tr>
+      <tr><th>Scanners</th><td>semgrep, trivy, zap, nuclei, bola</td></tr>
+      <tr><th>Created</th><td>2026-12-28T06:37:19.135886Z</td></tr>
+      <tr><th>Started</th><td>2026-12-28T06:37:19.164792Z</td></tr>
+      <tr><th>Finished</th><td>2026-12-28T06:37:44.896299Z</td></tr>
+    </tbody>
+  </table>
+</header>
+
+<section id="summary">
+  <h2>Summary</h2>
+  <p>
+    Findings: <strong>8</strong> deduplicated
+    (raw rows: 8).
+    Unmapped to an OWASP category: <strong>5</strong>.
+  </p>
+  <h3>By severity</h3>
+  <table>
+    <thead><tr><th>Severity</th><th>Findings</th></tr></thead>
+    <tbody>
+      
+      <tr><td>critical</td><td>0</td></tr>
+      
+      <tr><td>high</td><td>2</td></tr>
+      
+      <tr><td>medium</td><td>2</td></tr>
+      
+      <tr><td>low</td><td>3</td></tr>
+      
+      <tr><td>info</td><td>1</td></tr>
+      
+      <tr><td>unknown</td><td>0</td></tr>
+      
+    </tbody>
+  </table>
+  <h3>By OWASP category</h3>
+  
+  <table>
+    <thead><tr><th>Framework</th><th>Category</th><th>Name</th><th>Findings</th></tr></thead>
+    <tbody>
+      
+      <tr><td>owasp-api-top10-2023</td><td>API1</td><td>Broken Object Level Authorization</td><td>1</td></tr>
+      
+      <tr><td>owasp-top10-2025</td><td>A02</td><td>Security Misconfiguration</td><td>1</td></tr>
+      
+      <tr><td>owasp-top10-2025</td><td>A05</td><td>Injection</td><td>1</td></tr>
+      
+    </tbody>
+  </table>
+  
+</section>
+
+<section id="tests-not-run">
+  <h2>Tests that did not run</h2>
+  
+  <p>All configured checks ran; none reported ERROR or NOT_ASSESSED.</p>
+  
+</section>
+
+<section id="findings">
+  <h2>Findings</h2>
+  
+  
+  <article class="finding" id="finding-01a2bb5e-2a46-71cd-86dd-1e6e6afdac6c">
+    <h3>Another user&#39;s vehicle location is readable (BOLA)</h3>
+    <p>
+      <span class="badge sev-high">high</span>
+      <span class="badge">confidence: high</span>
+      
+      <span class="badge">CWE-639</span>
+      
+      
+      <span class="badge">owasp-api-top10-2023 API1 Broken Object Level Authorization</span>
+      
+    </p>
+    <p>Using the attacker user&#39;s token, GET /identity/api/v2/vehicle/1929186d…/location returned HTTP 200 with the owner user&#39;s object (masked object id 1929186d…). The response object identifier matches the owner&#39;s object, so another user can read the object.</p>
+    <dl>
+      <dt>Target</dt><dd>lab-crapi</dd>
+      <dt>Location</dt><dd>endpoint: GET http://crapi-web:80/identity/api/v2/vehicle/1929186d…/location</dd>
+      <dt>Finding ID</dt><dd><code>01a2bb5e-2a46-71cd-86dd-1e6e6afdac6c</code></dd>
+      <dt>Fingerprint</dt><dd><code>1e358ab5097c61823b196090ea9b74fb62bed747cb09d7652f95c0bf804f7fc4</code></dd>
+    </dl>
+    
+    <h4>Evidence (redacted)</h4>
+    
+    <h5>Request (redacted)</h5>
+    <pre>GET /identity/api/v2/vehicle/1929186d…/location HTTP/1.1
+Host: crapi-web:80
+Accept: application/json
+Authorization: [REDACTED]
+</pre>
+    
+    <h5>Response (redacted)</h5>
+    <pre>HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  &#34;carId&#34;: &#34;1929186d…&#34;,
+  &#34;email&#34;: &#34;[REDACTED_EMAIL]&#34;,
+  &#34;fullName&#34;: &#34;[REDACTED]&#34;,
+  &#34;vehicleLocation&#34;: {
+    &#34;latitude&#34;: &#34;[REDACTED]&#34;,
+    &#34;longitude&#34;: &#34;[REDACTED]&#34;
+  }
+}</pre>
+    
+    <h5>Notes</h5>
+    <pre>rule: bola:crapi-object-read; attacker token read an object owned by the owner user; object identifiers masked to the first 8 characters + &#39;…&#39;; object id: 1929186d…; response object id: 1929186d…</pre>
+    
+    
+    
+    <h4>Remediation</h4>
+    <p>Enforce object-level authorization on the server: derive the object owner from the authenticated principal and reject requests for objects the principal does not own (return 403 or 404). Add regression tests for cross-user object access.</p>
+    
+    
+    <h4>References</h4>
+    <ul>
+      
+      <li><a href="https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/" rel="noopener noreferrer">https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/</a></li>
+      
+      <li><a href="https://cwe.mitre.org/data/definitions/639.html" rel="noopener noreferrer">https://cwe.mitre.org/data/definitions/639.html</a></li>
+      
+    </ul>
+    
+    <h4>Sources</h4>
+    <table>
+      <thead><tr><th>Tool</th><th>Version</th><th>Rule</th><th>Scan run</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td>bola</td>
+          <td>3.12.16</td>
+          <td><code>crapi-object-read</code></td>
+          <td><code>01a2bb5e-25a7-70dc-9188-a40961358324</code></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </article>
+  
+  <article class="finding" id="finding-01a2bb5e-37e5-780b-8cf6-931249cb795b">
+    <h3>python-subprocess-shell-true</h3>
+    <p>
+      <span class="badge sev-high">high</span>
+      <span class="badge">confidence: unknown</span>
+      
+      <span class="badge">CWE-78</span>
+      
+      
+      <span class="badge">owasp-top10-2025 A05 Injection</span>
+      
+    </p>
+    <p>subprocess is called with shell=True. Arguments that contain untrusted input can be interpreted by the shell (command injection, CWE-78).</p>
+    <dl>
+      <dt>Target</dt><dd>lab-crapi</dd>
+      <dt>Location</dt><dd>file: app.py:4:12</dd>
+      <dt>Finding ID</dt><dd><code>01a2bb5e-37e5-780b-8cf6-931249cb795b</code></dd>
+      <dt>Fingerprint</dt><dd><code>ef32f461cd4eaa5342cab351af9ac916a500732d63e0f1efcc85942c5bbd47fc</code></dd>
+    </dl>
+    
+    
+    
+    <h4>References</h4>
+    <ul>
+      
+      <li><a href="https://cwe.mitre.org/data/definitions/78.html" rel="noopener noreferrer">https://cwe.mitre.org/data/definitions/78.html</a></li>
+      
+    </ul>
+    
+    <h4>Sources</h4>
+    <table>
+      <thead><tr><th>Tool</th><th>Version</th><th>Rule</th><th>Scan run</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td>semgrep</td>
+          <td>1.189.0</td>
+          <td><code>python-subprocess-shell-true</code></td>
+          <td><code>01a2bb5e-259f-76e6-bfbf-da48d579c761</code></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </article>
+  
+  <article class="finding" id="finding-01a2bb5e-8a2c-7835-8607-1a20b9bcb6e3">
+    <h3>Content Security Policy (CSP) Header Not Set</h3>
+    <p>
+      <span class="badge sev-medium">medium</span>
+      <span class="badge">confidence: high</span>
+      
+      <span class="badge">CWE-693</span>
+      
+      
+      <span class="badge">owasp-top10-2025 A02 Security Misconfiguration</span>
+      
+    </p>
+    <p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page — covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>
+    <dl>
+      <dt>Target</dt><dd>lab-crapi</dd>
+      <dt>Location</dt><dd>endpoint: GET http://crapi-web:80/</dd>
+      <dt>Finding ID</dt><dd><code>01a2bb5e-8a2c-7835-8607-1a20b9bcb6e3</code></dd>
+      <dt>Fingerprint</dt><dd><code>658abdfddd68d6cbc2aeb5d096451e27ba6aaaa1429b4eece19703d21849d691</code></dd>
+    </dl>
+    
+    
+    <h4>Remediation</h4>
+    <p>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</p>
+    
+    
+    <h4>References</h4>
+    <ul>
+      
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</a></li>
+      
+      <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html" rel="noopener noreferrer">https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</a></li>
+      
+      <li><a href="https://www.w3.org/TR/CSP/" rel="noopener noreferrer">https://www.w3.org/TR/CSP/</a></li>
+      
+      <li><a href="https://w3c.github.io/webappsec-csp/" rel="noopener noreferrer">https://w3c.github.io/webappsec-csp/</a></li>
+      
+      <li><a href="https://web.dev/articles/csp" rel="noopener noreferrer">https://web.dev/articles/csp</a></li>
+      
+      <li><a href="https://caniuse.com/#feat=contentsecuritypolicy" rel="noopener noreferrer">https://caniuse.com/#feat=contentsecuritypolicy</a></li>
+      
+      <li><a href="https://content-security-policy.com/" rel="noopener noreferrer">https://content-security-policy.com/</a></li>
+      
+    </ul>
+    
+    <h4>Sources</h4>
+    <table>
+      <thead><tr><th>Tool</th><th>Version</th><th>Rule</th><th>Scan run</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td>zap</td>
+          <td>2.17.1</td>
+          <td><code>10038</code></td>
+          <td><code>01a2bb5e-25a5-73b5-931e-83cf844323d4</code></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </article>
+  
+  <article class="finding" id="finding-01a2bb5e-8a2c-7a77-9aae-f504f1604ff9">
+    <h3>Missing Anti-clickjacking Header</h3>
+    <p>
+      <span class="badge sev-medium">medium</span>
+      <span class="badge">confidence: medium</span>
+      
+      <span class="badge">CWE-1021</span>
+      
+      
+      <span class="badge">OWASP: Unmapped</span>
+      
+    </p>
+    <p>The response does not protect against &#39;ClickJacking&#39; attacks. It should include either Content-Security-Policy with &#39;frame-ancestors&#39; directive or X-Frame-Options.</p>
+    <dl>
+      <dt>Target</dt><dd>lab-crapi</dd>
+      <dt>Location</dt><dd>endpoint: GET http://crapi-web:80/ (parameter: x-frame-options)</dd>
+      <dt>Finding ID</dt><dd><code>01a2bb5e-8a2c-7a77-9aae-f504f1604ff9</code></dd>
+      <dt>Fingerprint</dt><dd><code>b418810c1a6c144d8c6be3a24c1da583996d4e84729ed11304bde8852792cf87</code></dd>
+    </dl>
+    
+    
+    <h4>Remediation</h4>
+    <p>Modern Web browsers support the Content-Security-Policy and X-Frame-Options HTTP headers. Ensure one of them is set on all web pages returned by your site/app. If you expect the page to be framed only by pages on your server (e.g. it&#39;s part of a FRAMESET) then you&#39;ll want to use SAMEORIGIN, otherwise if you never expect the page to be framed, you should use DENY. Alternatively consider implementing Content Security Policy&#39;s &#34;frame-ancestors&#34; directive.</p>
+    
+    
+    <h4>References</h4>
+    <ul>
+      
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options</a></li>
+      
+    </ul>
+    
+    <h4>Sources</h4>
+    <table>
+      <thead><tr><th>Tool</th><th>Version</th><th>Rule</th><th>Scan run</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td>zap</td>
+          <td>2.17.1</td>
+          <td><code>10020</code></td>
+          <td><code>01a2bb5e-25a5-73b5-931e-83cf844323d4</code></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </article>
+  
+  <article class="finding" id="finding-01a2bb5e-8a2c-79d2-bcf6-0bac01ed99b4">
+    <h3>Server Leaks Version Information via &#34;Server&#34; HTTP Response Header Field</h3>
+    <p>
+      <span class="badge sev-low">low</span>
+      <span class="badge">confidence: high</span>
+      
+      <span class="badge">CWE-497</span>
+      
+      
+      <span class="badge">OWASP: Unmapped</span>
+      
+    </p>
+    <p>The web/application server is leaking version information via the &#34;Server&#34; HTTP response header. Access to such information may facilitate attackers identifying other vulnerabilities your web/application server is subject to.</p>
+    <dl>
+      <dt>Target</dt><dd>lab-crapi</dd>
+      <dt>Location</dt><dd>endpoint: GET http://crapi-web:80/</dd>
+      <dt>Finding ID</dt><dd><code>01a2bb5e-8a2c-79d2-bcf6-0bac01ed99b4</code></dd>
+      <dt>Fingerprint</dt><dd><code>46dce02b548492dfea366407a921e35d48d6aea90262f7efed539fa54b7f5951</code></dd>
+    </dl>
+    
+    <h4>Evidence (redacted)</h4>
+    
+    <h5>Notes</h5>
+    <pre>evidence: openresty/1.27.1.2</pre>
+    
+    
+    
+    <h4>Remediation</h4>
+    <p>Ensure that your web server, application server, load balancer, etc. is configured to suppress the &#34;Server&#34; header or provide generic details.</p>
+    
+    
+    <h4>References</h4>
+    <ul>
+      
+      <li><a href="https://httpd.apache.org/docs/current/mod/core.html#servertokens" rel="noopener noreferrer">https://httpd.apache.org/docs/current/mod/core.html#servertokens</a></li>
+      
+      <li><a href="https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10" rel="noopener noreferrer">https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10</a></li>
+      
+      <li><a href="https://www.troyhunt.com/shhh-dont-let-your-response-headers/" rel="noopener noreferrer">https://www.troyhunt.com/shhh-dont-let-your-response-headers/</a></li>
+      
+    </ul>
+    
+    <h4>Sources</h4>
+    <table>
+      <thead><tr><th>Tool</th><th>Version</th><th>Rule</th><th>Scan run</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td>zap</td>
+          <td>2.17.1</td>
+          <td><code>10036</code></td>
+          <td><code>01a2bb5e-25a5-73b5-931e-83cf844323d4</code></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </article>
+  
+  <article class="finding" id="finding-01a2bb5e-8a2d-74f3-a84a-eb482dca36d2">
+    <h3>X-Content-Type-Options Header Missing</h3>
+    <p>
+      <span class="badge sev-low">low</span>
+      <span class="badge">confidence: medium</span>
+      
+      <span class="badge">CWE-693</span>
+      
+      
+      <span class="badge">OWASP: Unmapped</span>
+      
+    </p>
+    <p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to &#39;nosniff&#39;. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>
+    <dl>
+      <dt>Target</dt><dd>lab-crapi</dd>
+      <dt>Location</dt><dd>endpoint: GET http://crapi-web:80/ (parameter: x-content-type-options)</dd>
+      <dt>Finding ID</dt><dd><code>01a2bb5e-8a2d-74f3-a84a-eb482dca36d2</code></dd>
+      <dt>Fingerprint</dt><dd><code>e75fdcb348e9b3647d825bdf3563062ea9a0b3b474b65e146704ab8a6d717199</code></dd>
+    </dl>
+    
+    <h4>Evidence (redacted)</h4>
+    
+    <h5>Notes</h5>
+    <pre>otherinfo: This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.
+At &#34;High&#34; threshold this scan rule will not alert on client or server error responses.</pre>
+    
+    
+    
+    <h4>Remediation</h4>
+    <p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to &#39;nosniff&#39; for all web pages. If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>
+    
+    
+    <h4>References</h4>
+    <ul>
+      
+      <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85" rel="noopener noreferrer">https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85</a></li>
+      
+      <li><a href="https://owasp.org/www-community/Security_Headers" rel="noopener noreferrer">https://owasp.org/www-community/Security_Headers</a></li>
+      
+    </ul>
+    
+    <h4>Sources</h4>
+    <table>
+      <thead><tr><th>Tool</th><th>Version</th><th>Rule</th><th>Scan run</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td>zap</td>
+          <td>2.17.1</td>
+          <td><code>10021</code></td>
+          <td><code>01a2bb5e-25a5-73b5-931e-83cf844323d4</code></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </article>
+  
+  <article class="finding" id="finding-01a2bb5e-2c2c-7657-bcfd-3e78ef3960cf">
+    <h3>Lab Fixture OK Marker</h3>
+    <p>
+      <span class="badge sev-low">low</span>
+      <span class="badge">confidence: unknown</span>
+      
+      
+      <span class="badge">OWASP: Unmapped</span>
+      
+    </p>
+    <p>Harmless lab-only check that matches the fixture&#39;s OK marker.</p>
+    <dl>
+      <dt>Target</dt><dd>lab-crapi</dd>
+      <dt>Location</dt><dd>endpoint: GET http://crapi-web:80/</dd>
+      <dt>Finding ID</dt><dd><code>01a2bb5e-2c2c-7657-bcfd-3e78ef3960cf</code></dd>
+      <dt>Fingerprint</dt><dd><code>08616e355ae59bef95acbc605dcccf5e4521aace666df5247e3ee08c8e86ab2f</code></dd>
+    </dl>
+    
+    <h4>Evidence (redacted)</h4>
+    
+    <h5>Request (redacted)</h5>
+    <pre>GET / HTTP/1.1
+Host: crapi-web
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:137.0) Gecko/20100101 Firefox/137.0
+Accept: */*
+Accept-Language: en
+Accept-Encoding: gzip
+
+</pre>
+    
+    <h5>Response (redacted)</h5>
+    <pre>HTTP/1.1 200 OK
+Connection: close
+Content-Length: 1207
+Accept-Ranges: bytes
+Content-Type: text/html
+Date: Mon, 28 Dec 2026 06:37:20 GMT
+Etag: &#34;68d1936b-4b7&#34;
+Last-Modified: Mon, 22 Sep 2025 18:20:27 GMT
+Server: openresty/1.27.1.2
+
+&lt;!doctype html&gt;&lt;html lang=&#34;en&#34;&gt;&lt;head&gt;&lt;meta charset=&#34;utf-8&#34;/&gt;&lt;link rel=&#34;icon&#34; href=&#34;/images/favicon.ico&#34;/&gt;&lt;meta name=&#34;viewport&#34; content=&#34;width=device-width,initial-scale=1&#34;/&gt;&lt;meta name=&#34;theme-color&#34; content=&#34;#000000&#34;/&gt;&lt;meta http-equiv=&#34;cache-control&#34; content=&#34;no-cache&#34;/&gt;&lt;meta http-equiv=&#34;Pragma&#34; content=&#34;no-cache&#34;/&gt;&lt;meta http-equiv=&#34;Expires&#34; content=&#34;0&#34;/&gt;&lt;meta name=&#34;keywords&#34; content=&#34;OWASP, API, Top 10, BOLA, IDOR, BFLA, Mass Assignment, Broken Object Level Authorization, Broken Function Level Authentication, Excessive Data Exposure, SSRF, Lack of Resources &amp; Rate Limiting&#34;/&gt;&lt;meta name=&#34;description&#34; content=&#34;completely ridiculous API (crAPI) will help you to understand the ten most critical API security risks. crAPI is intentionally vulnerable to the OWASP API Top 10, but you’ll be able to safely run it to educate/train yourself.&#34;/&gt;&lt;link rel=&#34;apple-touch-icon&#34; href=&#34;/images/logo192.png&#34;/&gt;&lt;link rel=&#34;manifest&#34; href=&#34;/manifest.json&#34;/&gt;&lt;title&gt;crAPI&lt;/title&gt;&lt;script defer=&#34;defer&#34; src=&#34;/static/js/main.8c78208c.js&#34;&gt;&lt;/script&gt;&lt;link href=&#34;/static/css/main.dd33429d.css&#34; rel=&#34;stylesheet&#34;&gt;&lt;/head&gt;&lt;body&gt;&lt;noscript&gt;You need to enable JavaScript to run this app.&lt;/noscript&gt;&lt;div id=&#34;root&#34;&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</pre>
+    
+    <h5>Notes</h5>
+    <pre>template: lab-fixture-ok
+tags: lab, fixture</pre>
+    
+    
+    
+    
+    <h4>Sources</h4>
+    <table>
+      <thead><tr><th>Tool</th><th>Version</th><th>Rule</th><th>Scan run</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td>nuclei</td>
+          <td>3.11.1</td>
+          <td><code>lab-fixture-ok</code></td>
+          <td><code>01a2bb5e-25a6-7767-8eb0-be55af112afc</code></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </article>
+  
+  <article class="finding" id="finding-01a2bb5e-8a2d-76b7-acad-08df48e46c2b">
+    <h3>Modern Web Application</h3>
+    <p>
+      <span class="badge sev-info">info</span>
+      <span class="badge">confidence: medium</span>
+      
+      
+      <span class="badge">OWASP: Unmapped</span>
+      
+    </p>
+    <p>The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.</p>
+    <dl>
+      <dt>Target</dt><dd>lab-crapi</dd>
+      <dt>Location</dt><dd>endpoint: GET http://crapi-web:80/</dd>
+      <dt>Finding ID</dt><dd><code>01a2bb5e-8a2d-76b7-acad-08df48e46c2b</code></dd>
+      <dt>Fingerprint</dt><dd><code>44bb07718b8dc48bab333f6909e52c085bc47b9ec4cac4b66295c882f3336294</code></dd>
+    </dl>
+    
+    <h4>Evidence (redacted)</h4>
+    
+    <h5>Notes</h5>
+    <pre>otherinfo: No links have been found while there are scripts, which is an indication that this is a modern web application.</pre>
+    
+    
+    
+    <h4>Remediation</h4>
+    <p>This is an informational alert and so no changes are required.</p>
+    
+    
+    <h4>Sources</h4>
+    <table>
+      <thead><tr><th>Tool</th><th>Version</th><th>Rule</th><th>Scan run</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td>zap</td>
+          <td>2.17.1</td>
+          <td><code>10109</code></td>
+          <td><code>01a2bb5e-25a5-73b5-931e-83cf844323d4</code></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </article>
+  
+  
+</section>
+
+<section id="checks">
+  <h2>Checks</h2>
+  
+  <table>
+    <thead><tr><th>Check</th><th>Scanner</th><th>Status</th><th>Reason</th><th>Exit code</th><th>Timestamp</th></tr></thead>
+    <tbody>
+      
+      <tr>
+        <td><code>bola:crapi-bola</code></td>
+        <td>bola</td>
+        <td>FAIL</td>
+        <td>1 finding(s)</td>
+        <td>0</td>
+        <td>2026-12-28T06:37:20.326836Z</td>
+      </tr>
+      
+      <tr>
+        <td><code>nuclei:bundled-allowlist</code></td>
+        <td>nuclei</td>
+        <td>FAIL</td>
+        <td>1 finding(s)</td>
+        <td>0</td>
+        <td>2026-12-28T06:37:20.812621Z</td>
+      </tr>
+      
+      <tr>
+        <td><code>semgrep:default</code></td>
+        <td>semgrep</td>
+        <td>FAIL</td>
+        <td>1 finding(s)</td>
+        <td>1</td>
+        <td>2026-12-28T06:37:23.813834Z</td>
+      </tr>
+      
+      <tr>
+        <td><code>trivy:default</code></td>
+        <td>trivy</td>
+        <td>PASS</td>
+        <td>no vulnerable packages found</td>
+        <td>0</td>
+        <td>2026-12-28T06:37:24.173722Z</td>
+      </tr>
+      
+      <tr>
+        <td><code>zap:baseline-passive</code></td>
+        <td>zap</td>
+        <td>FAIL</td>
+        <td>5 finding(s)</td>
+        <td>2</td>
+        <td>2026-12-28T06:37:44.877565Z</td>
+      </tr>
+      
+    </tbody>
+  </table>
+  
+</section>
+
+<section id="audit">
+  <h2>Scope and job audit summary</h2>
+  <p class="muted">Counts from the platform's hash-chained audit log for this job.</p>
+  
+  <table>
+    <thead><tr><th>Event</th><th>Decision</th><th>Reason</th><th>Count</th></tr></thead>
+    <tbody>
+      
+      <tr><td><code>job.created</code></td><td>allow</td><td>-</td><td>1</td></tr>
+      
+      <tr><td><code>job.finished</code></td><td>completed</td><td>-</td><td>1</td></tr>
+      
+      <tr><td><code>job.started</code></td><td>running</td><td>-</td><td>1</td></tr>
+      
+      <tr><td><code>scan.result</code></td><td>completed</td><td>1 finding(s)</td><td>3</td></tr>
+      
+      <tr><td><code>scan.result</code></td><td>completed</td><td>5 finding(s)</td><td>1</td></tr>
+      
+      <tr><td><code>scan.result</code></td><td>completed</td><td>no vulnerable packages found</td><td>1</td></tr>
+      
+      <tr><td><code>scan.started</code></td><td>running</td><td>-</td><td>5</td></tr>
+      
+    </tbody>
+  </table>
+  
+</section>
+
+<section id="runs">
+  <h2>Tool versions and pinned images</h2>
+  
+  <table>
+    <thead><tr><th>Scanner</th><th>Profile</th><th>Status</th><th>Exit</th><th>Reason</th><th>Tool version</th><th>Image / digest</th></tr></thead>
+    <tbody>
+      
+      <tr>
+        <td>bola</td>
+        <td>crapi-bola</td>
+        <td>completed</td>
+        <td>0</td>
+        <td>1 finding(s)</td>
+        <td>3.12.16</td>
+        <td><code>python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76</code></td>
+      </tr>
+      
+      <tr>
+        <td>nuclei</td>
+        <td>bundled-allowlist</td>
+        <td>completed</td>
+        <td>0</td>
+        <td>1 finding(s)</td>
+        <td>3.11.1</td>
+        <td><code>projectdiscovery/nuclei@sha256:582d5546902e67052097cb2d07296c642d50a1afc5e44623cb038845df9a32eb</code></td>
+      </tr>
+      
+      <tr>
+        <td>semgrep</td>
+        <td>default</td>
+        <td>completed</td>
+        <td>1</td>
+        <td>1 finding(s)</td>
+        <td>1.189.0</td>
+        <td><code>semgrep/semgrep@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40</code></td>
+      </tr>
+      
+      <tr>
+        <td>trivy</td>
+        <td>default</td>
+        <td>completed</td>
+        <td>0</td>
+        <td>no vulnerable packages found</td>
+        <td>0.77.0</td>
+        <td><code>aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36</code></td>
+      </tr>
+      
+      <tr>
+        <td>zap</td>
+        <td>baseline-passive</td>
+        <td>completed</td>
+        <td>2</td>
+        <td>5 finding(s)</td>
+        <td>2.17.1</td>
+        <td><code>ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c</code></td>
+      </tr>
+      
+    </tbody>
+  </table>
+  
+</section>
+
+<section id="limitations">
+  <h2>Limitations</h2>
+  <ul>
+    
+    <li>ZAP runs in baseline/passive mode only; active scanning is not implemented.</li>
+    
+    <li>Nuclei runs only reviewed templates listed in rules/nuclei/allowlist.yaml (sha256-pinned, http only, Interactsh disabled); community templates are not loaded.</li>
+    
+    <li>The BOLA check is specific to crAPI&#39;s vehicle-location read on target lab-crapi; missing credentials yield NOT_ASSESSED, never PASS.</li>
+    
+    <li>Semgrep and Trivy scan the uploaded source archive; they do not inspect running targets. Dynamic scanners use an allowlist-derived start URL and the egress proxy.</li>
+    
+    <li>Evidence is redacted and capped before storage (config/redaction.yaml); this report renders only the stored redacted evidence.</li>
+    
+    <li>Findings are deduplicated by fingerprint/aliases; rules or CWEs not present in policy/owasp_map.yaml are shown as Unmapped.</li>
+    
+    <li>The PDF is generated from the same sanitised report model with ReportLab (no browser, HTML engine or network fetch).</li>
+    
+    <li>Lab targets are deliberately vulnerable local OWASP Juice Shop and crAPI instances; results are not production risk ratings.</li>
+    
+  </ul>
+</section>
+
+<footer>
+  Generated by application-security-testing-platform. Target-derived content is escaped as text;
+  evidence shown is the redacted, size-capped copy stored with each finding.
+</footer>
+</body>
+</html>

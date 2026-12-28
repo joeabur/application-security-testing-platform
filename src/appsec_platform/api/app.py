@@ -10,6 +10,9 @@ from appsec_platform.api.errors import install_error_handlers
 from appsec_platform.api.ratelimit import ApiRateLimiter
 from appsec_platform.core.config import Settings, get_settings
 from appsec_platform.db.session import create_db_engine, create_session_factory
+from appsec_platform.findings.aliases import load_rule_aliases
+from appsec_platform.findings.owasp import load_owasp_map
+from appsec_platform.findings.redact import load_redactor
 from appsec_platform.scanners.config import ScannersConfig, load_scanners_config
 from appsec_platform.scope.models import Allowlist, load_allowlist
 
@@ -48,6 +51,9 @@ def create_app(
     app.state.limiter = limiter
     app.state.scanners_config = scanners_config
     app.state.allowlist = allowlist
+    app.state.rule_aliases = load_rule_aliases(settings.rule_aliases_path)
+    app.state.owasp_map = load_owasp_map(settings.owasp_map_path)
+    app.state.redactor = load_redactor(settings.redaction_config_path)
 
     install_error_handlers(app)
     app.include_router(health.router)

@@ -1,0 +1,6 @@
+version: 2
+frameworks:
+  owasp-top10-2025:
+    A05: Injection
+rules: {}
+cwes: {}

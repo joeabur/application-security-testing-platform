@@ -1,0 +1,12 @@
+version: 1
+frameworks:
+  owasp-top10-2025:
+    A05: Injection
+  owasp-api-top10-2023:
+    API1: Broken Object Level Authorization
+rules:
+  "bola:crapi-object-read":
+    - {framework: owasp-api-top10-2023, id: API1}
+cwes:
+  89:
+    - {framework: owasp-top10-2025, id: A05}

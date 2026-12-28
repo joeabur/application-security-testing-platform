@@ -7,9 +7,10 @@ BOLA checker against approved lab targets, normalises results into one
 [Finding schema](docs/schemas/finding.schema.json), and records every decision
 in a tamper-evident audit log.
 
-Status: **M0–M3 complete** (scope enforcement, egress proxy, authenticated job
-API, worker, Semgrep + Trivy, ZAP baseline, Nuclei, BOLA). M4 (dedup, OWASP
-mapping, reports) is not started — see [docs/PLAN.md](docs/PLAN.md).
+Status: **M0–M4 complete** (scope enforcement, egress proxy, authenticated job
+API, worker, Semgrep + Trivy, ZAP baseline, Nuclei, BOLA, dedup, OWASP
+mapping, HTML/PDF reports and real full-lab evidence). Prompt 2E has not been
+started — see [docs/PLAN.md](docs/PLAN.md).
 
 The only targets in scope are deliberately vulnerable local lab applications
 (OWASP Juice Shop, OWASP crAPI, and an owned fixture target) on isolated Docker
@@ -30,8 +31,11 @@ This project is an API-first service that:
    allowlisting egress proxy that checks **every request** (including redirects
    and DNS resolution);
 3. records a tamper-evident audit log of every scope decision;
-4. normalises findings into one schema (dedup and OWASP mapping are M4);
-5. renders reports (report endpoint is a 501 stub until M4).
+4. normalises findings into one schema, deduplicates/merges them and maps them
+   to OWASP Top 10:2025 / OWASP API Security Top 10:2023 (unmapped stays
+   unmapped);
+5. renders self-contained HTML and PDF reports with a "Tests that did not run"
+   section and hostile-content escaping.
 
 ## 2. Architecture
 
@@ -135,13 +139,13 @@ CLI commands: `create-token`, `revoke-token`, `verify-audit` (verifies the
 
 | Suite | Command | Needs Docker | Result (this session) |
 |---|---|---|---|
-| Unit | `uv run pytest tests/unit -q` | No | 352 passed |
-| Integration (Postgres container) | `uv run pytest tests/integration -q` | Yes (Postgres + lab for the 6 real-worker tests) | 72 passed |
+| Unit | `uv run pytest tests/unit -q` | No | 399 passed |
+| Integration (Postgres container) | `uv run pytest tests/integration -q` | Yes (Postgres + lab for the 8 real-worker tests) | 76 passed |
 | Lab scope bypass | `uv run pytest tests/lab -m lab -q` | Yes (lab stack) | 28 passed |
-| Real-worker e2e | `uv run pytest tests/integration/test_real_worker_lab.py -q` | Yes (lab + crAPI + Trivy DB) | 6 passed |
-| Lint | `uv run ruff check src tests` | No | All checks passed |
-| Format | `uv run ruff format --check src tests` | No | 88 files already formatted |
-| Type check | `uv run mypy src` | No | 54 source files, no issues |
+| Real-worker e2e | `uv run pytest tests/integration/test_real_worker_lab.py -q` | Yes (lab + crAPI + Trivy DB) | 8 passed |
+| Lint | `uv run ruff check .` | No | All checks passed |
+| Format | `uv run ruff format --check src tests` | No | 99 files already formatted |
+| Type check | `uv run mypy src` | No | 62 source files, no issues |
 
 Lab tests are marked `pytest.mark.lab` and **skip** (never pass) with a
 `NOT_ASSESSED:` reason when Docker or the lab stack is missing.
@@ -245,7 +249,9 @@ Response (`GET /api/v1/jobs/{job_id}` after the worker ran both scanners):
       "severity": "high",
       "confidence": "unknown",
       "cwe": [78],
-      "owasp": [],
+      "owasp": [
+        { "framework": "owasp-top10-2025", "id": "A05", "name": "Injection" }
+      ],
       "cvss": null,
       "location": { "kind": "file", "file_path": "app.py", "line": 4, "column": 12 },
       "sources": [
@@ -263,8 +269,13 @@ Response (`GET /api/v1/jobs/{job_id}` after the worker ran both scanners):
 }
 ```
 
-The report endpoint (`GET /api/v1/jobs/{job_id}/report?format=html`) returns
-`501 Not Implemented` until M4.
+`GET /api/v1/jobs/{job_id}/findings` returns **deduplicated** findings (raw
+rows stay in PostgreSQL); `findings_count` on the job detail is the
+deduplicated count. The OWASP mapping for the Semgrep rule above is applied at
+read time from `policy/owasp_map.yaml`, so the M3 run's stored `owasp: []`
+now renders as A05 Injection. The report endpoint is
+`GET /api/v1/jobs/{job_id}/report?format=html|pdf` (requires `reports:read`);
+see §5.2 for a real full-lab run and the checked-in sample reports.
 
 ### 5.1 Dynamic scanners — real output
 
@@ -292,8 +303,9 @@ upload (`upload_id: null`).
 The 15 finding instances come from three ZAP alert rules in the baseline
 report: `10038` Content Security Policy (CSP) Header Not Set (medium, CWE-693),
 `10098` Cross-Domain Misconfiguration (medium, CWE-264) and `10109` Modern Web
-Application (info). Instances pointing at the same normalised endpoint share a
-fingerprint (13 unique fingerprints across 15 instances). Example finding
+Application (info). All 15 instances have distinct stored fingerprints (15
+unique fingerprints across 15 instances), so dedup keeps 15 findings. Example
+finding
 (trimmed; `evidence` is empty for this alert, `remediation` and `references`
 are populated from ZAP):
 
@@ -399,6 +411,90 @@ the run and check `NOT_ASSESSED` (`bola_user_config_missing`), `exit_code: null`
 and 0 findings — never `PASS`. Real outputs captured from these runs are kept
 under `data/m3-samples/` (gitignored) in the working copy used for this text.
 
+### 5.2 Full lab run and reports — real output
+
+Two jobs were created through the authenticated API, claimed and executed by
+the real worker (digest-pinned Semgrep, Trivy, ZAP baseline, Nuclei and BOLA
+containers on `appsec-scan-net` through the egress proxy), and their reports
+were requested from `GET /api/v1/jobs/{job_id}/report?format=html|pdf`:
+
+| Job | Target | Upload | Scanners | Result |
+|---|---|---|---|---|
+| `01a2bb5d-62bf-76bd-9a9a-4532c25968ad` | `lab-juice-shop` | `vulnerable_dependencies.zip` | semgrep, trivy, zap, nuclei, bola | 70 dedup findings (raw 70); 1 `NOT_ASSESSED` check |
+| `01a2bb5e-259f-7730-9141-486bd161d1ec` | `lab-crapi` | `good.zip` | semgrep, trivy, zap, nuclei, bola | 8 dedup findings (raw 8); all checks ran |
+
+The rendered sample reports are checked in under
+[`docs/samples/`](docs/samples/):
+
+- [`juice-shop-report.html`](docs/samples/juice-shop-report.html) / [`juice-shop-report.pdf`](docs/samples/juice-shop-report.pdf)
+- [`crapi-report.html`](docs/samples/crapi-report.html) / [`crapi-report.pdf`](docs/samples/crapi-report.pdf)
+
+These files were produced by the real-lab integration tests (API + real worker):
+
+```bash
+APPSEC_SAMPLES_DIR=docs/samples \
+  uv run pytest tests/integration/test_real_worker_lab.py -k real_full_lab -q
+```
+
+From the rendered **Juice Shop** report:
+
+```text
+Summary
+  Findings: 70 deduplicated (raw rows: 70).
+  Unmapped to an OWASP category: 35.
+  By severity: critical 6, high 17, medium 36, low 6, info 5, unknown 0
+  By OWASP category: A01 Broken Access Control 10, A02 Security Misconfiguration 10,
+                     A04 Cryptographic Failures 4, A05 Injection 11
+Tests that did not run
+  bola:crapi-bola   NOT_ASSESSED   bola_target_unsupported   2026-12-28T06:36:29.290694Z
+Checks
+  nuclei:bundled-allowlist FAIL (1 finding(s))
+  semgrep:default        PASS (no findings)
+  trivy:default          FAIL (54 vulnerability finding(s))
+  zap:baseline-passive   FAIL (15 finding(s))
+  bola:crapi-bola        NOT_ASSESSED (bola_target_unsupported)
+Tool versions and pinned images
+  semgrep 1.189.0, trivy 0.77.0, zap 2.17.1, nuclei 3.11.1 (all by digest); BOLA not run
+```
+
+From the rendered **crAPI** report:
+
+```text
+Summary
+  Findings: 8 deduplicated (raw rows: 8).
+  Unmapped to an OWASP category: 5.
+  By severity: critical 0, high 2, medium 2, low 3, info 1, unknown 0
+  By OWASP category: API1 Broken Object Level Authorization 1,
+                     A02 Security Misconfiguration 1, A05 Injection 1
+Tests that did not run
+  All configured checks ran; none reported ERROR or NOT_ASSESSED.
+Checks
+  semgrep:default        FAIL (1 finding(s))
+  trivy:default          PASS (no vulnerable packages found)
+  zap:baseline-passive   FAIL (5 finding(s))
+  nuclei:bundled-allowlist FAIL (1 finding(s))
+  bola:crapi-bola        FAIL (1 finding(s))
+```
+
+The Juice Shop BOLA check is reported as `NOT_ASSESSED`
+(`bola_target_unsupported`) rather than silently skipped, and the synthetic
+`CRAPI_BOLA_*` credential values never appear in the findings, HTML or PDF
+(asserted in the lab test). The excerpts above are trimmed and flatten table
+rows for readability. With the API and worker running (see
+[docs/runbooks/lab.md](docs/runbooks/lab.md)), a report is downloaded with:
+
+```bash
+curl -sS -H "Authorization: Bearer $TOKEN" \
+  "http://127.0.0.1:8000/api/v1/jobs/$JOB_ID/report?format=html" -o report.html
+curl -sS -H "Authorization: Bearer $TOKEN" \
+  "http://127.0.0.1:8000/api/v1/jobs/$JOB_ID/report?format=pdf" -o report.pdf
+```
+
+Response headers include
+`Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`,
+`X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` and
+`Cache-Control: no-store`. Every report request is audited (`report.requested`).
+
 ## 6. Mocked vs real testing
 
 | What | How it is tested | Real? |
@@ -411,6 +507,14 @@ under `data/m3-samples/` (gitignored) in the working copy used for this text.
 | Nuclei template allowlist | Unit tests: tampered hash, missing file, id mismatch, traversal, non-http protocol, Interactsh use all rejected before the runner is called | Mocked (temporary allowlist files) |
 | crAPI BOLA checker | Unit tests with an injected fake crAPI API + real captured outcome fixture; PASS/FAIL/ERROR/NOT_ASSESSED cases | Mocked transport (real JSON fixture) |
 | Evidence redaction and byte caps | Unit tests with seeded canary tokens and id masking | Mocked (no network) |
+| Dedup/merge rules: same rule from two tools → one finding with two sources; different target/param → distinct; deterministic primary; unaliased rules never merged | `tests/unit/test_dedup.py` with `tests/fixtures/dedup/` passing and invalid fixtures | Mocked (fixtures, no containers) |
+| Rule alias policy validation | Unit tests on `policy/rule_aliases.yaml` + invalid fixtures (version, self-alias, duplicate priority, missing file) | Fixtures |
+| OWASP Top 10:2025 / API Top 10:2023 mapping, rule-before-CWE, unmapped stays unmapped, strict map validation | `tests/unit/test_owasp_map.py` with `tests/fixtures/owasp/` passing and invalid fixtures | Fixtures + real `policy/owasp_map.yaml` |
+| HTML escaping: hostile `<script>`, `<img onerror>`, `<iframe>`, `<svg onload>`, CSS `url()`, template syntax `{{7*7}}`, `javascript:` URLs | `tests/unit/test_reports.py` checks tag/attribute whitelist, no `|safe`, CSP meta; local canary HTTP server records zero requests | Mocked (canary server) |
+| PDF no-network / no-active-content | `tests/unit/test_reports.py` renders from same sanitised context; canary server zero hits; asserts no `/JavaScript`, `/JS`, `/URI`, `/OpenAction`, `/Annots`, `/Launch`, `/EmbeddedFile` | Pure-Python ReportLab (no browser) |
+| "Tests that did not run" section includes every `ERROR`/`NOT_ASSESSED` with reason/timestamp | `tests/unit/test_reports.py` + `tests/integration/test_api.py` | Fixtures + API |
+| Report service redaction, dedup/OWASP counts, audit summary | `tests/unit/test_reports.py` with seeded canary tokens; audit summary excludes `report.requested` | Mocked |
+| Report endpoint auth, headers, 422/404/500 + deny audit, dedup findings via API | `tests/integration/test_api.py` | Real FastAPI app + Postgres |
 | DB models, migrations, audit chain | Integration tests against digest-pinned Postgres | Real Postgres container |
 | Auth, jobs, uploads, rate limits via API | Integration tests with TestClient | Real FastAPI app + Postgres |
 | Scanner container flags (all five scanners) | Unit tests on argv + lab tests via `docker inspect` | Real Docker containers |
@@ -418,6 +522,7 @@ under `data/m3-samples/` (gitignored) in the working copy used for this text.
 | Proxy allow/block/redirect/429/audit chain | Lab tests through running proxy | Real proxy + lab targets |
 | Real Semgrep + Trivy containers end-to-end | `tests/integration/test_real_worker_lab.py` | Real pinned images + Trivy DB |
 | Real ZAP baseline vs Juice Shop, Nuclei vs fixture, BOLA vs crAPI | `tests/integration/test_real_worker_lab.py` | Real pinned images + proxy + lab targets |
+| Full 5-scanner lab run + HTML/PDF report rendering vs Juice Shop and crAPI | `test_real_full_lab_juice_shop_report`, `test_real_full_lab_crapi_report` in `tests/integration/test_real_worker_lab.py`; samples in `docs/samples/` | Real pinned images + proxy + lab targets + API + Postgres |
 
 Every check has at least one **passing fixture** and one **failing fixture**;
 error/lack-of-permission results are `ERROR` or `NOT_ASSESSED`, never `PASS`.
@@ -427,8 +532,11 @@ error/lack-of-permission results are `ERROR` or `NOT_ASSESSED`, never `PASS`.
 - **In-memory API rate limits** (`ApiRateLimiter`): per-process only; not shared across worker/API instances. Residual risk, accepted and documented in `docs/THREAT_MODEL.md`.
 - **Split audit chains**: proxy JSONL audit log is hash-chained separately from the `audit_events` DB table; they are not yet merged into one chain.
 - **HTTPS host-level only**: plain HTTP lab targets only. `CONNECT` tunnels expose host/port, not path or method (no TLS interception).
-- **Findings not yet deduped**: dedup + OWASP mapping deferred to M4. Two tools reporting the same issue produce two findings.
-- **Report endpoint is a 501 stub** until M4 (HTML/PDF rendering).
+- **Dedup aliases are curated and empty by default**: `policy/rule_aliases.yaml` sets source priority (`semgrep`, `trivy`, `zap`, `nuclei`, `bola`) but currently defines no cross-tool aliases, so the same issue reported by two tools under different rule IDs stays two findings (same-fingerprint rows from one rule are merged, source priority picks the deterministic primary). Adding an alias is a reviewed policy change; unknown tools/rules keep `<tool>:<rule_id>` and are never merged across tools.
+- **OWASP mapping covers reviewed rules/CWEs only**: `policy/owasp_map.yaml` maps the reviewed rule keys (Semgrep shell=True/eval, ZAP 10038/10098, BOLA object read) and a small CWE set to Top 10:2025 / API Top 10:2023. Anything else is rendered as **Unmapped** (35 of 70 Juice Shop findings and 5 of 8 crAPI findings in the sample run) — never guessed.
+- **PDF is a pure-Python ReportLab fallback, not a browser engine**: WeasyPrint's native pango/cairo libraries were not installed and no system package was added. The PDF is generated from the same sanitised report context/model as the HTML (not by parsing HTML in a browser), with escaped paragraph text, plain-text evidence blocks, no remote assets, no hyperlinks/annotations, no JavaScript/embedded files, and no network access (canary-tested). Layout is a single-column A4 document with built-in fonts only (Helvetica/Courier).
+- **Report contents are read-time derived**: `GET /jobs/{id}/findings` and reports dedup/map stored raw rows at read time; the database keeps raw scanner findings. `findings_count` on job detail is the deduplicated count. The report's scope audit summary excludes `report.requested` so downloading a report does not change the summary shown in that report.
+- **HTML report is a static document**: no JavaScript, remote fonts or images; inline CSS only, CSP meta plus response headers (`default-src 'none'; style-src 'unsafe-inline'`). References are rendered as links only when they match `^https?://\S+$`; everything else is shown as text.
 - **Shared host uid**: scanner containers run as `$(id -u):$(id -g)`; output dirs are created by the worker so the non-root container can write.
 - **Trivy DB is unsigned / refresh cadence**: the offline DB bundle is fetched by the digest-pinned Trivy image; `metadata.json` records `NextUpdate` (2026-12-27T07:15Z for the captured DB).
 - **ZAP is baseline (passive) only**: `zap-baseline.py` (spider + passive checks) runs through the egress proxy; the optional ZAP active profile is **not implemented** — ZAP sends no attack requests in v1. Baseline starts from the allowlist-derived target URL and follows links the proxy permits.

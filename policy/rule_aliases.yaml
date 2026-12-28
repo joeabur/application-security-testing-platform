@@ -1,0 +1,18 @@
+# Cross-tool rule aliases and deterministic primary-source priority for finding
+# deduplication (see docs/PLAN.md §8.3).
+#
+# Keys are tool-qualified rule ids ("<tool>:<rule_id>"); values are a curated
+# unified rule_key. Rules without an alias keep rule_key "<tool>:<rule_id>" and
+# are never merged across tools. Only add an alias after reviewing that two
+# tools really report the same weakness on the same location.
+version: 1
+# Highest priority first: the primary finding's title/description/location are
+# taken from the highest-priority source; the deterministic tie-break is
+# (tool, rule_id, scan_run_id, finding_id).
+source_priority:
+  - semgrep
+  - trivy
+  - zap
+  - nuclei
+  - bola
+aliases: {}

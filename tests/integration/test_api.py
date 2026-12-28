@@ -17,9 +17,18 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from appsec_platform.api.app import create_app
 from appsec_platform.api.ratelimit import ApiRateLimiter
+from appsec_platform.audit.service import verify_audit_chain
 from appsec_platform.core.config import Settings
 from appsec_platform.core.security import IssuedToken
-from appsec_platform.db.models import ApiToken, AuditEvent, Finding, Job, Upload
+from appsec_platform.db.models import (
+    ApiToken,
+    AuditEvent,
+    CheckResult,
+    Finding,
+    Job,
+    ScanRun,
+    Upload,
+)
 from appsec_platform.db.session import create_db_engine, create_session_factory
 from tests.integration.helpers import ALL_SCOPES, auth_header
 
@@ -235,15 +244,20 @@ def test_scopes_are_enforced(
         client.get(f"/api/v1/jobs/{job_id}/report", headers=auth_header(reader)).status_code == 403
     )
 
-    # reports token can reach the (not yet implemented) report endpoint
+    # reports token can render the report but cannot read jobs or findings
     report = client.get(f"/api/v1/jobs/{job_id}/report", headers=auth_header(reports))
-    assert report.status_code == 501
-    assert report.json()["error"]["code"] == "not_implemented"
+    assert report.status_code == 200
+    assert report.headers["content-type"].startswith("text/html")
+    assert "Tests that did not run" in report.text
     assert client.get(f"/api/v1/jobs/{job_id}", headers=auth_header(reports)).status_code == 403
+    assert (
+        client.get(f"/api/v1/jobs/{job_id}/findings", headers=auth_header(reports)).status_code
+        == 403
+    )
 
     denied = [row for row in _audit_rows(session_factory) if row.event_type == "authz.denied"]
-    # upload, create, get, findings, report, cancel, report, get = 8 scope denials.
-    assert len(denied) == 8
+    # upload, create, get, findings, report, cancel, report, get, findings = 9 scope denials.
+    assert len(denied) == 9
     assert all(row.decision == "deny" and row.reason == "insufficient_scope" for row in denied)
 
 
@@ -655,30 +669,248 @@ def test_cancel_unknown_job_is_404(client: TestClient, writer_token: IssuedToken
     assert response.status_code == 404
 
 
-def test_report_stub_returns_501_and_audits(
+def test_report_renders_html_and_pdf_with_headers_and_audit(
     client: TestClient,
     make_token: Callable[..., IssuedToken],
     session_factory: sessionmaker[Session],
 ) -> None:
     reports = make_token(("reports:read",), name="reports")
     writer = make_token(ALL_SCOPES, name="writer")
-    job = _create_job(client, auth_header(writer)).json()["job"]
-    headers = auth_header(reports)
-    for fmt in ("html", "pdf"):
-        response = client.get(f"/api/v1/jobs/{job['id']}/report?format={fmt}", headers=headers)
-        assert response.status_code == 501
-        assert response.json()["error"]["code"] == "not_implemented"
-    bad_format = client.get(f"/api/v1/jobs/{job['id']}/report?format=xml", headers=headers)
+    writer_headers = auth_header(writer)
+    job = _create_job(client, writer_headers).json()["job"]
+    job_id = uuid.UUID(job["id"])
+
+    hostile = json.loads((ROOT / "tests/fixtures/reports/hostile_findings.json").read_text())
+    finding = json.loads(json.dumps(hostile[0]).replace("CANARY_BASE", "http://127.0.0.1:9"))
+    with session_factory() as session:
+        job_row = session.get(Job, job_id)
+        assert job_row is not None
+        runs = (
+            session.execute(
+                select(ScanRun).where(ScanRun.job_id == job_id).order_by(ScanRun.scanner)
+            )
+            .scalars()
+            .all()
+        )
+        semgrep_run = next(run for run in runs if run.scanner == "semgrep")
+        trivy_run = next(run for run in runs if run.scanner == "trivy")
+        semgrep_run.status = "completed"
+        semgrep_run.exit_code = 1
+        semgrep_run.reason = "1 finding(s)"
+        semgrep_run.tool_version = "1.189.0"
+        semgrep_run.image_ref = "semgrep/semgrep@sha256:" + "a" * 64
+        semgrep_run.started_at = datetime(2026, 12, 28, 0, 0, 1, tzinfo=UTC)
+        semgrep_run.finished_at = datetime(2026, 12, 28, 0, 0, 4, tzinfo=UTC)
+        trivy_run.status = "not_assessed"
+        trivy_run.exit_code = None
+        trivy_run.reason = "missing_trivy_db"
+        trivy_run.started_at = datetime(2026, 12, 28, 0, 0, 1, tzinfo=UTC)
+        trivy_run.finished_at = datetime(2026, 12, 28, 0, 0, 5, tzinfo=UTC)
+        job_row.status = "completed"
+        job_row.started_at = datetime(2026, 12, 28, 0, 0, 1, tzinfo=UTC)
+        job_row.finished_at = datetime(2026, 12, 28, 0, 0, 6, tzinfo=UTC)
+        semgrep_check = session.execute(
+            select(CheckResult).where(CheckResult.run_id == semgrep_run.id)
+        ).scalar_one()
+        semgrep_check.status = "FAIL"
+        semgrep_check.reason = "1 finding(s)"
+        trivy_check = session.execute(
+            select(CheckResult).where(CheckResult.run_id == trivy_run.id)
+        ).scalar_one()
+        trivy_check.status = "NOT_ASSESSED"
+        trivy_check.reason = "missing_trivy_db"
+        session.add(
+            Finding(
+                id=uuid.UUID(finding["id"]),
+                job_id=job_id,
+                scan_run_id=semgrep_run.id,
+                fingerprint=finding["fingerprint"],
+                title=finding["title"],
+                description=finding["description"],
+                severity=finding["severity"],
+                confidence=finding["confidence"],
+                cwe=finding["cwe"],
+                owasp=finding["owasp"],
+                cvss=finding["cvss"],
+                target=finding["target"],
+                location=finding["location"],
+                evidence=finding["evidence"],
+                remediation=finding["remediation"],
+                references=finding["references"],
+                sources=finding["sources"],
+                created_at=datetime(2026, 12, 28, 0, 0, 4, tzinfo=UTC),
+            )
+        )
+        session.commit()
+
+    report_headers = auth_header(reports)
+    expected_headers = {
+        "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store",
+    }
+
+    html = client.get(f"/api/v1/jobs/{job_id}/report?format=html", headers=report_headers)
+    assert html.status_code == 200
+    assert html.headers["content-type"] == "text/html; charset=utf-8"
+    for name, value in expected_headers.items():
+        assert html.headers[name] == value
+    body = html.text
+    assert body.startswith("<!DOCTYPE html>")
+    assert "&lt;script&gt;" in body
+    assert "<script" not in body.lower()
+    assert "&lt;img" in body and "<img" not in body.lower()
+    assert 'href="javascript:' not in body.lower()
+    assert "Tests that did not run" in body
+    assert "missing_trivy_db" in body
+    assert "2026-12-28T00:00:05Z" in body
+    assert "hostile-rule" in body
+
+    pdf = client.get(f"/api/v1/jobs/{job_id}/report?format=pdf", headers=report_headers)
+    assert pdf.status_code == 200
+    assert pdf.headers["content-type"] == "application/pdf"
+    assert pdf.headers["content-disposition"] == f'attachment; filename="report-{job_id}.pdf"'
+    for name, value in expected_headers.items():
+        assert pdf.headers[name] == value
+    assert pdf.content.startswith(b"%PDF-")
+    assert b"%%EOF" in pdf.content
+    for marker in (b"/JavaScript", b"/JS", b"/URI", b"/OpenAction", b"/Annots", b"/Launch"):
+        assert marker not in pdf.content
+    assert b"Tests that did not run" in pdf.content
+    assert b"missing_trivy_db" in pdf.content
+
+    bad_format = client.get(f"/api/v1/jobs/{job_id}/report?format=xml", headers=report_headers)
     assert bad_format.status_code == 422
-    missing = client.get(f"/api/v1/jobs/{uuid.uuid4()}/report", headers=headers)
+    missing = client.get(f"/api/v1/jobs/{uuid.uuid4()}/report", headers=report_headers)
     assert missing.status_code == 404
+    assert missing.json()["error"]["code"] == "job_not_found"
+
     requested = [
         row for row in _audit_rows(session_factory) if row.event_type == "report.requested"
     ]
-    assert [(row.reason, row.details["format"]) for row in requested] == [
-        ("not_implemented", "html"),
-        ("not_implemented", "pdf"),
+    assert [
+        (
+            row.decision,
+            row.reason,
+            row.details["format"],
+            row.details["findings"],
+            row.details["not_run"],
+        )
+        for row in requested
+    ] == [
+        ("allow", None, "html", 1, 1),
+        ("allow", None, "pdf", 1, 1),
     ]
+    assert all(
+        row.actor == f"token:{reports.token_id}"
+        and row.target_id == "lab-juice-shop"
+        and row.details["job_id"] == str(job_id)
+        for row in requested
+    )
+    with session_factory() as session:
+        assert verify_audit_chain(session).ok is True
+
+
+def test_report_render_failure_returns_500_and_audits_deny(
+    client: TestClient,
+    make_token: Callable[..., IssuedToken],
+    session_factory: sessionmaker[Session],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    reports = make_token(("reports:read",), name="reports")
+    writer = make_token(ALL_SCOPES, name="writer")
+    job = _create_job(client, auth_header(writer)).json()["job"]
+
+    def _boom(_context: Any) -> bytes:
+        raise RuntimeError("renderer exploded")
+
+    monkeypatch.setattr("appsec_platform.api.jobs.render_pdf", _boom)
+    response = client.get(
+        f"/api/v1/jobs/{job['id']}/report?format=pdf", headers=auth_header(reports)
+    )
+    assert response.status_code == 500
+    assert response.json()["error"] == {
+        "code": "report_render_failed",
+        "message": "report rendering failed",
+    }
+    denied = [
+        row
+        for row in _audit_rows(session_factory)
+        if row.event_type == "report.requested" and row.decision == "deny"
+    ]
+    assert len(denied) == 1
+    assert denied[0].reason == "render_failed"
+    assert denied[0].details == {"job_id": job["id"], "format": "pdf"}
+    with session_factory() as session:
+        assert verify_audit_chain(session).ok is True
+
+
+def test_findings_endpoint_and_job_detail_use_deduplicated_findings(
+    settings: Settings,
+    session_factory: sessionmaker[Session],
+    make_token: Callable[..., IssuedToken],
+) -> None:
+    alias_settings = settings.model_copy(
+        update={"rule_aliases_path": ROOT / "tests/fixtures/dedup/aliases.yaml"}
+    )
+    app = create_app(settings=alias_settings, session_factory=session_factory)
+    issued = make_token(ALL_SCOPES, name="writer")
+    headers = auth_header(issued)
+    with TestClient(app) as local_client:
+        body = _create_job(local_client, headers, scanners=["semgrep"]).json()
+        job_id = uuid.UUID(body["job"]["id"])
+        run_id = uuid.UUID(body["runs"][0]["id"])
+        rows = json.loads(
+            (ROOT / "tests/fixtures/dedup/duplicate_findings.json").read_text(encoding="utf-8")
+        )
+        with session_factory() as session:
+            for index, row in enumerate(rows):
+                session.add(
+                    Finding(
+                        id=uuid.UUID(row["id"]),
+                        job_id=job_id,
+                        scan_run_id=run_id,
+                        fingerprint=row["fingerprint"],
+                        title=row["title"],
+                        description=row["description"],
+                        severity=row["severity"],
+                        confidence=row["confidence"],
+                        cwe=row["cwe"],
+                        owasp=row["owasp"],
+                        cvss=row["cvss"],
+                        target=row["target"],
+                        location=row["location"],
+                        evidence=row["evidence"],
+                        remediation=row["remediation"],
+                        references=row["references"],
+                        sources=row["sources"],
+                        created_at=datetime(2026, 12, 28, 0, 0, index, tzinfo=UTC),
+                    )
+                )
+            session.commit()
+
+        detail = local_client.get(f"/api/v1/jobs/{job_id}", headers=headers)
+        assert detail.status_code == 200
+        assert detail.json()["findings_count"] == 1
+        findings = local_client.get(f"/api/v1/jobs/{job_id}/findings", headers=headers)
+        assert findings.status_code == 200
+        merged = findings.json()["findings"]
+        assert len(merged) == 1
+        assert list(VALIDATOR.iter_errors(merged[0])) == []
+        assert merged[0]["id"] == rows[0]["id"]
+        assert [source["tool"] for source in merged[0]["sources"]] == ["zap", "nuclei"]
+        assert {source["finding_id"] for source in merged[0]["sources"]} == {rows[0]["id"]}
+        assert merged[0]["severity"] == "high"
+        assert merged[0]["cwe"] == [79, 80]
+        assert merged[0]["owasp"] == [
+            {"framework": "owasp-top10-2025", "id": "A05", "name": "Injection"}
+        ]
+        report = local_client.get(f"/api/v1/jobs/{job_id}/report?format=html", headers=headers)
+        assert report.status_code == 200
+        assert "Findings: <strong>1</strong> deduplicated" in report.text
+        assert "raw rows: 2" in report.text
+        assert "cross-site-scripting" in report.text and "xss-reflected" in report.text
 
 
 def test_findings_endpoint_shapes_rows_as_schema_documents(

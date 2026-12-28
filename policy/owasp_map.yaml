@@ -1,0 +1,67 @@
+# OWASP mapping table (see docs/PLAN.md §8.4).
+#
+# Lookup order for a deduplicated finding:
+#   1. rule_key (canonical unified key or "<tool>:<rule_id>" from the sources)
+#   2. CWE id(s) on the finding
+# A finding with no matching rule or CWE stays explicitly "unmapped".
+#
+# Categories below were checked against the official lists on 2026-12-27:
+#   OWASP Top 10:2025       https://owasp.org/Top10/2025/
+#   OWASP API Security 2023 https://owasp.org/API-Security/editions/2023/en/0x11-t10/
+# Only high-confidence mappings are listed; ambiguous CWEs stay unmapped.
+version: 1
+frameworks:
+  owasp-top10-2025:
+    A01: Broken Access Control
+    A02: Security Misconfiguration
+    A03: Software Supply Chain Failures
+    A04: Cryptographic Failures
+    A05: Injection
+    A06: Insecure Design
+    A07: Authentication Failures
+    A08: Software or Data Integrity Failures
+    A09: Security Logging and Alerting Failures
+    A10: Mishandling of Exceptional Conditions
+  owasp-api-top10-2023:
+    API1: Broken Object Level Authorization
+    API2: Broken Authentication
+    API3: Broken Object Property Level Authorization
+    API4: Unrestricted Resource Consumption
+    API5: Broken Function Level Authorization
+    API6: Unrestricted Access to Sensitive Business Flows
+    API7: Server Side Request Forgery
+    API8: Security Misconfiguration
+    API9: Improper Inventory Management
+    API10: Unsafe Consumption of APIs
+
+rules:
+  "semgrep:python-subprocess-shell-true":
+    - {framework: owasp-top10-2025, id: A05}
+  "semgrep:python-eval-untrusted":
+    - {framework: owasp-top10-2025, id: A05}
+  # ZAP baseline alerts: missing CSP and cross-domain (CORS) misconfiguration.
+  "zap:10038":
+    - {framework: owasp-top10-2025, id: A02}
+  "zap:10098":
+    - {framework: owasp-top10-2025, id: A02}
+  # ZAP 10109 (Modern Web Application) is informational and intentionally
+  # unmapped. The harmless lab-fixture Nuclei template is also unmapped.
+  "bola:crapi-object-read":
+    - {framework: owasp-api-top10-2023, id: API1}
+
+cwes:
+  # Broken Access Control (2025): path traversal, IDOR and SSRF.
+  22: [{framework: owasp-top10-2025, id: A01}]
+  639: [{framework: owasp-top10-2025, id: A01}]
+  918: [{framework: owasp-top10-2025, id: A01}]
+  # Cryptographic Failures (2025): cleartext transport, weak certificate
+  # validation and insufficiently protected credentials.
+  295: [{framework: owasp-top10-2025, id: A04}]
+  319: [{framework: owasp-top10-2025, id: A04}]
+  522: [{framework: owasp-top10-2025, id: A04}]
+  # Injection (2025): OS command, XSS, SQL injection and code injection.
+  78: [{framework: owasp-top10-2025, id: A05}]
+  79: [{framework: owasp-top10-2025, id: A05}]
+  89: [{framework: owasp-top10-2025, id: A05}]
+  94: [{framework: owasp-top10-2025, id: A05}]
+  95: [{framework: owasp-top10-2025, id: A05}]

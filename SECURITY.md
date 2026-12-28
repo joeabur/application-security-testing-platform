@@ -27,6 +27,9 @@ problem. This project has no bug bounty.
   shell/argument injection into scanner containers.
 - Audit chain integrity problems (undetected tampering of `audit_events` or the
   proxy JSONL audit log).
+- Report rendering issues: script/HTML injection in the HTML report, active
+  content or annotations in the PDF, or any network request made by report
+  rendering.
 
 ## Out of scope
 
@@ -44,5 +47,7 @@ See [README.md](README.md#limitations) and
 [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md). The main accepted limitations are:
 HTTPS entries are host/port-only (no path or method enforcement), scanner
 containers share a host uid for bind mounts, API rate limits are per-process
-in memory, and the proxy JSONL chain and database audit chain are separate
-chains.
+in memory, the proxy JSONL chain and database audit chain are separate chains,
+dedup aliases are curated/empty by default, OWASP mapping leaves unreviewed
+rules as Unmapped, and the PDF is rendered by the pure-Python ReportLab
+fallback from the sanitised report model rather than a browser engine.

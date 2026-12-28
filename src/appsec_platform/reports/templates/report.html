@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<title>Security scan report - {{ report.job_id }}</title>
+<style>
+  :root { color-scheme: light; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         margin: 0 auto; max-width: 1040px; padding: 24px; color: #1f2328; line-height: 1.45; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; border-bottom: 1px solid #d0d7de; padding-bottom: 4px; margin-top: 32px; }
+  h3 { font-size: 1.05rem; margin: 0 0 8px; }
+  h4 { font-size: 0.95rem; margin: 16px 0 4px; }
+  h5 { font-size: 0.85rem; margin: 10px 0 2px; color: #57606a; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 0.9rem; }
+  th, td { border: 1px solid #d0d7de; padding: 6px 8px; text-align: left; vertical-align: top;
+           overflow-wrap: anywhere; }
+  th { background: #f6f8fa; font-weight: 600; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; }
+  pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 4px; padding: 10px;
+        white-space: pre-wrap; overflow-wrap: anywhere; margin: 4px 0 8px; }
+  .meta { font-size: 0.9rem; }
+  .muted { color: #57606a; }
+  .badge { display: inline-block; border: 1px solid #d0d7de; border-radius: 10px; padding: 1px 8px;
+           margin-right: 4px; font-size: 0.78rem; background: #f6f8fa; }
+  .sev-critical { background: #4c0519; color: #fff; border-color: #4c0519; }
+  .sev-high { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+  .sev-medium { background: #b45309; color: #fff; border-color: #b45309; }
+  .sev-low { background: #a16207; color: #fff; border-color: #a16207; }
+  .sev-info, .sev-unknown { background: #e5e7eb; color: #111827; }
+  .finding { border: 1px solid #d0d7de; border-radius: 6px; padding: 14px 16px; margin: 14px 0; }
+  .finding dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; font-size: 0.88rem; }
+  .finding dt { font-weight: 600; }
+  .finding dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 32px; font-size: 0.8rem; color: #57606a; border-top: 1px solid #d0d7de;
+           padding-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Application Security Scan Report</h1>
+  <p class="muted">Generated {{ report.generated_at }}</p>
+  <table class="meta">
+    <tbody>
+      <tr><th>Job ID</th><td><code>{{ report.job_id }}</code></td></tr>
+      <tr><th>Target</th><td>{{ report.target_id }}</td></tr>
+      <tr><th>Job status</th><td>{{ report.job_status }}</td></tr>
+      <tr><th>Scanners</th><td>{{ report.scanners | join(", ") }}</td></tr>
+      <tr><th>Created</th><td>{{ report.job_created_at or "unknown" }}</td></tr>
+      <tr><th>Started</th><td>{{ report.job_started_at or "unknown" }}</td></tr>
+      <tr><th>Finished</th><td>{{ report.job_finished_at or "unknown" }}</td></tr>
+    </tbody>
+  </table>
+</header>
+
+<section id="summary">
+  <h2>Summary</h2>
+  <p>
+    Findings: <strong>{{ report.findings | length }}</strong> deduplicated
+    (raw rows: {{ report.raw_finding_count }}).
+    Unmapped to an OWASP category: <strong>{{ report.unmapped_count }}</strong>.
+  </p>
+  <h3>By severity</h3>
+  <table>
+    <thead><tr><th>Severity</th><th>Findings</th></tr></thead>
+    <tbody>
+      {% for severity, count in report.severity_counts %}
+      <tr><td>{{ severity }}</td><td>{{ count }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <h3>By OWASP category</h3>
+  {% if report.owasp_counts %}
+  <table>
+    <thead><tr><th>Framework</th><th>Category</th><th>Name</th><th>Findings</th></tr></thead>
+    <tbody>
+      {% for item in report.owasp_counts %}
+      <tr><td>{{ item.framework }}</td><td>{{ item.id }}</td><td>{{ item.name }}</td><td>{{ item.count }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No findings are mapped to an OWASP category.</p>
+  {% endif %}
+</section>
+
+<section id="tests-not-run">
+  <h2>Tests that did not run</h2>
+  {% if report.not_run %}
+  <p>Every <code>ERROR</code> and <code>NOT_ASSESSED</code> check is listed here. These checks did not pass.</p>
+  <table>
+    <thead><tr><th>Check</th><th>Status</th><th>Reason</th><th>Timestamp</th><th>Exit code</th></tr></thead>
+    <tbody>
+      {% for check in report.not_run %}
+      <tr>
+        <td><code>{{ check.check_key }}</code></td>
+        <td>{{ check.status }}</td>
+        <td>{{ check.reason or "unknown" }}</td>
+        <td>{{ check.timestamp or "unknown" }}</td>
+        <td>{{ check.exit_code if check.exit_code is not none else "-" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>All configured checks ran; none reported ERROR or NOT_ASSESSED.</p>
+  {% endif %}
+</section>
+
+<section id="findings">
+  <h2>Findings</h2>
+  {% if report.findings %}
+  {% for finding in report.findings %}
+  <article class="finding" id="finding-{{ finding.id }}">
+    <h3>{{ finding.title }}</h3>
+    <p>
+      <span class="badge sev-{{ finding.severity }}">{{ finding.severity }}</span>
+      <span class="badge">confidence: {{ finding.confidence }}</span>
+      {% if finding.cwe %}
+      {% for cwe in finding.cwe %}<span class="badge">CWE-{{ cwe }}</span>{% endfor %}
+      {% endif %}
+      {% if finding.owasp %}
+      {% for item in finding.owasp %}<span class="badge">{{ item.framework }} {{ item.id }} {{ item.name }}</span>{% endfor %}
+      {% else %}
+      <span class="badge">OWASP: Unmapped</span>
+      {% endif %}
+    </p>
+    <p>{{ finding.description }}</p>
+    <dl>
+      <dt>Target</dt><dd>{{ finding.target_id }}</dd>
+      <dt>Location</dt><dd>{{ finding.location_kind }}: {{ finding.location_text }}</dd>
+      <dt>Finding ID</dt><dd><code>{{ finding.id }}</code></dd>
+      <dt>Fingerprint</dt><dd><code>{{ finding.fingerprint }}</code></dd>
+    </dl>
+    {% if finding.evidence %}
+    <h4>Evidence (redacted)</h4>
+    {% for item in finding.evidence %}
+    <h5>{{ item.label }}</h5>
+    <pre>{{ item.text }}</pre>
+    {% endfor %}
+    {% endif %}
+    {% if finding.remediation %}
+    <h4>Remediation</h4>
+    <p>{{ finding.remediation }}</p>
+    {% endif %}
+    {% if finding.references %}
+    <h4>References</h4>
+    <ul>
+      {% for reference in finding.references %}
+      <li><a href="{{ reference }}" rel="noopener noreferrer">{{ reference }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <h4>Sources</h4>
+    <table>
+      <thead><tr><th>Tool</th><th>Version</th><th>Rule</th><th>Scan run</th></tr></thead>
+      <tbody>
+        {% for source in finding.sources %}
+        <tr>
+          <td>{{ source.tool }}</td>
+          <td>{{ source.tool_version }}</td>
+          <td><code>{{ source.rule_id }}</code></td>
+          <td><code>{{ source.scan_run_id }}</code></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+  {% endfor %}
+  {% else %}
+  <p>No findings were recorded for this job.</p>
+  {% endif %}
+</section>
+
+<section id="checks">
+  <h2>Checks</h2>
+  {% if report.checks %}
+  <table>
+    <thead><tr><th>Check</th><th>Scanner</th><th>Status</th><th>Reason</th><th>Exit code</th><th>Timestamp</th></tr></thead>
+    <tbody>
+      {% for check in report.checks %}
+      <tr>
+        <td><code>{{ check.check_key }}</code></td>
+        <td>{{ check.scanner or "-" }}</td>
+        <td>{{ check.status }}</td>
+        <td>{{ check.reason or "unknown" }}</td>
+        <td>{{ check.exit_code if check.exit_code is not none else "-" }}</td>
+        <td>{{ check.timestamp or "unknown" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No checks were recorded for this job.</p>
+  {% endif %}
+</section>
+
+<section id="audit">
+  <h2>Scope and job audit summary</h2>
+  <p class="muted">Counts from the platform's hash-chained audit log for this job.</p>
+  {% if report.scope_summary %}
+  <table>
+    <thead><tr><th>Event</th><th>Decision</th><th>Reason</th><th>Count</th></tr></thead>
+    <tbody>
+      {% for item in report.scope_summary %}
+      <tr><td><code>{{ item.event_type }}</code></td><td>{{ item.decision or "-" }}</td><td>{{ item.reason or "-" }}</td><td>{{ item.count }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No audit events were found for this job.</p>
+  {% endif %}
+</section>
+
+<section id="runs">
+  <h2>Tool versions and pinned images</h2>
+  {% if report.runs %}
+  <table>
+    <thead><tr><th>Scanner</th><th>Profile</th><th>Status</th><th>Exit</th><th>Reason</th><th>Tool version</th><th>Image / digest</th></tr></thead>
+    <tbody>
+      {% for run in report.runs %}
+      <tr>
+        <td>{{ run.scanner }}</td>
+        <td>{{ run.profile }}</td>
+        <td>{{ run.status }}</td>
+        <td>{{ run.exit_code if run.exit_code is not none else "-" }}</td>
+        <td>{{ run.reason or "-" }}</td>
+        <td>{{ run.tool_version or "-" }}</td>
+        <td><code>{{ run.image_ref or "-" }}</code></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No scanner runs were recorded for this job.</p>
+  {% endif %}
+</section>
+
+<section id="limitations">
+  <h2>Limitations</h2>
+  <ul>
+    {% for item in report.limitations %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<footer>
+  Generated by application-security-testing-platform. Target-derived content is escaped as text;
+  evidence shown is the redacted, size-capped copy stored with each finding.
+</footer>
+</body>
+</html>

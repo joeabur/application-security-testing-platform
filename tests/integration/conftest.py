@@ -183,6 +183,10 @@ def settings(database_url: str, tmp_path: Path) -> Settings:
         allowlist_path=ROOT / "config/allowlist.yaml",
         scanners_config_path=ROOT / "config/scanners.yaml",
         rules_dir=ROOT / "rules/semgrep",
+        redaction_config_path=ROOT / "config/redaction.yaml",
+        bola_config_path=ROOT / "config/bola_crapi.yaml",
+        rule_aliases_path=ROOT / "policy/rule_aliases.yaml",
+        owasp_map_path=ROOT / "policy/owasp_map.yaml",
         worker_poll_interval_seconds=0.01,
     )
 

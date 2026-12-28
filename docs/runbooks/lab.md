@@ -171,8 +171,65 @@ What the outcomes mean:
 
 Real end-to-end coverage lives in `tests/integration/test_real_worker_lab.py`
 (ZAP vs Juice Shop, Nuclei vs `lab-scope-fixture`, BOLA vs crAPI with and
-without credentials). Those tests skip with `NOT_ASSESSED:` when the lab or
-crAPI is not running.
+without credentials, and full five-scanner jobs with HTML/PDF reports vs Juice
+Shop and crAPI). Those tests skip with `NOT_ASSESSED:` when the lab or crAPI is
+not running.
+
+## Full lab run and reports (M4)
+
+A full job uses all five scanners: `semgrep` + `trivy` over an uploaded archive
+and `zap`, `nuclei`, `bola` against the target's allowlisted URL:
+
+```bash
+# Juice Shop: upload vulnerable_dependencies.zip, all five scanners.
+curl -sS -X POST http://127.0.0.1:8000/api/v1/uploads \
+  -H "Authorization: Bearer $TOKEN" \
+  -F "file=@tests/fixtures/uploads/vulnerable_dependencies.zip"
+# -> {"upload_id": "<UPLOAD_ID>", ...}
+
+curl -sS -X POST http://127.0.0.1:8000/api/v1/jobs \
+  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d '{"target_id":"lab-juice-shop","upload_id":"<UPLOAD_ID>",
+       "scanners":["semgrep","trivy","zap","nuclei","bola"]}'
+
+# crAPI: export the four CRAPI_BOLA_* variables in the worker process first
+# (see "BOLA lab credentials"), upload good.zip and use target_id lab-crapi.
+```
+
+The worker runs the scanners; poll `GET /api/v1/jobs/<JOB_ID>` until
+`status` is `completed`. The BOLA check on `lab-juice-shop` is recorded as
+`NOT_ASSESSED` (`bola_target_unsupported`) and appears in the report's "Tests
+that did not run" section.
+
+Render and download reports (token needs `reports:read`):
+
+```bash
+curl -sS -D report.headers \
+  -H "Authorization: Bearer $TOKEN" \
+  "http://127.0.0.1:8000/api/v1/jobs/$JOB_ID/report?format=html" -o report.html
+curl -sS -D report-pdf.headers \
+  -H "Authorization: Bearer $TOKEN" \
+  "http://127.0.0.1:8000/api/v1/jobs/$JOB_ID/report?format=pdf" -o report.pdf
+```
+
+Both responses carry `Content-Security-Policy: default-src 'none';
+style-src 'unsafe-inline'`, `X-Content-Type-Options: nosniff`,
+`Referrer-Policy: no-referrer` and `Cache-Control: no-store`; the PDF is served
+as `application/pdf` with `Content-Disposition: attachment`. Reports are static
+self-contained documents: inline CSS only, no remote assets/scripts, no PDF
+links/JS/embedded files. Each successful or failed render is audited as
+`report.requested`. The checked-in examples under `docs/samples/` were captured
+from the real lab with:
+
+```bash
+APPSEC_SAMPLES_DIR=docs/samples \
+  uv run pytest tests/integration/test_real_worker_lab.py -k real_full_lab -q
+```
+
+That test starts a throw-away Postgres container, creates an API app, uploads
+the archive through `POST /api/v1/uploads`, creates the job through
+`POST /api/v1/jobs`, runs the real worker, and downloads both formats through
+the API endpoints with a `reports:read` token.
 
 ## Troubleshooting
 
@@ -191,3 +248,8 @@ crAPI is not running.
 | Dynamic check is `ERROR` with `redaction_config_invalid` | `config/redaction.yaml` is missing or invalid; the scanner is not run unredacted |
 | ZAP check is `ERROR` with `zap_exit_code_mismatch` | ZAP reported WARN/FAIL alerts (or missing output) with a contradictory exit code; inspect `data/runs/<run_id>/stdout.log` and `stderr.log` |
 | crAPI web UI/API not reachable on `127.0.0.1:8888` | Start crAPI with `scripts/lab_up.sh --with-crapi`; check `docker ps` for `appsec-ui-crapi-web` and the crAPI containers |
+| Report endpoint returns `403 insufficient_scope` | The token lacks `reports:read`; create/use a token with that scope |
+| Report endpoint returns `422` | `format` must be `html` or `pdf` |
+| Report endpoint returns `404 job_not_found` | The job id does not exist (no report audit event is written) |
+| Report endpoint returns `500 report_render_failed` | The renderer raised; the response is audited as `report.requested` deny `render_failed` with job id/format. Check API logs for the exception |
+| API fails to start with an invalid rule alias or OWASP map error | `policy/rule_aliases.yaml` or `policy/owasp_map.yaml` failed strict validation (version, framework/category, duplicate entries, alias self-reference); fix the policy file |

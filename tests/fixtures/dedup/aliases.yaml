@@ -1,0 +1,13 @@
+# Test fixture: two tool rule ids alias one unified key.
+version: 1
+source_priority:
+  - semgrep
+  - trivy
+  - zap
+  - nuclei
+  - bola
+aliases:
+  "zap:cross-site-scripting": "web:reflected-xss"
+  "nuclei:xss-reflected": "web:reflected-xss"
+  "zap:10038": "web:missing-csp"
+  "semgrep:missing-csp": "web:missing-csp"

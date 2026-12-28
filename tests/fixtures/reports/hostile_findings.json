@@ -1,0 +1,50 @@
+[
+  {
+    "schema_version": "1.0",
+    "id": "01900000-0000-7000-8000-0000000000b3",
+    "fingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+    "title": "<script>alert('title')</script>",
+    "description": "<img src=x onerror=\"fetch('CANARY_BASE/img')\"> <iframe src=\"CANARY_BASE/frame\"></iframe> <svg onload=\"fetch('CANARY_BASE/svg')\"></svg> style background:url(CANARY_BASE/css) template {{7*7}}",
+    "severity": "high",
+    "confidence": "high",
+    "cwe": [
+      79
+    ],
+    "owasp": [],
+    "cvss": null,
+    "target": {
+      "target_id": "lab-juice-shop",
+      "scheme": "http",
+      "host": "juice-shop",
+      "port": 3000
+    },
+    "location": {
+      "kind": "endpoint",
+      "url": "CANARY_BASE/path?x=<script>",
+      "method": "GET",
+      "parameter": "q"
+    },
+    "evidence": {
+      "request_redacted": "GET /?q=<iframe src=\"CANARY_BASE/req\"> HTTP/1.1\nAuthorization: [REDACTED]",
+      "response_redacted": "<svg onload=\"fetch('CANARY_BASE/resp')\"> & \"quoted\"",
+      "notes": "{{7*7}} <script>fetch('CANARY_BASE/note')</script>"
+    },
+    "remediation": "<a href=\"javascript:alert(1)\">fix</a>",
+    "references": [
+      "CANARY_BASE/ref",
+      "javascript:alert(1)",
+      "data:text/html,<script>alert(1)</script>",
+      "https://example.invalid/ok"
+    ],
+    "sources": [
+      {
+        "tool": "zap",
+        "tool_version": "2.17.1",
+        "rule_id": "hostile-rule",
+        "scan_run_id": "01900000-0000-7000-8000-0000000000a3",
+        "finding_id": "01900000-0000-7000-8000-0000000000b3"
+      }
+    ],
+    "created_at": "2026-12-28T06:16:18.187762Z"
+  }
+]

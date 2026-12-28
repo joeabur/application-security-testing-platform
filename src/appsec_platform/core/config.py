@@ -25,6 +25,8 @@ class Settings(BaseSettings):
     nuclei_templates_dir: Path = Field(default=Path("rules/nuclei"))
     redaction_config_path: Path = Field(default=Path("config/redaction.yaml"))
     bola_config_path: Path = Field(default=Path("config/bola_crapi.yaml"))
+    rule_aliases_path: Path = Field(default=Path("policy/rule_aliases.yaml"))
+    owasp_map_path: Path = Field(default=Path("policy/owasp_map.yaml"))
 
     docker_bin: str = Field(default="docker")
     scan_network: str = Field(default="appsec-scan-net")

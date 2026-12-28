@@ -1,13 +1,14 @@
-"""Job creation, inspection, cancellation and the report stub."""
+"""Job creation, inspection, cancellation, deduplicated findings and reports."""
 
 from __future__ import annotations
 
+import logging
 import uuid
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Request
-from fastapi.responses import JSONResponse
-from sqlalchemy import func, select
+from fastapi.responses import HTMLResponse, JSONResponse, Response
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -29,11 +30,41 @@ from appsec_platform.api.serializers import (
 from appsec_platform.core.ids import uuid7_str
 from appsec_platform.db.models import CheckResult, Finding, Job, ScanRun, Upload
 from appsec_platform.db.session import session_dependency
+from appsec_platform.findings.dedup import dedupe_findings
+from appsec_platform.reports.html import render_html
+from appsec_platform.reports.pdf import render_pdf
+from appsec_platform.reports.service import collect_report
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1", tags=["jobs"])
 
+_REPORT_HEADERS = {
+    "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Cache-Control": "no-store",
+}
 
-def _job_detail(session: Session, job: Job) -> dict[str, Any]:
+
+def _job_findings(session: Session, job_id: uuid.UUID, request: Request) -> list[dict[str, Any]]:
+    rows = (
+        session.execute(
+            select(Finding)
+            .where(Finding.job_id == job_id)
+            .order_by(Finding.created_at.asc(), Finding.id.asc())
+        )
+        .scalars()
+        .all()
+    )
+    return dedupe_findings(
+        [finding_to_dict(row) for row in rows],
+        aliases=request.app.state.rule_aliases,
+        owasp_map=request.app.state.owasp_map,
+        cap_text=request.app.state.redactor.redact_text,
+    )
+
+
+def _job_detail(session: Session, job: Job, request: Request) -> dict[str, Any]:
     runs = (
         session.execute(
             select(ScanRun)
@@ -52,9 +83,7 @@ def _job_detail(session: Session, job: Job) -> dict[str, Any]:
         .scalars()
         .all()
     )
-    findings_count = session.execute(
-        select(func.count()).select_from(Finding).where(Finding.job_id == job.id)
-    ).scalar_one()
+    findings_count = len(_job_findings(session, job.id, request))
     return {
         "job": job_to_dict(job),
         "runs": [run_to_dict(run) for run in runs],
@@ -88,7 +117,7 @@ def create_job(
             )
         ).scalar_one_or_none()
         if existing is not None:
-            return JSONResponse(status_code=200, content=_job_detail(session, existing))
+            return JSONResponse(status_code=200, content=_job_detail(session, existing, request))
 
     allowlist = request.app.state.allowlist
     scanners_config = request.app.state.scanners_config
@@ -202,44 +231,38 @@ def create_job(
         ).scalar_one_or_none()
         if existing is None:
             raise
-        return JSONResponse(status_code=200, content=_job_detail(session, existing))
-    return JSONResponse(status_code=201, content=_job_detail(session, job))
+        return JSONResponse(status_code=200, content=_job_detail(session, existing, request))
+    return JSONResponse(status_code=201, content=_job_detail(session, job, request))
 
 
 @router.get("/jobs/{job_id}")
 def get_job(
     job_id: uuid.UUID,
+    request: Request,
     session: Annotated[Session, Depends(session_dependency)],
     _principal: Annotated[Principal, Depends(require_scope("jobs:read"))],
 ) -> dict[str, Any]:
-    return _job_detail(session, _get_job_or_404(session, job_id))
+    return _job_detail(session, _get_job_or_404(session, job_id), request)
 
 
 @router.get("/jobs/{job_id}/findings")
 def get_job_findings(
     job_id: uuid.UUID,
+    request: Request,
     session: Annotated[Session, Depends(session_dependency)],
     _principal: Annotated[Principal, Depends(require_scope("jobs:read"))],
 ) -> dict[str, Any]:
     _get_job_or_404(session, job_id)
-    rows = (
-        session.execute(
-            select(Finding)
-            .where(Finding.job_id == job_id)
-            .order_by(Finding.created_at.asc(), Finding.id.asc())
-        )
-        .scalars()
-        .all()
-    )
     return {
         "job_id": str(job_id),
-        "findings": [finding_to_dict(row) for row in rows],
+        "findings": _job_findings(session, job_id, request),
     }
 
 
 @router.post("/jobs/{job_id}/cancel")
 def cancel_job(
     job_id: uuid.UUID,
+    request: Request,
     session: Annotated[Session, Depends(session_dependency)],
     principal: Annotated[Principal, Depends(require_scope("jobs:write"))],
 ) -> dict[str, Any]:
@@ -285,25 +308,66 @@ def cancel_job(
         details={"job_id": str(job.id), "was_queued": was_queued},
     )
     session.commit()
-    return _job_detail(session, job)
+    return _job_detail(session, job, request)
 
 
 @router.get("/jobs/{job_id}/report")
 def get_job_report(
     job_id: uuid.UUID,
+    request: Request,
     session: Annotated[Session, Depends(session_dependency)],
     principal: Annotated[Principal, Depends(require_scope("reports:read"))],
     format: Literal["html", "pdf"] = "html",
-) -> dict[str, Any]:
+) -> Response:
     job = _get_job_or_404(session, job_id)
+    actor = f"token:{principal.token_id}"
+    context = collect_report(
+        session,
+        job,
+        aliases=request.app.state.rule_aliases,
+        owasp_map=request.app.state.owasp_map,
+        redactor=request.app.state.redactor,
+    )
+    try:
+        if format == "html":
+            html_body = render_html(context)
+        else:
+            pdf_body = render_pdf(context)
+    except Exception as exc:
+        logger.exception("report rendering failed for job %s", job_id)
+        audit(
+            session,
+            actor=actor,
+            event_type="report.requested",
+            decision="deny",
+            target_id=job.target_id,
+            reason="render_failed",
+            details={"job_id": str(job.id), "format": format},
+        )
+        session.commit()
+        raise ApiError(500, "report_render_failed", "report rendering failed") from exc
     audit(
         session,
-        actor=f"token:{principal.token_id}",
+        actor=actor,
         event_type="report.requested",
-        decision="deny",
+        decision="allow",
         target_id=job.target_id,
-        reason="not_implemented",
-        details={"job_id": str(job.id), "format": format, "milestone": "M4"},
+        reason=None,
+        details={
+            "job_id": str(job.id),
+            "format": format,
+            "findings": len(context.findings),
+            "not_run": len(context.not_run),
+        },
     )
     session.commit()
-    raise ApiError(501, "not_implemented", "report rendering is implemented in milestone M4")
+    if format == "html":
+        return HTMLResponse(content=html_body, headers=_REPORT_HEADERS)
+    return Response(
+        content=pdf_body,
+        media_type="application/pdf",
+        headers={
+            **_REPORT_HEADERS,
+            "Content-Disposition": f'attachment; filename="report-{job_id}.pdf"',
+        },
+    )

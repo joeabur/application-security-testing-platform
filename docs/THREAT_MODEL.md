@@ -1,7 +1,7 @@
 # Threat model
 
-Status: current for milestones M0–M3 (prompt 2C). M4 controls that are not
-implemented yet are marked **planned** and are not claimed as present.
+Status: current for milestones M0–M4 (prompt 2D). No report/dedup controls are
+marked planned; remaining limitations are listed in §7 and §8.
 
 ## 1. System summary
 
@@ -32,6 +32,9 @@ Data flows:
    allowlisted lab target on `lab-net`.
 6. Worker → uploaded source (read-only bind mount) and run output directory
    (read-write bind mount).
+7. API → operator: reads stored runs/checks/findings/audit events, dedups and
+   maps them, and renders HTML or PDF in-process (no outbound network fetch,
+   no browser engine) for `reports:read` clients.
 
 ## 2. Assets
 
@@ -74,12 +77,12 @@ Data flows:
 | Scanner edge | Worker + Docker daemon | Scanner containers processing untrusted source code or target responses |
 | Egress edge | Egress proxy | Scanner containers' outbound requests (every request re-validated) |
 | Lab edge | Proxy | Deliberately vulnerable Juice Shop / crAPI / fixture responses |
-| Report edge (planned M4) | Operator browser | Finding text/evidence derived from target content |
+| Report edge (M4) | Operator browser | Finding text/evidence derived from target content (escaped; no scripts/remote assets; PDF has no active content) |
 
 The worker's Docker socket access is the most privileged component; it is
 never exposed to scanner containers.
 
-## 5. Security controls in place (M0–M2)
+## 5. Security controls in place (M0–M4)
 
 | Area | Control | Evidence |
 |---|---|---|
@@ -95,6 +98,8 @@ never exposed to scanner containers.
 | Audit | PostgreSQL `audit_events` is append-only via trigger (UPDATE/DELETE/TRUNCATE rejected) and hash-chained; concurrent appends serialise on an advisory lock; `verify-audit` CLI detects edits, deletions and reordering. Proxy JSONL audit is hash-chained too. | `src/appsec_platform/audit/`, `migrations/versions/0001_initial.py`, `tests/integration/test_audit_db.py` |
 | State honesty | Missing Docker, missing Trivy DB, missing upload, cancellation and scanner errors never become PASS; they become `NOT_ASSESSED` or `ERROR` with a reason | `src/appsec_platform/scanners/`, `jobs/worker.py`, adapter tests |
 | Supply chain | Base/scanner/lab images pinned by digest; scanner images and rules are verified by tests; uv lockfile; GitHub Actions pinned to commit SHAs | `Dockerfile`, `config/scanners.yaml`, `lab/docker-compose.lab.yml`, `.github/workflows/ci.yml` |
+| Dedup and OWASP mapping (M4) | Dedup by stored fingerprint for unaliased findings; aliased findings recompute `sha256(rule_key, target_id, location_key, parameter)`; merge max severity/confidence, union CWEs/references/sources, deterministic primary by source priority; strict alias/map validation; unmapped stays empty | `policy/rule_aliases.yaml`, `policy/owasp_map.yaml`, `src/appsec_platform/findings/`, `tests/unit/test_dedup.py`, `test_owasp_map.py` |
+| Reports (M4) | Jinja2 autoescape + `StrictUndefined`, no `\|safe`; only validated `http(s)` references become links; CSP meta + headers `default-src 'none'; style-src 'unsafe-inline'`, nosniff, no-referrer, no-store; no remote assets; pure-Python ReportLab PDF with escaped text, no links/JS/embedded files; canary server zero-fetch tests | `src/appsec_platform/reports/`, `src/appsec_platform/api/jobs.py`, `tests/unit/test_reports.py`, `tests/integration/test_api.py`, `test_real_worker_lab.py` |
 
 ## 6. Abuse cases and mitigations
 
@@ -120,7 +125,7 @@ never exposed to scanner containers.
 | A1 | Stolen/guessed token or timing leak | 128-bit random id + 256-bit secret, Argon2id verification, constant-time compare inside Argon2; tokens never logged or stored in clear | `tests/unit/test_core.py`, `tests/integration/test_api.py` |
 | A2 | Low-privilege token performs privileged actions | Explicit scope dependency on every route; 403 `insufficient_scope` + audit; role separation tested | `tests/integration/test_api.py` |
 | A3 | Revoked token still works | `revoked_at` checked on every request | `tests/integration/test_api.py` |
-| A4 | Token/secret echoed in errors or audit | Validation errors strip raw input values; auth audit records only token id/reason; tests assert the raw token never appears in error bodies or audit details | `tests/integration/test_api.py`, `test_cli.py` |
+| A4 | Token/secret echoed in errors or audit | Validation errors strip raw input values; auth audit records only token id/reason; tests assert the raw token never appears in error bodies or audit details; report rendering redacts free text and evidence | `tests/integration/test_api.py`, `test_cli.py`, `tests/unit/test_reports.py` |
 | A5 | Brute force / abuse | Per-token and per-target rate limits, 429 with `Retry-After` | `tests/integration/test_api.py` |
 | A6 | Hostile upload escapes the upload directory | In-memory validation then server-named writes; traversal/absolute/symlink/duplicate/encrypted/special entries rejected; caps on compressed/extracted size and count | `tests/unit/test_uploads.py`, `tests/integration/test_api.py` |
 | A7 | Zip bomb / disk exhaustion | `max_upload_bytes`, `max_extracted_bytes`, `max_upload_files`; extraction abort checked against actual written bytes | `tests/unit/test_uploads.py`, `tests/integration/test_api.py` |
@@ -141,7 +146,22 @@ never exposed to scanner containers.
 | D6 | Tool/target text injects secrets or oversized data into stored findings | Every evidence string goes through `Redactor` (`config/redaction.yaml`) with byte cap `4096` and `…[truncated]`; canary-token tests assert redaction; invalid config → `ERROR` without running | `tests/unit/test_redact.py`, `test_zap_adapter.py`, `test_nuclei_adapter.py`, `test_bola_adapter.py`, `test_execution.py` |
 | D7 | Missing BOLA user config is reported as PASS | Missing/empty `CRAPI_BOLA_*` env vars or missing proxy → `NOT_ASSESSED` (`bola_user_config_missing` / `proxy_not_configured`), never `PASS` | `tests/unit/test_bola_checker.py`, `tests/integration/test_real_worker_lab.py` |
 
-### 6.4 Supply chain and operations
+### 6.4 Reports, dedup and mapping (M4)
+
+| # | Abuse case | Mitigation | Test |
+|---|---|---|---|
+| R1 | Hostile target/tool content executes script in the HTML report (XSS, event handlers, `javascript:` links, frames, SVG, CSS `url()` fetches) | Jinja2 autoescape with `select_autoescape` and `StrictUndefined`; no `\|safe`; target/tool strings escaped as text; tag/attribute whitelist; `href` only emitted for `^https?://\S+$` references; CSP meta and response headers; no remote scripts/fonts/images | `tests/unit/test_reports.py` (hostile fixture + HTML parser whitelist + canary), `tests/integration/test_api.py` |
+| R2 | Report rendering or viewing causes outbound network requests (SSRF / tracking / canary) | HTML contains no external resources (inline CSS only); PDF is built from the sanitised model with ReportLab and never fetches HTML/URLs; canary server records zero hits for both renderers | `tests/unit/test_reports.py` canary tests |
+| R3 | PDF carries active content (JavaScript, launch actions, embedded files, remote links/annotations) | Reportlab flowables only: escaped `Paragraph`, plain-text `Preformatted`, `Table`, no links/annotations/JS; test asserts `/JavaScript`, `/JS`, `/OpenAction`, `/Launch`, `/URI`, `/Annots`, `/AcroForm`, `/EmbeddedFile`, `/RichMedia`, `/XFA` absent | `tests/unit/test_reports.py`, `tests/integration/test_api.py`, `test_real_worker_lab.py` |
+| R4 | Template syntax in finding data (`{{7*7}}`) is evaluated server-side | Jinja2 renders finding data as values, never as template source; test asserts literal `{{7*7}}` appears while `49` does not | `tests/unit/test_reports.py` |
+| R5 | Secrets/PII leak into report HTML/PDF or API responses | Report service passes every free-text field through `Redactor` (`config/redaction.yaml`) and only emits redacted evidence; `CRAPI_BOLA_*` credential canary test asserts absence from findings, HTML and PDF | `tests/unit/test_reports.py`, `tests/integration/test_real_worker_lab.py` |
+| R6 | Renderer error returns an empty/successful report or hides the failure | Render exception → HTTP 500 `report_render_failed` and audited `report.requested` deny `render_failed` with job/format; audit chain still verifies | `tests/integration/test_api.py::test_report_render_failure_returns_500_and_audits_deny` |
+| R7 | Dedup merges unrelated issues or picks a non-deterministic primary | Unaliased rules keep `<tool>:<rule_id>` and only merge on the same stored fingerprint; aliased rules recompute the canonical fingerprint from rule key/target/location/parameter; primary sorted by `(source_priority, tool, rule_id, scan_run_id, finding_id)`; same-tool ties by finding id; invalid alias policy rejected at load | `tests/unit/test_dedup.py` (both input orders, different target/param, unknown tools) |
+| R8 | OWASP map guesses a category or accepts a malformed policy | Rule key first, CWE fallback only when no rule entry matched; unmapped emits `[]`/Unmapped; strict map validation (framework/category enum, entry keys, duplicate entries, CWE positive ints, version) | `tests/unit/test_owasp_map.py`, `tests/unit/test_dedup.py` |
+| R9 | Report download mutates the audit summary shown in the report itself | Report context excludes `report.requested` events from the scope audit summary; success/deny events are still recorded in the audit log after rendering | `tests/unit/test_reports.py`, `tests/integration/test_api.py` |
+| R10 | Report access without the right scope or for a missing job | Endpoint requires `reports:read`; `404 job_not_found` before audit for missing job; invalid format rejected with 422; scope denials audited | `tests/integration/test_api.py` |
+
+### 6.5 Supply chain and operations
 
 | # | Abuse case | Mitigation |
 |---|---|---|
@@ -164,8 +184,9 @@ never exposed to scanner containers.
 - Protection of `/proc` or other containers on `scan-net` from a compromised
   scanner; only the proxy is on `scan-net` and it exposes only port 8080.
 - Availability/HA of the API, worker or PostgreSQL.
-- Dedup, OWASP mapping and HTML/PDF reports are M4 work; the report endpoint
-  returns `501 not_implemented` until then.
+- Browser rendering of the HTML report is out of scope: the report is a static
+  HTML download/response with CSP, not a hosted multi-user web UI. PDF
+  rendering does not execute HTML/JavaScript in a browser engine.
 
 ## 8. Accepted residual risks
 
@@ -186,15 +207,22 @@ never exposed to scanner containers.
    write the PostgreSQL `audit_events` chain. Each is independently
    tamper-evident, but they are not cross-anchored to each other; unifying
    them is future work.
-5. **Findings are not yet deduplicated.** `GET /api/v1/jobs/{id}/findings`
-   returns stored rows in their schema form; cross-tool dedup and merging is
-   M4.
+5. **Dedup is curated, not exhaustive.** `GET /api/v1/jobs/{id}/findings` and
+   reports deduplicate at read time. Same-fingerprint rows merge and source
+   priority is deterministic, but `policy/rule_aliases.yaml` currently defines
+   no cross-tool aliases, so semantically equivalent issues from two tools
+   under different rule IDs remain separate findings until a reviewed alias is
+   added. Unmapped rules/CWEs remain Unmapped in OWASP mapping.
 6. **Proxy decisions are not in the DB audit chain.** Until the proxy sink is
    wired to PostgreSQL, proxy allow/deny events live only in the proxy JSONL
    file on the host (directory `data/proxy-audit/`).
-7. **No report rendering yet.** `GET /api/v1/jobs/{id}/report` validates the
-   format, audits the request and returns `501`; HTML/PDF escaping and SSRF
-   protections are M4.
+7. **PDF is a pure-Python ReportLab fallback.** WeasyPrint's native
+   pango/cairo libraries were not available, so the PDF is rendered from the
+   same sanitised report context/model as the HTML using ReportLab's built-in
+   fonts and flowables (single-column A4, no browser engine). It does not
+   fetch HTML or any remote resource and emits no links, annotations, active
+   content or embedded files (canary/marker-tested); visual fidelity is
+   simpler than a browser-rendered PDF.
 8. **Dynamic scanners are deliberately narrow.** ZAP runs baseline/passive
    checks only (the active profile is not implemented). Nuclei can only run
    templates listed in `rules/nuclei/allowlist.yaml` (sha256-pinned, `http`

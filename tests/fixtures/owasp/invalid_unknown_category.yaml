@@ -1,0 +1,8 @@
+version: 1
+frameworks:
+  owasp-top10-2025:
+    A05: Injection
+rules:
+  "semgrep:python-eval-untrusted":
+    - {framework: owasp-top10-2025, id: A99}
+cwes: {}

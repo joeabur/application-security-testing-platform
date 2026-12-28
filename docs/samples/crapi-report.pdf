@@ -1,0 +1,3666 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/Contents 14 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 13 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/Contents 15 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 13 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+7 0 obj
+<<
+/Contents 16 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 13 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+8 0 obj
+<<
+/Contents 17 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 13 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+9 0 obj
+<<
+/Contents 18 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 13 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+10 0 obj
+<<
+/Contents 19 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 13 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+11 0 obj
+<<
+/PageMode /UseNone /Pages 13 0 R /Type /Catalog
+>>
+endobj
+12 0 obj
+<<
+/Author (application-security-testing-platform) /CreationDate (D:20000101000000+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (Target lab-crapi) /Title (Security scan report - 01a2bb5e-259f-7730-9141-486bd161d1ec) /Trapped /False
+>>
+endobj
+13 0 obj
+<<
+/Count 6 /Kids [ 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R ] /Type /Pages
+>>
+endobj
+14 0 obj
+<<
+/Length 9735
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.5 Tf 9 TL ET
+.341176 .376471 .415686 rg
+BT 1 0 0 1 45.35433 25.51181 Tm (application-security-testing-platform - report 01a2bb5e-259f-7730-9141-486bd161d1ec) Tj T* ET
+BT 1 0 0 1 526.1538 25.51181 Tm (Page 1) Tj T* ET
+Q
+q
+1 0 0 1 51.35433 768.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 18 Tf 22 TL (Application Security Scan Report) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 755.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2 Tm /F1 9 Tf 11 TL (Generated 2026-12-28T06:37:45.089262Z) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 749.5354 cm
+Q
+q
+1 0 0 1 45.35433 621.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 128 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 115 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Field) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 115 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Value) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 99 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Job ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 99 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-259f-7730-9141-486bd161d1ec) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 83 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Target) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 83 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (lab-crapi) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Job status) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (completed) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Scanners) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (semgrep, trivy, zap, nuclei, bola) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Created) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2026-12-28T06:37:19.135886Z) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Started) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2026-12-28T06:37:19.164792Z) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Finished) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2026-12-28T06:37:44.896299Z) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 128 m 504.5669 128 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 128 l S
+n 504.5669 0 m 504.5669 128 l S
+n 0 112 m 504.5669 112 l S
+n 0 96 m 504.5669 96 l S
+n 0 80 m 504.5669 80 l S
+n 0 64 m 504.5669 64 l S
+n 0 48 m 504.5669 48 l S
+n 0 32 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 90.82205 0 m 90.82205 128 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 591.5354 cm
+q
+.121569 .137255 .156863 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (Summary) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 575.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (Findings: 8 deduplicated \(raw rows: 8\). Unmapped to an OWASP category: 5.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 556.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (By severity) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 442.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 112 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 99 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Severity) Tj T* ET
+Q
+Q
+q
+1 0 0 1 331.9685 99 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Findings) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 83 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (critical) Tj T* ET
+Q
+Q
+q
+1 0 0 1 331.9685 83 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (0) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (high) Tj T* ET
+Q
+Q
+q
+1 0 0 1 331.9685 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (medium) Tj T* ET
+Q
+Q
+q
+1 0 0 1 331.9685 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (low) Tj T* ET
+Q
+Q
+q
+1 0 0 1 331.9685 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (3) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (info) Tj T* ET
+Q
+Q
+q
+1 0 0 1 331.9685 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (unknown) Tj T* ET
+Q
+Q
+q
+1 0 0 1 331.9685 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (0) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 112 m 504.5669 112 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 112 l S
+n 504.5669 0 m 504.5669 112 l S
+n 0 96 m 504.5669 96 l S
+n 0 80 m 504.5669 80 l S
+n 0 64 m 504.5669 64 l S
+n 0 48 m 504.5669 48 l S
+n 0 32 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 327.9685 0 m 327.9685 112 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 423.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (By OWASP category) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 357.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 64 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Framework) Tj T* ET
+Q
+Q
+q
+1 0 0 1 145.2787 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Category) Tj T* ET
+Q
+Q
+q
+1 0 0 1 215.9181 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Name) Tj T* ET
+Q
+Q
+q
+1 0 0 1 427.8362 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Findings) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (owasp-api-top10-2023) Tj T* ET
+Q
+Q
+q
+1 0 0 1 145.2787 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (API1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 215.9181 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Broken Object Level Authorization) Tj T* ET
+Q
+Q
+q
+1 0 0 1 427.8362 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (owasp-top10-2025) Tj T* ET
+Q
+Q
+q
+1 0 0 1 145.2787 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (A02) Tj T* ET
+Q
+Q
+q
+1 0 0 1 215.9181 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Security Misconfiguration) Tj T* ET
+Q
+Q
+q
+1 0 0 1 427.8362 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (owasp-top10-2025) Tj T* ET
+Q
+Q
+q
+1 0 0 1 145.2787 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (A05) Tj T* ET
+Q
+Q
+q
+1 0 0 1 215.9181 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Injection) Tj T* ET
+Q
+Q
+q
+1 0 0 1 427.8362 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 64 m 504.5669 64 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 64 l S
+n 504.5669 0 m 504.5669 64 l S
+n 0 48 m 504.5669 48 l S
+n 0 32 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 141.2787 0 m 141.2787 64 l S
+n 211.9181 0 m 211.9181 64 l S
+n 423.8362 0 m 423.8362 64 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 327.5354 cm
+q
+.121569 .137255 .156863 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (Tests that did not run) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 311.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (All configured checks ran; none reported ERROR or NOT_ASSESSED.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 281.5354 cm
+q
+.121569 .137255 .156863 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (Findings) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 262.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Another user's vehicle location is readable \(BOLA\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 248.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (Severity: high | Confidence: high | CWE: CWE-639 | owasp-api-top10-2023 API1 Broken Object Level Authorization) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 209.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 27 Tm /F1 9 Tf 12 TL (Using the attacker user's token, GET /identity/api/v2/vehicle/1929186d\205/location returned HTTP 200 with the owner user's) Tj T* (object \(masked object id 1929186d\205\). The response object identifier matches the owner's object, so another user can read) Tj T* (the object.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 126.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 80 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Field) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Value) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Target) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (lab-crapi) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Location) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (endpoint: GET http://crapi-web:80/identity/api/v2/vehicle/1929186d\205/location) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Finding ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-2a46-71cd-86dd-1e6e6afdac6c) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Fingerprint) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1e358ab5097c61823b196090ea9b74fb62bed747cb09d7652f95c0bf804f7fc4) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 80 m 504.5669 80 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 80 l S
+n 504.5669 0 m 504.5669 80 l S
+n 0 64 m 504.5669 64 l S
+n 0 48 m 504.5669 48 l S
+n 0 32 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 90.82205 0 m 90.82205 80 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 110.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Evidence \(redacted\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 94.53543 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Request \(redacted\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 56.53543 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 3 28.8 Tm /F3 7.2 Tf 9 TL (GET /identity/api/v2/vehicle/1929186d\205/location HTTP/1.1) Tj T* (Host: crapi-web:80) Tj T* (Accept: application/json) Tj T* (Authorization: [REDACTED]) Tj T* ET
+Q
+ 
+endstream
+endobj
+15 0 obj
+<<
+/Length 9722
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.5 Tf 9 TL ET
+.341176 .376471 .415686 rg
+BT 1 0 0 1 45.35433 25.51181 Tm (application-security-testing-platform - report 01a2bb5e-259f-7730-9141-486bd161d1ec) Tj T* ET
+BT 1 0 0 1 526.1538 25.51181 Tm (Page 2) Tj T* ET
+Q
+q
+1 0 0 1 51.35433 779.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Response \(redacted\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 669.5354 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 3 100.8 Tm /F3 7.2 Tf 9 TL (HTTP/1.1 200 OK) Tj T* (Content-Type: application/json) Tj T*  T* ({) Tj T* (  "carId": "1929186d\205",) Tj T* (  "email": "[REDACTED_EMAIL]",) Tj T* (  "fullName": "[REDACTED]",) Tj T* (  "vehicleLocation": {) Tj T* (    "latitude": "[REDACTED]",) Tj T* (    "longitude": "[REDACTED]") Tj T* (  }) Tj T* (}) Tj T* ET
+Q
+q
+1 0 0 1 51.35433 653.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Notes) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 633.5354 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 3 10.8 Tm /F3 7.2 Tf 9 TL (rule: bola:crapi-object-read; attacker token read an object owned by the owner user; object identifiers ) Tj T* (masked to the first 8 characters + '\205'; object id: 1929186d\205; response object id: 1929186d\205) Tj T* ET
+Q
+q
+1 0 0 1 51.35433 617.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Remediation) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 592.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL -0.041254 Tw (Enforce object-level authorization on the server: derive the object owner from the authenticated principal and reject requests) Tj T* 0 Tw (for objects the principal does not own \(return 403 or 404\). Add regression tests for cross-user object access.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 576.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (References) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 563.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 548.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- https://cwe.mitre.org/data/definitions/639.html) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 532.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Sources) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 499.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 32 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Tool) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Version) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Rule) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Scan run) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (bola) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (3.12.16) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (crapi-object-read) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-25a7-70dc-9188-a40961358324) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 32 m 504.5669 32 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 32 l S
+n 504.5669 0 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 80.73071 0 m 80.73071 32 l S
+n 151.3701 0 m 151.3701 32 l S
+n 302.7402 0 m 302.7402 32 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 493.5354 cm
+Q
+q
+1 0 0 1 51.35433 474.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (python-subprocess-shell-true) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 460.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (Severity: high | Confidence: unknown | CWE: CWE-78 | owasp-top10-2025 A05 Injection) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 433.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL (subprocess is called with shell=True. Arguments that contain untrusted input can be interpreted by the shell \(command) Tj T* (injection, CWE-78\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 350.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 80 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Field) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Value) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Target) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (lab-crapi) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Location) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (file: app.py:4:12) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Finding ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-37e5-780b-8cf6-931249cb795b) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Fingerprint) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (ef32f461cd4eaa5342cab351af9ac916a500732d63e0f1efcc85942c5bbd47fc) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 80 m 504.5669 80 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 80 l S
+n 504.5669 0 m 504.5669 80 l S
+n 0 64 m 504.5669 64 l S
+n 0 48 m 504.5669 48 l S
+n 0 32 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 90.82205 0 m 90.82205 80 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 334.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (References) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 321.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- https://cwe.mitre.org/data/definitions/78.html) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 305.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Sources) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 272.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 32 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Tool) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Version) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Rule) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Scan run) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (semgrep) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1.189.0) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (python-subprocess-shell-true) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-259f-76e6-bfbf-da48d579c761) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 32 m 504.5669 32 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 32 l S
+n 504.5669 0 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 80.73071 0 m 80.73071 32 l S
+n 151.3701 0 m 151.3701 32 l S
+n 302.7402 0 m 302.7402 32 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 266.5354 cm
+Q
+q
+1 0 0 1 51.35433 247.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Content Security Policy \(CSP\) Header Not Set) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 233.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (Severity: medium | Confidence: high | CWE: CWE-693 | owasp-top10-2025 A02 Security Misconfiguration) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 170.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 51 Tm /F1 9 Tf 12 TL (Content Security Policy \(CSP\) is an added layer of security that helps to detect and mitigate certain types of attacks,) Tj T* (including Cross Site Scripting \(XSS\) and data injection attacks. These attacks are used for everything from data theft to site) Tj T* (defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare) Tj T* (approved sources of content that browsers should be allowed to load on that page \227 covered types are JavaScript, CSS,) Tj T* (HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 87.53543 cm
+q
+.964706 .972549 .980392 rg
+n 0 80 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Field) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Value) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Target) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (lab-crapi) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Location) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (endpoint: GET http://crapi-web:80/) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Finding ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-8a2c-7835-8607-1a20b9bcb6e3) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Fingerprint) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (658abdfddd68d6cbc2aeb5d096451e27ba6aaaa1429b4eece19703d21849d691) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 80 m 504.5669 80 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 80 l S
+n 504.5669 0 m 504.5669 80 l S
+n 0 64 m 504.5669 64 l S
+n 0 48 m 504.5669 48 l S
+n 0 32 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 90.82205 0 m 90.82205 80 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 71.53543 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Remediation) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 58.53543 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.) Tj T* ET
+Q
+Q
+ 
+endstream
+endobj
+16 0 obj
+<<
+/Length 10141
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.5 Tf 9 TL ET
+.341176 .376471 .415686 rg
+BT 1 0 0 1 45.35433 25.51181 Tm (application-security-testing-platform - report 01a2bb5e-259f-7730-9141-486bd161d1ec) Tj T* ET
+BT 1 0 0 1 526.1538 25.51181 Tm (Page 3) Tj T* ET
+Q
+q
+1 0 0 1 51.35433 779.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (References) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 766.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 751.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 736.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- https://www.w3.org/TR/CSP/) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 721.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- https://w3c.github.io/webappsec-csp/) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 706.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- https://web.dev/articles/csp) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 691.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- https://caniuse.com/#feat=contentsecuritypolicy) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 676.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- https://content-security-policy.com/) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 660.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Sources) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 627.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 32 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Tool) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Version) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Rule) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Scan run) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (zap) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2.17.1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (10038) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-25a5-73b5-931e-83cf844323d4) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 32 m 504.5669 32 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 32 l S
+n 504.5669 0 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 80.73071 0 m 80.73071 32 l S
+n 151.3701 0 m 151.3701 32 l S
+n 302.7402 0 m 302.7402 32 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 621.5354 cm
+Q
+q
+1 0 0 1 51.35433 602.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Missing Anti-clickjacking Header) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 588.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (Severity: medium | Confidence: medium | CWE: CWE-1021 | OWASP: Unmapped) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 561.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL (The response does not protect against 'ClickJacking' attacks. It should include either Content-Security-Policy with) Tj T* ('frame-ancestors' directive or X-Frame-Options.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 478.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 80 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Field) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Value) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Target) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (lab-crapi) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Location) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (endpoint: GET http://crapi-web:80/ \(parameter: x-frame-options\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Finding ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-8a2c-7a77-9aae-f504f1604ff9) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Fingerprint) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (b418810c1a6c144d8c6be3a24c1da583996d4e84729ed11304bde8852792cf87) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 80 m 504.5669 80 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 80 l S
+n 504.5669 0 m 504.5669 80 l S
+n 0 64 m 504.5669 64 l S
+n 0 48 m 504.5669 48 l S
+n 0 32 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 90.82205 0 m 90.82205 80 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 462.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Remediation) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 413.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 39 Tm /F1 9 Tf 12 TL (Modern Web browsers support the Content-Security-Policy and X-Frame-Options HTTP headers. Ensure one of them is set) Tj T* (on all web pages returned by your site/app. If you expect the page to be framed only by pages on your server \(e.g. it's part) Tj T* (of a FRAMESET\) then you'll want to use SAMEORIGIN, otherwise if you never expect the page to be framed, you should) Tj T* (use DENY. Alternatively consider implementing Content Security Policy's "frame-ancestors" directive.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 397.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (References) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 384.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 368.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Sources) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 335.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 32 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Tool) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Version) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Rule) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Scan run) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (zap) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2.17.1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (10020) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-25a5-73b5-931e-83cf844323d4) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 32 m 504.5669 32 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 32 l S
+n 504.5669 0 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 80.73071 0 m 80.73071 32 l S
+n 151.3701 0 m 151.3701 32 l S
+n 302.7402 0 m 302.7402 32 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 329.5354 cm
+Q
+q
+1 0 0 1 51.35433 310.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Server Leaks Version Information via "Server" HTTP Response Header Field) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 296.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (Severity: low | Confidence: high | CWE: CWE-497 | OWASP: Unmapped) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 269.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL (The web/application server is leaking version information via the "Server" HTTP response header. Access to such) Tj T* (information may facilitate attackers identifying other vulnerabilities your web/application server is subject to.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 186.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 80 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Field) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Value) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Target) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (lab-crapi) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Location) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (endpoint: GET http://crapi-web:80/) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Finding ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-8a2c-79d2-bcf6-0bac01ed99b4) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Fingerprint) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (46dce02b548492dfea366407a921e35d48d6aea90262f7efed539fa54b7f5951) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 80 m 504.5669 80 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 80 l S
+n 504.5669 0 m 504.5669 80 l S
+n 0 64 m 504.5669 64 l S
+n 0 48 m 504.5669 48 l S
+n 0 32 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 90.82205 0 m 90.82205 80 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 170.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Evidence \(redacted\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 154.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Notes) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 143.5354 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 3 1.8 Tm /F3 7.2 Tf 9 TL (evidence: openresty/1.27.1.2) Tj T* ET
+Q
+q
+1 0 0 1 51.35433 127.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Remediation) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 102.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL -0.002171 Tw (Ensure that your web server, application server, load balancer, etc. is configured to suppress the "Server" header or provide) Tj T* 0 Tw (generic details.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 86.53543 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (References) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 73.53543 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- https://httpd.apache.org/docs/current/mod/core.html#servertokens) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 58.53543 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552\(v=pandp.10) Tj T* ET
+Q
+Q
+ 
+endstream
+endobj
+17 0 obj
+<<
+/Length 9786
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.5 Tf 9 TL ET
+.341176 .376471 .415686 rg
+BT 1 0 0 1 45.35433 25.51181 Tm (application-security-testing-platform - report 01a2bb5e-259f-7730-9141-486bd161d1ec) Tj T* ET
+BT 1 0 0 1 526.1538 25.51181 Tm (Page 4) Tj T* ET
+Q
+q
+1 0 0 1 51.35433 778.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- https://www.troyhunt.com/shhh-dont-let-your-response-headers/) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 762.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Sources) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 729.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 32 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Tool) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Version) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Rule) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Scan run) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (zap) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2.17.1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (10036) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-25a5-73b5-931e-83cf844323d4) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 32 m 504.5669 32 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 32 l S
+n 504.5669 0 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 80.73071 0 m 80.73071 32 l S
+n 151.3701 0 m 151.3701 32 l S
+n 302.7402 0 m 302.7402 32 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 723.5354 cm
+Q
+q
+1 0 0 1 51.35433 704.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (X-Content-Type-Options Header Missing) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 690.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (Severity: low | Confidence: medium | CWE: CWE-693 | OWASP: Unmapped) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 639.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 39 Tm /F1 9 Tf 12 TL (The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet) Tj T* (Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be) Tj T* (interpreted and displayed as a content type other than the declared content type. Current \(early 2014\) and legacy versions) Tj T* (of Firefox will use the declared content type \(if one is set\), rather than performing MIME-sniffing.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 556.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 80 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Field) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Value) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Target) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (lab-crapi) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Location) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (endpoint: GET http://crapi-web:80/ \(parameter: x-content-type-options\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Finding ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-8a2d-74f3-a84a-eb482dca36d2) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Fingerprint) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (e75fdcb348e9b3647d825bdf3563062ea9a0b3b474b65e146704ab8a6d717199) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 80 m 504.5669 80 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 80 l S
+n 504.5669 0 m 504.5669 80 l S
+n 0 64 m 504.5669 64 l S
+n 0 48 m 504.5669 48 l S
+n 0 32 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 90.82205 0 m 90.82205 80 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 540.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Evidence \(redacted\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 524.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Notes) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 486.5354 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 3 28.8 Tm /F3 7.2 Tf 9 TL (otherinfo: This issue still applies to error type pages \(401, 403, 500, etc.\) as those pages are often s) Tj T* (till affected by injection issues, in which case there is still concern for browsers sniffing pages away) Tj T* ( from their actual content type.) Tj T* (At "High" threshold this scan rule will not alert on client or server error responses.) Tj T* ET
+Q
+q
+1 0 0 1 51.35433 470.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Remediation) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 421.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 39 Tm /F1 9 Tf 12 TL (Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the) Tj T* (X-Content-Type-Options header to 'nosniff' for all web pages. If possible, ensure that the end user uses a) Tj T* -0.007741 Tw (standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web) Tj T* 0 Tw (application/web server to not perform MIME-sniffing.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 405.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (References) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 380.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL (-) Tj T* (https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941\(v=vs.85) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 365.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- https://owasp.org/www-community/Security_Headers) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 349.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Sources) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 316.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 32 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Tool) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Version) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Rule) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Scan run) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (zap) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2.17.1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (10021) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-25a5-73b5-931e-83cf844323d4) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 32 m 504.5669 32 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 32 l S
+n 504.5669 0 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 80.73071 0 m 80.73071 32 l S
+n 151.3701 0 m 151.3701 32 l S
+n 302.7402 0 m 302.7402 32 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 310.5354 cm
+Q
+q
+1 0 0 1 51.35433 291.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Lab Fixture OK Marker) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 277.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (Severity: low | Confidence: unknown | OWASP: Unmapped) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 262.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (Harmless lab-only check that matches the fixture's OK marker.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 179.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 80 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Field) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Value) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Target) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (lab-crapi) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Location) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (endpoint: GET http://crapi-web:80/) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Finding ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-2c2c-7657-bcfd-3e78ef3960cf) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Fingerprint) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (08616e355ae59bef95acbc605dcccf5e4521aace666df5247e3ee08c8e86ab2f) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 80 m 504.5669 80 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 80 l S
+n 504.5669 0 m 504.5669 80 l S
+n 0 64 m 504.5669 64 l S
+n 0 48 m 504.5669 48 l S
+n 0 32 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 90.82205 0 m 90.82205 80 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 163.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Evidence \(redacted\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 147.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Request \(redacted\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 91.53543 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 3 46.8 Tm /F3 7.2 Tf 9 TL (GET / HTTP/1.1) Tj T* (Host: crapi-web) Tj T* (User-Agent: Mozilla/5.0 \(Windows NT 10.0; Win64; x64; rv:137.0\) Gecko/20100101 Firefox/137.0) Tj T* (Accept: */*) Tj T* (Accept-Language: en) Tj T* (Accept-Encoding: gzip) Tj T* ET
+Q
+q
+1 0 0 1 51.35433 75.53543 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Response \(redacted\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 55.53543 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 3 10.8 Tm /F3 7.2 Tf 9 TL (HTTP/1.1 200 OK) Tj T* (Connection: close) Tj T* ET
+Q
+ 
+endstream
+endobj
+18 0 obj
+<<
+/Length 11815
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.5 Tf 9 TL ET
+.341176 .376471 .415686 rg
+BT 1 0 0 1 45.35433 25.51181 Tm (application-security-testing-platform - report 01a2bb5e-259f-7730-9141-486bd161d1ec) Tj T* ET
+BT 1 0 0 1 526.1538 25.51181 Tm (Page 5) Tj T* ET
+Q
+q
+1 0 0 1 51.35433 610.5354 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 3 172.8 Tm /F3 7.2 Tf 9 TL (Content-Length: 1207) Tj T* (Accept-Ranges: bytes) Tj T* (Content-Type: text/html) Tj T* (Date: Mon, 28 Dec 2026 06:37:20 GMT) Tj T* (Etag: "68d1936b-4b7") Tj T* (Last-Modified: Mon, 22 Sep 2025 18:20:27 GMT) Tj T* (Server: openresty/1.27.1.2) Tj T*  T* (<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/images/favicon.ico"/) Tj T* (><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#) Tj T* (000000"/><meta http-equiv="cache-control" content="no-cache"/><meta http-equiv="Pragma" content="no-cach) Tj T* (e"/><meta http-equiv="Expires" content="0"/><meta name="keywords" content="OWASP, API, Top 10, BOLA, IDO) Tj T* (R, BFLA, Mass Assignment, Broken Object Level Authorization, Broken Function Level Authentication, Exces) Tj T* (sive Data Exposure, SSRF, Lack of Resources & Rate Limiting"/><meta name="description" content="complete) Tj T* (ly ridiculous API \(crAPI\) will help you to understand the ten most critical API security risks. crAPI is) Tj T* ( intentionally vulnerable to the OWASP API Top 10, but you\222ll be able to safely run it to educate/train ) Tj T* (yourself."/><link rel="apple-touch-icon" href="/images/logo192.png"/><link rel="manifest" href="/manifes) Tj T* (t.json"/><title>crAPI</title><script defer="defer" src="/static/js/main.8c78208c.js"></script><link href) Tj T* (="/static/css/main.dd33429d.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript t) Tj T* (o run this app.</noscript><div id="root"></div></body></html>) Tj T* ET
+Q
+q
+1 0 0 1 51.35433 594.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Notes) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 574.5354 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 3 10.8 Tm /F3 7.2 Tf 9 TL (template: lab-fixture-ok) Tj T* (tags: lab, fixture) Tj T* ET
+Q
+q
+1 0 0 1 51.35433 558.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Sources) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 525.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 32 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Tool) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Version) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Rule) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Scan run) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (nuclei) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (3.11.1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (lab-fixture-ok) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-25a6-7767-8eb0-be55af112afc) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 32 m 504.5669 32 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 32 l S
+n 504.5669 0 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 80.73071 0 m 80.73071 32 l S
+n 151.3701 0 m 151.3701 32 l S
+n 302.7402 0 m 302.7402 32 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 519.5354 cm
+Q
+q
+1 0 0 1 51.35433 500.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL (Modern Web Application) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 486.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (Severity: info | Confidence: medium | OWASP: Unmapped) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 459.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL (The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may) Tj T* (well be more effective than the standard one.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 376.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 80 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Field) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Value) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Target) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (lab-crapi) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Location) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (endpoint: GET http://crapi-web:80/) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Finding ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-8a2d-76b7-acad-08df48e46c2b) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (Fingerprint) Tj T* ET
+Q
+Q
+q
+1 0 0 1 94.82205 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (44bb07718b8dc48bab333f6909e52c085bc47b9ec4cac4b66295c882f3336294) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 80 m 504.5669 80 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 80 l S
+n 504.5669 0 m 504.5669 80 l S
+n 0 64 m 504.5669 64 l S
+n 0 48 m 504.5669 48 l S
+n 0 32 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 90.82205 0 m 90.82205 80 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 360.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Evidence \(redacted\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 344.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Notes) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 324.5354 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 3 10.8 Tm /F3 7.2 Tf 9 TL (otherinfo: No links have been found while there are scripts, which is an indication that this is a moder) Tj T* (n web application.) Tj T* ET
+Q
+q
+1 0 0 1 51.35433 308.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Remediation) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 295.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (This is an informational alert and so no changes are required.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 279.5354 cm
+q
+.341176 .376471 .415686 rg
+BT 1 0 0 1 0 2.2 Tm /F2 8.8 Tf 11 TL (Sources) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 246.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 32 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Tool) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Version) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Rule) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Scan run) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (zap) Tj T* ET
+Q
+Q
+q
+1 0 0 1 84.73071 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2.17.1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 155.3701 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (10109) Tj T* ET
+Q
+Q
+q
+1 0 0 1 306.7402 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (01a2bb5e-25a5-73b5-931e-83cf844323d4) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 32 m 504.5669 32 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 32 l S
+n 504.5669 0 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 80.73071 0 m 80.73071 32 l S
+n 151.3701 0 m 151.3701 32 l S
+n 302.7402 0 m 302.7402 32 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 240.5354 cm
+Q
+q
+1 0 0 1 51.35433 210.5354 cm
+q
+.121569 .137255 .156863 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (Checks) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 110.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 96 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 83 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Check) Tj T* ET
+Q
+Q
+q
+1 0 0 1 109.9591 83 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Scanner) Tj T* ET
+Q
+Q
+q
+1 0 0 1 165.4614 83 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Status) Tj T* ET
+Q
+Q
+q
+1 0 0 1 226.0094 83 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Reason) Tj T* ET
+Q
+Q
+q
+1 0 0 1 342.0598 83 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Exit) Tj T* ET
+Q
+Q
+q
+1 0 0 1 382.4252 83 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Timestamp) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (bola:crapi-bola) Tj T* ET
+Q
+Q
+q
+1 0 0 1 109.9591 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (bola) Tj T* ET
+Q
+Q
+q
+1 0 0 1 165.4614 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (FAIL) Tj T* ET
+Q
+Q
+q
+1 0 0 1 226.0094 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1 finding\(s\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 342.0598 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (0) Tj T* ET
+Q
+Q
+q
+1 0 0 1 382.4252 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2026-12-28T06:37:20.326836Z) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (nuclei:bundled-allowlist) Tj T* ET
+Q
+Q
+q
+1 0 0 1 109.9591 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (nuclei) Tj T* ET
+Q
+Q
+q
+1 0 0 1 165.4614 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (FAIL) Tj T* ET
+Q
+Q
+q
+1 0 0 1 226.0094 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1 finding\(s\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 342.0598 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (0) Tj T* ET
+Q
+Q
+q
+1 0 0 1 382.4252 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2026-12-28T06:37:20.812621Z) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (semgrep:default) Tj T* ET
+Q
+Q
+q
+1 0 0 1 109.9591 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (semgrep) Tj T* ET
+Q
+Q
+q
+1 0 0 1 165.4614 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (FAIL) Tj T* ET
+Q
+Q
+q
+1 0 0 1 226.0094 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1 finding\(s\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 342.0598 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 382.4252 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2026-12-28T06:37:23.813834Z) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (trivy:default) Tj T* ET
+Q
+Q
+q
+1 0 0 1 109.9591 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (trivy) Tj T* ET
+Q
+Q
+q
+1 0 0 1 165.4614 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (PASS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 226.0094 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (no vulnerable packages found) Tj T* ET
+Q
+Q
+q
+1 0 0 1 342.0598 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (0) Tj T* ET
+Q
+Q
+q
+1 0 0 1 382.4252 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2026-12-28T06:37:24.173722Z) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (zap:baseline-passive) Tj T* ET
+Q
+Q
+q
+1 0 0 1 109.9591 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (zap) Tj T* ET
+Q
+Q
+q
+1 0 0 1 165.4614 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (FAIL) Tj T* ET
+Q
+Q
+q
+1 0 0 1 226.0094 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (5 finding\(s\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 342.0598 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2) Tj T* ET
+Q
+Q
+q
+1 0 0 1 382.4252 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2026-12-28T06:37:44.877565Z) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 96 m 504.5669 96 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 96 l S
+n 504.5669 0 m 504.5669 96 l S
+n 0 80 m 504.5669 80 l S
+n 0 64 m 504.5669 64 l S
+n 0 48 m 504.5669 48 l S
+n 0 32 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 105.9591 0 m 105.9591 96 l S
+n 161.4614 0 m 161.4614 96 l S
+n 222.0094 0 m 222.0094 96 l S
+n 338.0598 0 m 338.0598 96 l S
+n 378.4252 0 m 378.4252 96 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 80.53543 cm
+q
+.121569 .137255 .156863 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (Scope and job audit summary) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 64.53543 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (Counts from the platform's hash-chained audit log for this job.) Tj T* ET
+Q
+Q
+ 
+endstream
+endobj
+19 0 obj
+<<
+/Length 10806
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 7.5 Tf 9 TL ET
+.341176 .376471 .415686 rg
+BT 1 0 0 1 45.35433 25.51181 Tm (application-security-testing-platform - report 01a2bb5e-259f-7730-9141-486bd161d1ec) Tj T* ET
+BT 1 0 0 1 526.1538 25.51181 Tm (Page 6) Tj T* ET
+Q
+q
+1 0 0 1 45.35433 662.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 128 504.5669 -16 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 115 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Event) Tj T* ET
+Q
+Q
+q
+1 0 0 1 185.6441 115 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Decision) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.2835 115 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Reason) Tj T* ET
+Q
+Q
+q
+1 0 0 1 437.9276 115 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Count) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 99 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (job.created) Tj T* ET
+Q
+Q
+q
+1 0 0 1 185.6441 99 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (allow) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.2835 99 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 437.9276 99 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 83 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (job.finished) Tj T* ET
+Q
+Q
+q
+1 0 0 1 185.6441 83 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (completed) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.2835 83 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 437.9276 83 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (job.started) Tj T* ET
+Q
+Q
+q
+1 0 0 1 185.6441 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (running) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.2835 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 437.9276 67 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (scan.result) Tj T* ET
+Q
+Q
+q
+1 0 0 1 185.6441 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (completed) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.2835 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1 finding\(s\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 437.9276 51 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (3) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (scan.result) Tj T* ET
+Q
+Q
+q
+1 0 0 1 185.6441 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (completed) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.2835 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (5 finding\(s\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 437.9276 35 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (scan.result) Tj T* ET
+Q
+Q
+q
+1 0 0 1 185.6441 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (completed) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.2835 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (no vulnerable packages found) Tj T* ET
+Q
+Q
+q
+1 0 0 1 437.9276 19 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (scan.started) Tj T* ET
+Q
+Q
+q
+1 0 0 1 185.6441 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (running) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.2835 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (-) Tj T* ET
+Q
+Q
+q
+1 0 0 1 437.9276 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (5) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 128 m 504.5669 128 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 128 l S
+n 504.5669 0 m 504.5669 128 l S
+n 0 112 m 504.5669 112 l S
+n 0 96 m 504.5669 96 l S
+n 0 80 m 504.5669 80 l S
+n 0 64 m 504.5669 64 l S
+n 0 48 m 504.5669 48 l S
+n 0 32 m 504.5669 32 l S
+n 0 16 m 504.5669 16 l S
+n 181.6441 0 m 181.6441 128 l S
+n 252.2835 0 m 252.2835 128 l S
+n 433.9276 0 m 433.9276 128 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 632.5354 cm
+q
+.121569 .137255 .156863 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (Tool versions and pinned images) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.35433 422.5354 cm
+q
+.964706 .972549 .980392 rg
+n 0 206 504.5669 -26 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 193 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Scanner) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.45669 193 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Profile) Tj T* ET
+Q
+Q
+q
+1 0 0 1 115.0047 193 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Status) Tj T* ET
+Q
+Q
+q
+1 0 0 1 170.5071 193 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Exit) Tj T* ET
+Q
+Q
+q
+1 0 0 1 205.8268 193 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Reason) Tj T* ET
+Q
+Q
+q
+1 0 0 1 301.6945 183 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 12 Tm /F2 8 Tf 10 TL (Tool) Tj T* (version) Tj T* ET
+Q
+Q
+q
+1 0 0 1 352.1512 193 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Image / digest) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 167 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (bola) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.45669 167 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (crapi-bola) Tj T* ET
+Q
+Q
+q
+1 0 0 1 115.0047 167 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (completed) Tj T* ET
+Q
+Q
+q
+1 0 0 1 170.5071 167 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (0) Tj T* ET
+Q
+Q
+q
+1 0 0 1 205.8268 167 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1 finding\(s\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 301.6945 167 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (3.12.16) Tj T* ET
+Q
+Q
+q
+1 0 0 1 352.1512 147 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 22 Tm /F1 8 Tf 10 TL (python:3.12-slim@sha256:df5f432ededef) Tj T* (71dda688441d1e57f631b2427541ac6cce) Tj T* (5cf65da41745d3f76) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 131 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (nuclei) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.45669 121 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 12 Tm /F1 8 Tf 10 TL (bundled-allowl) Tj T* (ist) Tj T* ET
+Q
+Q
+q
+1 0 0 1 115.0047 131 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (completed) Tj T* ET
+Q
+Q
+q
+1 0 0 1 170.5071 131 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (0) Tj T* ET
+Q
+Q
+q
+1 0 0 1 205.8268 131 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1 finding\(s\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 301.6945 131 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (3.11.1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 352.1512 111 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 22 Tm /F1 8 Tf 10 TL (projectdiscovery/nuclei@sha256:582d55) Tj T* (46902e67052097cb2d07296c642d50a1af) Tj T* (c5e44623cb038845df9a32eb) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 95 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (semgrep) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.45669 95 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (default) Tj T* ET
+Q
+Q
+q
+1 0 0 1 115.0047 95 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (completed) Tj T* ET
+Q
+Q
+q
+1 0 0 1 170.5071 95 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 205.8268 95 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1 finding\(s\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 301.6945 95 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (1.189.0) Tj T* ET
+Q
+Q
+q
+1 0 0 1 352.1512 75 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 22 Tm /F1 8 Tf 10 TL (semgrep/semgrep@sha256:2408c330d1) Tj T* (7e5454690bb878ecbe48161ca20dca131) Tj T* (c763128f0dc4b01e27d40) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 59 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (trivy) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.45669 59 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (default) Tj T* ET
+Q
+Q
+q
+1 0 0 1 115.0047 59 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (completed) Tj T* ET
+Q
+Q
+q
+1 0 0 1 170.5071 59 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (0) Tj T* ET
+Q
+Q
+q
+1 0 0 1 205.8268 49 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 12 Tm /F1 8 Tf 10 TL (no vulnerable packages) Tj T* (found) Tj T* ET
+Q
+Q
+q
+1 0 0 1 301.6945 59 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (0.77.0) Tj T* ET
+Q
+Q
+q
+1 0 0 1 352.1512 39 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 22 Tm /F1 8 Tf 10 TL (aquasec/trivy@sha256:6c905f47039ccea) Tj T* (d7e05e9c452b9a880e02d5a410d7eb6b7) Tj T* (0fa71fd9f7f54a36) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 23 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (zap) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54.45669 13 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 12 Tm /F1 8 Tf 10 TL (baseline-passi) Tj T* (ve) Tj T* ET
+Q
+Q
+q
+1 0 0 1 115.0047 23 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (completed) Tj T* ET
+Q
+Q
+q
+1 0 0 1 170.5071 23 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2) Tj T* ET
+Q
+Q
+q
+1 0 0 1 205.8268 23 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (5 finding\(s\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 301.6945 23 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F1 8 Tf 10 TL (2.17.1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 352.1512 3 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 22 Tm /F1 8 Tf 10 TL (ghcr.io/zaproxy/zaproxy@sha256:d0fa70) Tj T* (b1d435b883ed66ab97f8b50a5406dc75e) Tj T* (9fbaeef80a8884293c8f9437c) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.815686 .843137 .870588 RG
+.4 w
+n 0 206 m 504.5669 206 l S
+n 0 0 m 504.5669 0 l S
+n 0 0 m 0 206 l S
+n 504.5669 0 m 504.5669 206 l S
+n 0 180 m 504.5669 180 l S
+n 0 144 m 504.5669 144 l S
+n 0 108 m 504.5669 108 l S
+n 0 72 m 504.5669 72 l S
+n 0 36 m 504.5669 36 l S
+n 50.45669 0 m 50.45669 206 l S
+n 111.0047 0 m 111.0047 206 l S
+n 166.5071 0 m 166.5071 206 l S
+n 201.8268 0 m 201.8268 206 l S
+n 297.6945 0 m 297.6945 206 l S
+n 348.1512 0 m 348.1512 206 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 392.5354 cm
+q
+.121569 .137255 .156863 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (Limitations) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 376.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- ZAP runs in baseline/passive mode only; active scanning is not implemented.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 349.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL (- Nuclei runs only reviewed templates listed in rules/nuclei/allowlist.yaml \(sha256-pinned, http only, Interactsh disabled\);) Tj T* (community templates are not loaded.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 322.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL (- The BOLA check is specific to crAPI's vehicle-location read on target lab-crapi; missing credentials yield) Tj T* (NOT_ASSESSED, never PASS.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 295.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL (- Semgrep and Trivy scan the uploaded source archive; they do not inspect running targets. Dynamic scanners use an) Tj T* (allowlist-derived start URL and the egress proxy.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 268.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL (- Evidence is redacted and capped before storage \(config/redaction.yaml\); this report renders only the stored redacted) Tj T* (evidence.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 241.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL (- Findings are deduplicated by fingerprint/aliases; rules or CWEs not present in policy/owasp_map.yaml are shown as) Tj T* (Unmapped.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 226.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (- The PDF is generated from the same sanitised report model with ReportLab \(no browser, HTML engine or network fetch\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 199.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL (- Lab targets are deliberately vulnerable local OWASP Juice Shop and crAPI instances; results are not production risk) Tj T* (ratings.) Tj T* ET
+Q
+Q
+ 
+endstream
+endobj
+xref
+0 20
+0000000000 65535 f 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000331 00000 n 
+0000000436 00000 n 
+0000000641 00000 n 
+0000000846 00000 n 
+0000001051 00000 n 
+0000001256 00000 n 
+0000001461 00000 n 
+0000001667 00000 n 
+0000001737 00000 n 
+0000002089 00000 n 
+0000002180 00000 n 
+0000011967 00000 n 
+0000021741 00000 n 
+0000031935 00000 n 
+0000041773 00000 n 
+0000053641 00000 n 
+trailer
+<<
+/ID 
+[<0a02781e3806394d970e9205f13f502c><0a02781e3806394d970e9205f13f502c>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 12 0 R
+/Root 11 0 R
+/Size 20
+>>
+startxref
+64500
+%%EOF

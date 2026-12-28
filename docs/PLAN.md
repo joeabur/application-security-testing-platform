@@ -1,7 +1,7 @@
 # Plan — application-security-testing-platform
 
-Status: **approved** (2026-12-26). Prompt 2C complete (M3 dynamic testing and BOLA: ZAP baseline, Nuclei allowlist, crAPI BOLA checker, redaction). Ready to stop before 2D.
-Last updated: 2026-12-27. Real check output recorded in README §5.
+Status: **approved** (2026-12-26). Prompt 2D complete (M4 dedup, OWASP mapping, HTML/PDF reports, full lab evidence). Ready to stop before 2E.
+Last updated: 2026-12-28. Real check output recorded in README §4–§5.
 
 ## 1. Problem
 
@@ -441,7 +441,12 @@ Scanner-specific handling:
 - PDF generated from the same sanitised HTML with WeasyPrint (no network
   fetches; if WeasyPrint's native libraries cannot be installed without a
   system package, that is raised for approval and a pure-Python fallback is
-  proposed).
+  proposed). **As built (M4, 2026-12-28):** WeasyPrint's native pango/cairo
+  libraries were not present and no system package was installed; the
+  pure-Python ReportLab fallback renders the PDF from the same sanitised
+  report model/context as the HTML (not a browser engine), with text escaping
+  and no links, annotations, JavaScript, embedded files or network access.
+  This is documented in README §7 and docs/THREAT_MODEL.md.
 - Escaping tests use hostile fixtures: `<script>`, event-handler attributes
   (`" onerror=`), `javascript:` URLs, `<iframe>`, `<svg onload>`, CSS
   `url(http://…)`, template injection strings (`{{7*7}}`), with a canary server
@@ -554,14 +559,14 @@ unfinished, then Joseph commits. Do not start the next task until then.
 - [x] Lab run against Juice Shop + crAPI: real outputs recorded
 
 ### M4 — Dedup, OWASP mapping, reports, lab evidence (Prompt D)
-- [ ] Fingerprint + merge rules with fixtures: same rule from two tools → one finding with two sources; different target/param → distinct; deterministic primary
-- [ ] `policy/owasp_map.yaml` + tests: mapped fixtures for OWASP Top 10:2025 and API Top 10:2023; unmapped fixture stays unmapped
-- [ ] HTML report renderer: hostile-content escaping tests (all zero hits on canary server; no script/iframe/svg/event attrs in output)
-- [ ] PDF renderer from sanitised HTML with no network fetch (canary test); fallback raised to Joseph if native libs needed
-- [ ] "Tests that did not run" section rendering every `ERROR`/`NOT_ASSESSED` with reasons + test
-- [ ] Full lab run through the API (Semgrep + dependency + ZAP baseline + Nuclei + BOLA) against Juice Shop and crAPI; sample HTML + PDF report in `docs/samples/`
-- [ ] README updated with real sample output, what was tested with mocks vs real lab, limitations
-- [ ] Final self-review against AGENTS.md (no skipped tests, no unverified claims)
+- [x] Fingerprint + merge rules with fixtures: same rule from two tools → one finding with two sources; different target/param → distinct; deterministic primary
+- [x] `policy/owasp_map.yaml` + tests: mapped fixtures for OWASP Top 10:2025 and API Top 10:2023; unmapped fixture stays unmapped
+- [x] HTML report renderer: hostile-content escaping tests (all zero hits on canary server; no script/iframe/svg/event attrs in output)
+- [x] PDF renderer from sanitised HTML with no network fetch (canary test); fallback raised to Joseph if native libs needed (ReportLab pure-Python fallback used; native WeasyPrint libs not installed)
+- [x] "Tests that did not run" section rendering every `ERROR`/`NOT_ASSESSED` with reasons + test
+- [x] Full lab run through the API (Semgrep + dependency + ZAP baseline + Nuclei + BOLA) against Juice Shop and crAPI; sample HTML + PDF report in `docs/samples/`
+- [x] README updated with real sample output, what was tested with mocks vs real lab, limitations
+- [x] Final self-review against AGENTS.md (no skipped tests, no unverified claims)
 
 ## 12. Risks and mitigations
 

@@ -10,7 +10,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "scope-fixture/1"
+    server_version = "scope-fixture"
+
+    def version_string(self) -> str:
+        """No version numbers, so the passive ZAP clean fixture reports no alerts."""
+        return self.server_version
 
     def _send(
         self, status: int, payload: dict[str, object], headers: dict[str, str] | None = None
@@ -19,6 +23,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
+        self.send_header("X-Content-Type-Options", "nosniff")
         for name, value in (headers or {}).items():
             self.send_header(name, value)
         self.end_headers()

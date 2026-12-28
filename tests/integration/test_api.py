@@ -484,6 +484,40 @@ def test_create_job_single_scanner_without_upload(
     assert [check["check_key"] for check in body["checks"]] == ["semgrep:default"]
 
 
+def test_create_job_dynamic_scanners_without_upload(
+    client: TestClient,
+    writer_token: IssuedToken,
+    session_factory: sessionmaker[Session],
+) -> None:
+    headers = auth_header(writer_token)
+    response = _create_job(client, headers, target_id="lab-juice-shop", scanners=["zap", "nuclei"])
+    assert response.status_code == 201, response.text
+    body = response.json()
+    assert body["job"]["scanners"] == ["zap", "nuclei"]
+    assert body["job"]["upload_id"] is None
+    assert {run["scanner"]: run["profile"] for run in body["runs"]} == {
+        "zap": "baseline-passive",
+        "nuclei": "bundled-allowlist",
+    }
+    assert {check["check_key"] for check in body["checks"]} == {
+        "zap:baseline-passive",
+        "nuclei:bundled-allowlist",
+    }
+    assert {check["status"] for check in body["checks"]} == {"NOT_ASSESSED"}
+    assert {check["reason"] for check in body["checks"]} == {"queued"}
+
+    bola = _create_job(client, headers, target_id="lab-crapi", scanners=["bola"])
+    assert bola.status_code == 201, bola.text
+    bola_body = bola.json()
+    assert bola_body["job"]["scanners"] == ["bola"]
+    assert bola_body["job"]["upload_id"] is None
+    assert [run["profile"] for run in bola_body["runs"]] == ["crapi-bola"]
+    assert [check["check_key"] for check in bola_body["checks"]] == ["bola:crapi-bola"]
+
+    events = [row for row in _audit_rows(session_factory) if row.event_type == "job.created"]
+    assert [event.details["scanners"] for event in events] == [["zap", "nuclei"], ["bola"]]
+
+
 def test_create_job_validation_errors(
     client: TestClient,
     writer_token: IssuedToken,
@@ -498,7 +532,7 @@ def test_create_job_validation_errors(
     assert unknown_upload.status_code == 400
     assert unknown_upload.json()["error"]["code"] == "unknown_upload"
 
-    unknown_scanner = _create_job(client, headers, scanners=["zap"])
+    unknown_scanner = _create_job(client, headers, scanners=["masscan"])
     assert unknown_scanner.status_code == 422
     assert unknown_scanner.json()["error"]["code"] == "validation_error"
 

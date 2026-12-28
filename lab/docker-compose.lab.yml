@@ -309,6 +309,10 @@ services:
       COMMUNITY_SERVICE: crapi-community:8087
       IDENTITY_SERVICE: crapi-identity:8080
       WORKSHOP_SERVICE: crapi-workshop:8000
+      # The chatbot service is intentionally omitted. nginx requires the
+      # variable to be non-empty; 127.0.0.1:9 (discard) makes /chatbot/ fail
+      # closed locally instead of pointing anywhere reachable.
+      CHATBOT_SERVICE: "127.0.0.1:9"
       MAILHOG_WEB_SERVICE: mailhog:8025
       TLS_ENABLED: "false"
     depends_on:

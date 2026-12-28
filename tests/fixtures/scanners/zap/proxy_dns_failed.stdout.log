@@ -1,0 +1,4 @@
+2026-12-27 07:05:14,799 Failed to access summary file /tmp/zap_out.json
+Using the Automation Framework
+Automation plan failures:
+	Job spider failed to access URL http://juice-shop:3000 your proxy chain may be wrong : egress-proxy-down: Temporary failure in name resolution

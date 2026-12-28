@@ -1,22 +1,23 @@
 # Threat model
 
-Status: current for milestones M0–M2 (prompt 2B). M3/M4 controls that are not
+Status: current for milestones M0–M3 (prompt 2C). M4 controls that are not
 implemented yet are marked **planned** and are not claimed as present.
 
 ## 1. System summary
 
 The platform accepts scan jobs for targets that are already on a versioned
-allowlist, extracts an uploaded source archive, and runs scanners (Semgrep and
-Trivy in M2) in hardened Docker containers. Scanner containers are attached
-only to an internal Docker network with no gateway. Their only route out is an
-allowlisting egress proxy that canonicalises each request, resolves the target
-hostname itself, requires every resolved address to be inside the target's
-`lab_cidrs`, applies a per-target token bucket and writes a hash-chained audit
-entry. The scan target traffic of static scanners is currently limited to what
-the scanners themselves do: Semgrep is run with metrics and version checks
-disabled and receives no target data; Trivy runs offline against a cached
-vulnerability database. Dynamic scanners that actually talk to targets through
-the proxy arrive in M3.
+allowlist, extracts an uploaded source archive for static scanners, and runs
+scanners in hardened Docker containers: Semgrep, Trivy, OWASP ZAP baseline
+(passive), Nuclei (reviewed template allowlist) and a crAPI BOLA checker.
+Scanner containers are attached only to an internal Docker network with no
+gateway. Their only route out is an allowlisting egress proxy that
+canonicalises each request, resolves the target hostname itself, requires
+every resolved address to be inside the target's `lab_cidrs`, applies a
+per-target token bucket and writes a hash-chained audit entry. Semgrep is run
+with metrics and version checks disabled and receives no target data; Trivy
+runs offline against a cached vulnerability database. ZAP, Nuclei and the
+BOLA checker send target traffic only through the proxy, and ZAP is strictly
+baseline/passive (no active scanning).
 
 Data flows:
 
@@ -41,9 +42,9 @@ Data flows:
 | Audit trail | Tamper-evident record of scope decisions, auth events and job transitions | `audit_events` table (hash chain), `data/proxy-audit/proxy-audit.jsonl` (hash chain) |
 | API tokens | Grant access to create/read/cancel jobs and request reports | Hash only (Argon2id) in `api_tokens`; plaintext shown once by CLI |
 | Uploaded source archives | Untrusted content processed by scanners and eventually parsed as findings | `data/uploads/<upload_id>/` (gitignored) |
-| Findings and raw scanner output | May contain sensitive snippets from source or (in M3) target responses | `findings` table; `data/runs/<run_id>/` raw artefacts |
+| Findings and raw scanner output | May contain sensitive snippets from source or target responses | `findings` table; `data/runs/<run_id>/` raw artefacts |
 | Host and Docker daemon | Docker socket is root-equivalent on the host; scanner escape would compromise the machine | Worker process + Docker socket (never mounted into scanners) |
-| Scanner images, rules, Trivy DB | Supply chain; a tampered scanner runs arbitrary code with access to source archives | `config/scanners.yaml`, `rules/semgrep/`, `data/trivy-cache/` |
+| Scanner images, rules, Trivy DB, Nuclei templates | Supply chain; a tampered scanner/template runs arbitrary code or sends unintended traffic | `config/scanners.yaml`, `rules/semgrep/`, `rules/nuclei/`, `config/redaction.yaml`, `data/trivy-cache/` |
 | Lab targets (Juice Shop, crAPI, fixture) | Deliberately vulnerable; isolated from the internet and from scanners except through the proxy | `appsec-lab-net` (internal) |
 
 ## 3. Actors
@@ -56,8 +57,8 @@ Data flows:
 - **Worker** — trusted process that holds the Docker socket and launches
   fixed scanner containers.
 - **Scanner container** — trusted pinned image, but processes untrusted source
-  code (and in M3 untrusted target responses). Treated as potentially
-  compromised at runtime.
+  code and untrusted target responses. Treated as potentially compromised at
+  runtime.
 - **Lab target** — deliberately vulnerable and untrusted; its responses can
   contain hostile content. It could also be compromised by a scan.
 - **Anonymous network client** — anyone who can reach a published port. Only
@@ -128,7 +129,19 @@ never exposed to scanner containers.
 | A10 | Audit log tampering or silent deletion | Append-only triggers; hash chain with advisory-lock serialisation; verification detects UPDATE, DELETE, TRUNCATE (once disabled) and reordering | `tests/integration/test_audit_db.py`, `test_cli.py` |
 | A11 | Cancel race leaves a job running or findings inconsistent | Worker checks cancellation before each run and before persisting; cancellation marks pending runs `NOT_ASSESSED`; persisted outcome for a cancelled job is overwritten to `NOT_ASSESSED` | `tests/integration/test_worker.py` |
 
-### 6.3 Supply chain and operations
+### 6.3 Dynamic scanning (M3)
+
+| # | Abuse case | Mitigation | Test |
+|---|---|---|---|
+| D1 | ZAP/Nuclei contacts the target directly or bypasses scope | Both containers run only on `appsec-scan-net`, use the egress proxy (`-proxy` / ZAP proxy chain), and the start URL is derived from an allowlisted target entry | `tests/unit/test_docker_argv.py`, `tests/unit/test_execution.py`, `tests/integration/test_real_worker_lab.py` |
+| D2 | ZAP exit 3 / dead proxy is misreported as clean or findings | Missing report with proxy-failure markers in stdout → `NOT_ASSESSED` (`proxy_unavailable`); other failures/timeouts → `ERROR`; findings are only accepted when the exit code agrees | `tests/unit/test_zap_adapter.py` |
+| D3 | Nuclei loads an unreviewed template, destructive protocol or Interactsh callback | Allowlist validated host-side (sha256, id, path stays inside the dir, `http` only, no `{{interactsh`); only listed files mounted read-only; template updates disabled; `-ni` passed | `tests/unit/test_nuclei_adapter.py`, `test_docker_argv.py` |
+| D4 | BOLA credentials leak via argv, logs or evidence | Credential values passed only by `docker run -e NAME` from the worker env; result/config files contain env names only; checker output has masked ids/field names; evidence is redacted host-side | `tests/unit/test_bola_checker.py`, `test_bola_adapter.py`, `test_docker_argv.py`, `tests/integration/test_worker.py` |
+| D5 | BOLA endpoint outside scope or unsupported target | Worker preflight validates target `lab-crapi` and every method/URL with `ScopeGuard` before launching the container; mismatch/out-of-scope → `NOT_ASSESSED` | `tests/integration/test_worker.py` |
+| D6 | Tool/target text injects secrets or oversized data into stored findings | Every evidence string goes through `Redactor` (`config/redaction.yaml`) with byte cap `4096` and `…[truncated]`; canary-token tests assert redaction; invalid config → `ERROR` without running | `tests/unit/test_redact.py`, `test_zap_adapter.py`, `test_nuclei_adapter.py`, `test_bola_adapter.py`, `test_execution.py` |
+| D7 | Missing BOLA user config is reported as PASS | Missing/empty `CRAPI_BOLA_*` env vars or missing proxy → `NOT_ASSESSED` (`bola_user_config_missing` / `proxy_not_configured`), never `PASS` | `tests/unit/test_bola_checker.py`, `tests/integration/test_real_worker_lab.py` |
+
+### 6.4 Supply chain and operations
 
 | # | Abuse case | Mitigation |
 |---|---|---|
@@ -151,8 +164,8 @@ never exposed to scanner containers.
 - Protection of `/proc` or other containers on `scan-net` from a compromised
   scanner; only the proxy is on `scan-net` and it exposes only port 8080.
 - Availability/HA of the API, worker or PostgreSQL.
-- ZAP/Nuclei/BOLA findings, dedup, OWASP mapping and HTML/PDF reports are
-  M3/M4 work; the report endpoint returns `501 not_implemented` in M2.
+- Dedup, OWASP mapping and HTML/PDF reports are M4 work; the report endpoint
+  returns `501 not_implemented` until then.
 
 ## 8. Accepted residual risks
 
@@ -182,6 +195,12 @@ never exposed to scanner containers.
 7. **No report rendering yet.** `GET /api/v1/jobs/{id}/report` validates the
    format, audits the request and returns `501`; HTML/PDF escaping and SSRF
    protections are M4.
-8. **Dynamic scanners not yet wired.** Only Semgrep and Trivy adapters exist;
-   the proxy and network isolation are built and lab-proof-tested ahead of
-   ZAP/Nuclei/BOLA (M3).
+8. **Dynamic scanners are deliberately narrow.** ZAP runs baseline/passive
+   checks only (the active profile is not implemented). Nuclei can only run
+   templates listed in `rules/nuclei/allowlist.yaml` (sha256-pinned, `http`
+   only, no Interactsh); arbitrary community templates are not loaded. The
+   BOLA checker only checks the crAPI vehicle-location object read and only
+   against target `lab-crapi`; its two lab users come from `CRAPI_BOLA_*`
+   environment variables in the worker process (missing values →
+   `NOT_ASSESSED`, never `PASS`). Dynamic start URLs are derived from the
+   allowlist entry, never from job input.

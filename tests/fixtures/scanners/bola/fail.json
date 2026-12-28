@@ -1,0 +1,8 @@
+{
+  "object_id_masked": "1929186d…",
+  "outcome": "fail",
+  "reason": "bola_object_disclosed",
+  "response_fields": ["carId", "email", "fullName", "vehicleLocation"],
+  "response_object_id_masked": "1929186d…",
+  "status_code": 200
+}

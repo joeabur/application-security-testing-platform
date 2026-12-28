@@ -104,6 +104,76 @@ Trivy cache files must be readable by that uid (`scripts/fetch_trivy_db.sh`
 sets `a+rX`). Run output is written under `data/runs/<run_id>/` and raw
 artefacts are kept there.
 
+## Dynamic scanners (ZAP, Nuclei, BOLA)
+
+Dynamic scanners are requested by target ID and need **no upload** (`upload_id`
+is omitted). Their start URL is derived from the allowlist entry
+(`scheme://host:port/`, or the first allowed path prefix when `/` is not
+allowed, e.g. `http://test-target:8000/ok` for `lab-scope-fixture`).
+
+| Scanner | Target | What it runs | Notes |
+|---|---|---|---|
+| `zap` | `lab-juice-shop` (or another allowlisted root URL) | `zap-baseline.py` spider + passive checks through the egress proxy | Baseline/passive only; the ZAP active profile is **not implemented** |
+| `nuclei` | `lab-scope-fixture` (start URL `/ok`) | Reviewed templates listed in `rules/nuclei/allowlist.yaml` (`lab-fixture-ok` triggers on `/ok`) | Only listed files are mounted; `-ni`, `-duc`, `-nc`, `-dr`; rate limit 5/s |
+| `bola` | `lab-crapi` only | Two-user cross-object `GET /identity/api/v2/vehicle/{object_id}/location` check | Needs crAPI running and `CRAPI_BOLA_*` variables exported in the **worker** process |
+
+### BOLA lab credentials
+
+crAPI's compose seeds two synthetic test users. Export their credentials in the
+shell that starts `appsec_platform.jobs.worker` (the worker passes variable
+**names** to `docker run -e NAME`; values are inherited in-container and never
+appear in argv, config files or result JSON):
+
+```bash
+export CRAPI_BOLA_OWNER_EMAIL='test@example.com'
+export CRAPI_BOLA_OWNER_PASSWORD='Test!123'
+export CRAPI_BOLA_ATTACKER_EMAIL='adam007@example.com'
+export CRAPI_BOLA_ATTACKER_PASSWORD='adam007!123'
+```
+
+These are crAPI's documented synthetic compose defaults for this isolated lab
+only — never use real account credentials. Password values contain `!`, so
+quote them in the shell. The endpoints and variable names are documented in
+`config/bola_crapi.yaml` (confirmed from crAPI's OpenAPI spec and challenge
+docs, then verified live).
+
+### Create dynamic jobs
+
+```bash
+curl -sS -X POST http://127.0.0.1:8000/api/v1/jobs \
+  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d '{"target_id":"lab-juice-shop","scanners":["zap"]}'
+
+curl -sS -X POST http://127.0.0.1:8000/api/v1/jobs \
+  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d '{"target_id":"lab-scope-fixture","scanners":["nuclei"]}'
+
+curl -sS -X POST http://127.0.0.1:8000/api/v1/jobs \
+  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d '{"target_id":"lab-crapi","scanners":["bola"]}'
+```
+
+What the outcomes mean:
+
+- `completed` + `PASS`: the scanner finished with no findings/alerts (for BOLA:
+  the attacker request was denied with 401/403/404 or returned a different
+  object id).
+- `completed` + `FAIL`: the scanner finished and recorded findings (`reason`
+  gives the count; BOLA records one high-severity CWE-639 finding).
+- `ERROR`: timeout, non-zero exit (other than expected findings), missing or
+  invalid tool output, invalid allowlist/redaction config, or unexpected BOLA
+  response/login/status. A failed scan is never treated as clean.
+- `NOT_ASSESSED`: the check could not be performed — dead/unset proxy
+  (`proxy_unavailable` for ZAP/Nuclei), BOLA credentials missing
+  (`bola_user_config_missing`), BOLA run on a non-`lab-crapi` target
+  (`bola_target_unsupported`), or a BOLA endpoint outside the allowlist
+  (`bola_endpoint_not_allowed`). No `PASS` is ever recorded in these cases.
+
+Real end-to-end coverage lives in `tests/integration/test_real_worker_lab.py`
+(ZAP vs Juice Shop, Nuclei vs `lab-scope-fixture`, BOLA vs crAPI with and
+without credentials). Those tests skip with `NOT_ASSESSED:` when the lab or
+crAPI is not running.
+
 ## Troubleshooting
 
 | Symptom | Meaning / action |
@@ -114,3 +184,10 @@ artefacts are kept there.
 | `appsec-egress-proxy` unhealthy | `docker logs appsec-egress-proxy`; the proxy fails closed if its audit log path is unwritable |
 | UI not reachable on `127.0.0.1:3000` | The `socat` forwarder is on `appsec-edge-net`; check `docker ps` for `appsec-ui-juice-shop` |
 | Trivy DB refresh failed during `--apply` | The script leaves the existing cache in place and prints the last log lines; rerun or override `TRIVY_DB_REPOSITORY` |
+| ZAP or Nuclei check is `NOT_ASSESSED` with `proxy_unavailable` | The egress proxy was unreachable from the scanner container or the proxy chain/URL is wrong; check `appsec-egress-proxy` is running on `appsec-scan-net` and `APPSEC_PROXY_URL` |
+| BOLA check is `NOT_ASSESSED` with `bola_user_config_missing` | Export all four `CRAPI_BOLA_*` variables in the worker process (not just the API process) and restart the worker |
+| BOLA run is `ERROR` with `bola_exit_code_1` / timeout | crAPI is not fully healthy or the proxy refused the request; check `docker ps` for the crAPI containers and `docker logs appsec-egress-proxy` |
+| Nuclei check is `ERROR` with `nuclei_allowlist_invalid` | `rules/nuclei/allowlist.yaml` and the template files no longer match (sha256/id/protocol); only reviewed `http` templates listed there are allowed |
+| Dynamic check is `ERROR` with `redaction_config_invalid` | `config/redaction.yaml` is missing or invalid; the scanner is not run unredacted |
+| ZAP check is `ERROR` with `zap_exit_code_mismatch` | ZAP reported WARN/FAIL alerts (or missing output) with a contradictory exit code; inspect `data/runs/<run_id>/stdout.log` and `stderr.log` |
+| crAPI web UI/API not reachable on `127.0.0.1:8888` | Start crAPI with `scripts/lab_up.sh --with-crapi`; check `docker ps` for `appsec-ui-crapi-web` and the crAPI containers |

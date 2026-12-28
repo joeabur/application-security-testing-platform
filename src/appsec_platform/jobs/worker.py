@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import time
 import uuid
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 from sqlalchemy import select
@@ -24,10 +26,37 @@ from appsec_platform.jobs.execution import (
 from appsec_platform.jobs.runner import run_command
 from appsec_platform.jobs.uploads import extracted_source_dir
 from appsec_platform.scanners.base import ScanOutcome
-from appsec_platform.scanners.config import ScannersConfig, load_scanners_config
-from appsec_platform.scope.models import Allowlist, load_allowlist
+from appsec_platform.scanners.bola_config import (
+    BolaConfig,
+    bola_scope_checks,
+    effective_bola_config,
+    load_bola_config,
+)
+from appsec_platform.scanners.config import (
+    DYNAMIC_SCANNERS,
+    STATIC_SCANNERS,
+    ScannersConfig,
+    load_scanners_config,
+)
+from appsec_platform.scope.errors import ScopeViolation
+from appsec_platform.scope.guard import ScopeGuard
+from appsec_platform.scope.models import Allowlist, AllowlistEntry, load_allowlist
 
 logger = logging.getLogger(__name__)
+
+
+def target_url_for_entry(entry: AllowlistEntry) -> str:
+    """Base URL a dynamic scanner starts from, derived only from the allowlist.
+
+    Entries allowing ``/`` use the site root. Entries restricted to specific
+    path prefixes (the lab fixture) start at their first allowed prefix, so a
+    scanner never begins at a path outside the allowlist.
+    """
+    base = f"{entry.scheme}://{entry.host}:{entry.port}"
+    prefixes = entry.allowed_path_prefixes
+    if not prefixes or "/" in prefixes:
+        return base + "/"
+    return base + prefixes[0]
 
 
 class Worker:
@@ -39,6 +68,7 @@ class Worker:
         executor: ScannerExecutor | None = None,
         scanners_config: ScannersConfig | None = None,
         allowlist: Allowlist | None = None,
+        bola_config: BolaConfig | None = None,
         runner: Any = run_command,
     ) -> None:
         self.settings = settings
@@ -48,8 +78,10 @@ class Worker:
             settings.scanners_config_path
         )
         self.allowlist = allowlist or load_allowlist(settings.allowlist_path)
+        self.bola_config = bola_config or load_bola_config(settings.bola_config_path)
         self.runner = runner
         self._entries = {entry.id: entry for entry in self.allowlist.targets}
+        self._scope = ScopeGuard(self.allowlist)
 
     # ----------------------------------------------------------------- claims
     def claim_next_job(self) -> uuid.UUID | None:
@@ -201,11 +233,34 @@ class Worker:
         entry = self._entries.get(target_id)
         if entry is None:
             return ScanOutcome.error("target_not_in_allowlist")
-        if upload_id is None:
-            return ScanOutcome.not_assessed("upload_required")
-        source_dir = extracted_source_dir(self.settings.data_dir, uuid.UUID(str(upload_id)))
-        if not source_dir.is_dir():
-            return ScanOutcome.error("source_archive_missing")
+
+        source_dir = self.settings.data_dir
+        target_url = ""
+        bola_config: BolaConfig | None = None
+        bola_config_path: Path | None = None
+        if scanner in STATIC_SCANNERS:
+            if upload_id is None:
+                return ScanOutcome.not_assessed("upload_required")
+            source_dir = extracted_source_dir(self.settings.data_dir, uuid.UUID(str(upload_id)))
+            if not source_dir.is_dir():
+                return ScanOutcome.error("source_archive_missing")
+        elif scanner in DYNAMIC_SCANNERS:
+            target_url = target_url_for_entry(entry)
+            try:
+                self._scope.match(target_url, "GET")
+            except ScopeViolation:
+                return ScanOutcome.not_assessed("target_url_not_in_scope")
+            if scanner == "bola":
+                preflight = self._prepare_bola(
+                    entry=entry,
+                    target_url=target_url,
+                    output_dir=self.settings.data_dir / "runs" / str(run_id),
+                )
+                if isinstance(preflight, ScanOutcome):
+                    return preflight
+                bola_config, bola_config_path = preflight
+        else:
+            return ScanOutcome.error(f"unsupported_scanner_{scanner}")
 
         with self.session_factory() as session:
             run_row = session.get(ScanRun, run_id)
@@ -241,12 +296,39 @@ class Worker:
             settings=self.settings,
             cancel_check=lambda: self._is_cancelled(job_id),
             runner=self.runner,
+            target_url=target_url,
+            bola_config=bola_config,
+            bola_config_path=bola_config_path,
         )
         try:
             return self.executor.execute(request)
         except Exception:
             logger.exception("scanner executor raised for run %s", run_id)
             return ScanOutcome.error("scanner_executor_exception")
+
+    def _prepare_bola(
+        self,
+        *,
+        entry: AllowlistEntry,
+        target_url: str,
+        output_dir: Path,
+    ) -> tuple[BolaConfig, Path] | ScanOutcome:
+        """Preflight the BOLA check against the configured target and allowlist."""
+        config = self.bola_config
+        if config.target_id != entry.id:
+            return ScanOutcome.not_assessed("bola_target_unsupported")
+        for method, url in bola_scope_checks(config, target_url):
+            try:
+                self._scope.match(url, method)
+            except ScopeViolation:
+                return ScanOutcome.not_assessed("bola_endpoint_not_allowed")
+        output_dir.mkdir(parents=True, exist_ok=True)
+        config_path = output_dir / "bola-config.json"
+        config_path.write_text(
+            json.dumps(effective_bola_config(config, target_url), indent=2, sort_keys=True),
+            encoding="utf-8",
+        )
+        return config, config_path
 
     def _persist_outcome(
         self,

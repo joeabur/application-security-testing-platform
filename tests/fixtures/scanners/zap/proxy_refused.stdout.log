@@ -1,0 +1,4 @@
+2026-12-27 07:04:45,448 Failed to access summary file /tmp/zap_out.json
+Using the Automation Framework
+Automation plan failures:
+	Job spider failed to access URL http://juice-shop:3000 : Connect to http://egress-proxy:18080 failed: Connection refused

@@ -1,0 +1,5 @@
+{
+  "detail": "missing credentials for attacker",
+  "outcome": "not_assessed",
+  "reason": "bola_user_config_missing"
+}

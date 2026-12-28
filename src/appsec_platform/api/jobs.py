@@ -105,8 +105,11 @@ def create_job(
         session.commit()
         raise ApiError(400, "unknown_target", "target_id is not in the allowlist")
 
-    configured = list(scanners_config.scanners.keys())
-    scanners = list(payload.scanners) if payload.scanners is not None else configured
+    scanners = (
+        list(payload.scanners)
+        if payload.scanners is not None
+        else list(scanners_config.default_scanners)
+    )
     if not scanners:
         raise ApiError(422, "validation_error", "at least one scanner is required")
     unsupported = [scanner for scanner in scanners if scanner not in scanners_config.scanners]

@@ -1,0 +1,16 @@
+# Reviewed Nuclei templates bundled with the platform.
+#
+# Only templates listed here (with a matching sha256 and http-only protocol)
+# are mounted into the scanner container and passed to `nuclei -t`. Files that
+# are present in this directory but not listed are never used. Upstream
+# nuclei-templates are not downloaded at job time; update this file only after
+# reviewing a template.
+version: 1
+templates:
+  - id: lab-fixture-ok
+    file: lab-fixture-ok.yaml
+    sha256: 70c032e3f4c09a96863e12a96787d1bac6fea3397bdc843051e54dacc7d7c1e7
+    reviewed: "2026-12-27"
+    reason: >-
+      Harmless lab-only check: GET on the target, matches HTTP 200 whose JSON
+      body contains the owned fixture's OK marker. No payloads, no callbacks.

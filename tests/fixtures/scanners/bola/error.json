@@ -1,0 +1,5 @@
+{
+  "outcome": "error",
+  "reason": "bola_unexpected_status",
+  "detail": "status 500"
+}

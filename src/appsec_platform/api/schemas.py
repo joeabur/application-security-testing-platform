@@ -5,11 +5,12 @@ from __future__ import annotations
 import re
 import uuid
 from datetime import datetime
-from typing import Any, Literal
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-ScannerName = Literal["semgrep", "trivy"]
+from appsec_platform.scanners.config import ScannerName
+
 _IDEMPOTENCY_RE = re.compile(r"^[A-Za-z0-9._:-]{1,200}$")
 
 

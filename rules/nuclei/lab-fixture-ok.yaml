@@ -1,0 +1,21 @@
+id: lab-fixture-ok
+
+info:
+  name: Lab Fixture OK Marker
+  author: appsec-platform
+  severity: low
+  description: Harmless lab-only check that matches the fixture's OK marker.
+  tags: lab,fixture
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        part: body
+        words:
+          - '"ok": true'

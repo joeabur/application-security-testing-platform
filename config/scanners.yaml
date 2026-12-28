@@ -1,7 +1,12 @@
-# Scanner images pinned by digest (resolved 2026-12-26) and verified tool
-# versions (from `semgrep --version` / `trivy --version` inside the images).
+# Scanner images pinned by digest and verified tool versions (from
+# `semgrep --version` / `trivy --version` inside the images). The ZAP and
+# Nuclei digests are the multi-arch OCI indexes resolved 2026-12-27; the BOLA
+# checker runs our stdlib-only module in the pinned python:3.12-slim image.
 # Update only together with lab/images.lock and re-captured fixtures.
 version: 1
+# Default job scanners when the API request omits `scanners`. Dynamic scanners
+# (zap, nuclei, bola) must be requested explicitly.
+default_scanners: [semgrep, trivy]
 scanners:
   semgrep:
     image: semgrep/semgrep@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40
@@ -17,3 +22,24 @@ scanners:
     timeout_seconds: 300
     # Offline DB directory (relative to the repository root / data_dir).
     cache_subdir: trivy-cache
+  zap:
+    # Default profile is passive baseline only (spider + passive scan rules,
+    # no active attack rules). An active profile is not implemented.
+    image: ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+    tool_version: "2.17.1"
+    profile: baseline-passive
+    timeout_seconds: 300
+  nuclei:
+    image: projectdiscovery/nuclei@sha256:582d5546902e67052097cb2d07296c642d50a1afc5e44623cb038845df9a32eb
+    tool_version: "3.11.1"
+    profile: bundled-allowlist
+    timeout_seconds: 120
+    # Reviewed template allowlist file (relative to the nuclei templates dir).
+    templates_allowlist: allowlist.yaml
+  bola:
+    # The crAPI BOLA checker is our own stdlib-only Python module, executed in
+    # the same digest-pinned base image used to build the platform.
+    image: python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+    tool_version: "3.12.16"
+    profile: crapi-bola
+    timeout_seconds: 60

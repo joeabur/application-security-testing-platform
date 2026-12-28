@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     allowlist_path: Path = Field(default=Path("config/allowlist.yaml"))
     scanners_config_path: Path = Field(default=Path("config/scanners.yaml"))
     rules_dir: Path = Field(default=Path("rules/semgrep"))
+    nuclei_templates_dir: Path = Field(default=Path("rules/nuclei"))
+    redaction_config_path: Path = Field(default=Path("config/redaction.yaml"))
+    bola_config_path: Path = Field(default=Path("config/bola_crapi.yaml"))
 
     docker_bin: str = Field(default="docker")
     scan_network: str = Field(default="appsec-scan-net")

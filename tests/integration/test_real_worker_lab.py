@@ -62,6 +62,9 @@ def settings(database_url: str) -> Iterator[Settings]:
             allowlist_path=ROOT / "config/allowlist.yaml",
             scanners_config_path=ROOT / "config/scanners.yaml",
             rules_dir=ROOT / "rules/semgrep",
+            nuclei_templates_dir=ROOT / "rules/nuclei",
+            redaction_config_path=ROOT / "config/redaction.yaml",
+            bola_config_path=ROOT / "config/bola_crapi.yaml",
             worker_poll_interval_seconds=0.01,
         )
     finally:
@@ -119,6 +122,45 @@ def _run_job(
     with session_factory() as session:
         job_row = session.get(Job, job_id)
         assert job_row is not None
+        assert verify_audit_chain(session).ok is True
+    return detail.json(), findings.json()
+
+
+def _require_real_crapi() -> None:
+    status = _docker("inspect", "--format", "{{.State.Status}}", "appsec-lab-crapi-web-1")
+    if status.returncode != 0 or status.stdout.strip() != "running":
+        pytest.skip("NOT_ASSESSED: crAPI is not running; run scripts/lab_up.sh --with-crapi")
+
+
+def _run_dynamic_job(
+    client: TestClient,
+    headers: dict[str, str],
+    settings: Settings,
+    session_factory: sessionmaker[Session],
+    *,
+    target_id: str,
+    scanner: str,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Run one dynamic scanner job with no upload and the real Docker executor."""
+    created = client.post(
+        "/api/v1/jobs",
+        headers=headers,
+        json={"target_id": target_id, "scanners": [scanner]},
+    )
+    assert created.status_code == 201, created.text
+    body = created.json()
+    assert body["job"]["upload_id"] is None
+    job_id = uuid.UUID(body["job"]["id"])
+
+    worker = Worker(settings, session_factory)  # real DockerScannerExecutor + run_command
+    assert worker.claim_next_job() == job_id
+    worker.execute_job(job_id)
+
+    detail = client.get(f"/api/v1/jobs/{job_id}", headers=headers)
+    assert detail.status_code == 200
+    findings = client.get(f"/api/v1/jobs/{job_id}/findings", headers=headers)
+    assert findings.status_code == 200
+    with session_factory() as session:
         assert verify_audit_chain(session).ok is True
     return detail.json(), findings.json()
 
@@ -224,3 +266,221 @@ def test_real_trivy_reports_vulnerable_dependencies(
         "version": "2.2.0",
         "fixed_version": "1.11.23, 2.1.11, 2.2.4",
     }
+
+
+# ------------------------------------------------------------- dynamic scanners
+
+
+def test_real_zap_baseline_finds_juice_shop_alerts(
+    client: TestClient,
+    writer_token: IssuedToken,
+    settings: Settings,
+    session_factory: sessionmaker[Session],
+) -> None:
+    _require_real_lab(settings)
+    if _docker("inspect", "--format", "{{.State.Status}}", "lab-juice-shop").stdout.strip() != (
+        "running"
+    ):
+        pytest.skip("NOT_ASSESSED: juice-shop is not running; run scripts/lab_up.sh")
+    detail, findings_body = _run_dynamic_job(
+        client,
+        auth_header(writer_token),
+        settings,
+        session_factory,
+        target_id="lab-juice-shop",
+        scanner="zap",
+    )
+
+    assert detail["job"]["status"] == "completed"
+    run = detail["runs"][0]
+    assert run["scanner"] == "zap"
+    assert run["status"] == "completed"
+    assert run["exit_code"] == 2
+    assert run["tool_version"] == "2.17.1"
+    assert run["image_ref"].startswith("ghcr.io/zaproxy/zaproxy@sha256:")
+    check = detail["checks"][0]
+    assert (check["check_key"], check["status"]) == ("zap:baseline-passive", "FAIL")
+    assert detail["findings_count"] == 15
+
+    findings = findings_body["findings"]
+    assert len(findings) == 15
+    for finding in findings:
+        assert list(VALIDATOR.iter_errors(finding)) == []
+        assert finding["sources"][0]["tool"] == "zap"
+        assert finding["sources"][0]["scan_run_id"] == run["id"]
+        assert finding["target"]["target_id"] == "lab-juice-shop"
+    rule_ids = {finding["sources"][0]["rule_id"] for finding in findings}
+    assert rule_ids == {"10038", "10098", "10109"}
+
+    run_dir = settings.data_dir / "runs" / run["id"]
+    assert (run_dir / "zap.json").is_file()
+    assert (run_dir / "stdout.log").is_file()
+    assert (run_dir / "stderr.log").is_file()
+    leftover = _docker("inspect", f"appsec-scan-{run['id']}")
+    assert leftover.returncode != 0, "scanner container was not removed"
+
+
+def test_real_nuclei_finds_lab_fixture_template(
+    client: TestClient,
+    writer_token: IssuedToken,
+    settings: Settings,
+    session_factory: sessionmaker[Session],
+) -> None:
+    _require_real_lab(settings)
+    if _docker(
+        "inspect", "--format", "{{.State.Status}}", "appsec-scope-fixture"
+    ).stdout.strip() != ("running"):
+        pytest.skip("NOT_ASSESSED: scope fixture target is not running; run scripts/lab_up.sh")
+    detail, findings_body = _run_dynamic_job(
+        client,
+        auth_header(writer_token),
+        settings,
+        session_factory,
+        target_id="lab-scope-fixture",
+        scanner="nuclei",
+    )
+
+    assert detail["job"]["status"] == "completed"
+    run = detail["runs"][0]
+    assert run["scanner"] == "nuclei"
+    assert run["status"] == "completed"
+    assert run["exit_code"] == 0
+    assert run["tool_version"] == "3.11.1"
+    assert run["image_ref"].startswith("projectdiscovery/nuclei@sha256:")
+    check = detail["checks"][0]
+    assert (check["check_key"], check["status"]) == ("nuclei:bundled-allowlist", "FAIL")
+    assert detail["findings_count"] == 1
+
+    finding = findings_body["findings"][0]
+    assert list(VALIDATOR.iter_errors(finding)) == []
+    assert finding["title"] == "Lab Fixture OK Marker"
+    assert finding["severity"] == "low"
+    assert finding["location"] == {
+        "kind": "endpoint",
+        "url": "http://test-target:8000/ok",
+        "method": "GET",
+    }
+    assert finding["sources"][0]["tool"] == "nuclei"
+    assert finding["sources"][0]["rule_id"] == "lab-fixture-ok"
+    assert finding["sources"][0]["scan_run_id"] == run["id"]
+    assert finding["target"]["target_id"] == "lab-scope-fixture"
+
+    run_dir = settings.data_dir / "runs" / run["id"]
+    assert (run_dir / "nuclei.jsonl").is_file()
+    leftover = _docker("inspect", f"appsec-scan-{run['id']}")
+    assert leftover.returncode != 0, "scanner container was not removed"
+
+
+def test_real_bola_finds_crapi_cross_user_vehicle_location(
+    client: TestClient,
+    writer_token: IssuedToken,
+    settings: Settings,
+    session_factory: sessionmaker[Session],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _require_real_lab(settings)
+    _require_real_crapi()
+    # crAPI compose seed accounts (synthetic lab credentials, not real secrets).
+    monkeypatch.setenv("CRAPI_BOLA_OWNER_EMAIL", "test@example.com")
+    monkeypatch.setenv("CRAPI_BOLA_OWNER_PASSWORD", "Test!123")
+    monkeypatch.setenv("CRAPI_BOLA_ATTACKER_EMAIL", "adam007@example.com")
+    monkeypatch.setenv("CRAPI_BOLA_ATTACKER_PASSWORD", "adam007!123")
+    detail, findings_body = _run_dynamic_job(
+        client,
+        auth_header(writer_token),
+        settings,
+        session_factory,
+        target_id="lab-crapi",
+        scanner="bola",
+    )
+
+    assert detail["job"]["status"] == "completed"
+    run = detail["runs"][0]
+    assert run["scanner"] == "bola"
+    assert run["status"] == "completed"
+    assert run["exit_code"] == 0
+    assert run["tool_version"] == "3.12.16"
+    assert run["image_ref"].startswith("python:3.12-slim@sha256:")
+    check = detail["checks"][0]
+    assert (check["check_key"], check["status"], check["reason"]) == (
+        "bola:crapi-bola",
+        "FAIL",
+        "1 finding(s)",
+    )
+    assert detail["findings_count"] == 1
+
+    finding = findings_body["findings"][0]
+    assert list(VALIDATOR.iter_errors(finding)) == []
+    assert finding["title"] == "Another user's vehicle location is readable (BOLA)"
+    assert finding["severity"] == "high"
+    assert finding["confidence"] == "high"
+    assert finding["cwe"] == [639]
+    assert finding["location"]["method"] == "GET"
+    assert finding["location"]["url"].startswith("http://crapi-web:80/identity/api/v2/vehicle/")
+    assert finding["location"]["url"].endswith("/location")
+    assert finding["sources"][0]["tool"] == "bola"
+    assert finding["sources"][0]["rule_id"] == "crapi-object-read"
+    assert finding["sources"][0]["scan_run_id"] == run["id"]
+    assert finding["target"]["target_id"] == "lab-crapi"
+
+    serialized = json.dumps(finding)
+    for secret in (
+        "test@example.com",
+        "Test!123",
+        "adam007@example.com",
+        "adam007!123",
+    ):
+        assert secret not in serialized
+    notes = finding["evidence"]["notes"]
+    assert "rule: bola:crapi-object-read" in notes
+    assert "object id: " in notes
+    assert "response object id: " in notes
+    assert "Authorization: [REDACTED]" in finding["evidence"]["request_redacted"]
+    # The readable location body has its coordinates and identity redacted.
+    assert "latitude" in finding["evidence"]["response_redacted"]
+    assert "[REDACTED_EMAIL]" in finding["evidence"]["response_redacted"]
+
+    run_dir = settings.data_dir / "runs" / run["id"]
+    assert (run_dir / "bola.json").is_file()
+    assert (run_dir / "bola-config.json").is_file()
+    prepared_config = (run_dir / "bola-config.json").read_text(encoding="utf-8")
+    for secret in ("test@example.com", "Test!123", "adam007@example.com", "adam007!123"):
+        assert secret not in prepared_config
+    leftover = _docker("inspect", f"appsec-scan-{run['id']}")
+    assert leftover.returncode != 0, "scanner container was not removed"
+
+
+def test_real_bola_without_credentials_is_not_assessed(
+    client: TestClient,
+    writer_token: IssuedToken,
+    settings: Settings,
+    session_factory: sessionmaker[Session],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _require_real_lab(settings)
+    _require_real_crapi()
+    for name in (
+        "CRAPI_BOLA_OWNER_EMAIL",
+        "CRAPI_BOLA_OWNER_PASSWORD",
+        "CRAPI_BOLA_ATTACKER_EMAIL",
+        "CRAPI_BOLA_ATTACKER_PASSWORD",
+    ):
+        monkeypatch.delenv(name, raising=False)
+    detail, findings_body = _run_dynamic_job(
+        client,
+        auth_header(writer_token),
+        settings,
+        session_factory,
+        target_id="lab-crapi",
+        scanner="bola",
+    )
+
+    assert detail["job"]["status"] == "completed"
+    run = detail["runs"][0]
+    assert (run["status"], run["exit_code"]) == ("not_assessed", None)
+    assert run["reason"].startswith("bola_user_config_missing")
+    check = detail["checks"][0]
+    assert (check["check_key"], check["status"]) == ("bola:crapi-bola", "NOT_ASSESSED")
+    assert check["reason"].startswith("bola_user_config_missing")
+    assert detail["findings_count"] == 0
+    assert findings_body["findings"] == []

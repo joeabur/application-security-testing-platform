@@ -1,13 +1,15 @@
 # application-security-testing-platform
 
 Scope-enforced application security testing service (FastAPI + PostgreSQL) that
-runs static scanners (Semgrep) and dependency scans (Trivy) against approved lab
-targets, merges results into one [Finding schema](docs/schemas/finding.schema.json),
-and records every decision in a tamper-evident audit log.
+runs static scanners (Semgrep), dependency scans (Trivy), dynamic web checks
+(OWASP ZAP baseline, Nuclei with a reviewed template allowlist) and a crAPI
+BOLA checker against approved lab targets, normalises results into one
+[Finding schema](docs/schemas/finding.schema.json), and records every decision
+in a tamper-evident audit log.
 
-Status: **M0–M2 complete** (scope enforcement, egress proxy, authenticated job
-API, worker, Semgrep + Trivy). M3 (ZAP/Nuclei/BOLA) and M4 (dedup/OWASP
-mapping/reports) are not started — see [docs/PLAN.md](docs/PLAN.md).
+Status: **M0–M3 complete** (scope enforcement, egress proxy, authenticated job
+API, worker, Semgrep + Trivy, ZAP baseline, Nuclei, BOLA). M4 (dedup, OWASP
+mapping, reports) is not started — see [docs/PLAN.md](docs/PLAN.md).
 
 The only targets in scope are deliberately vulnerable local lab applications
 (OWASP Juice Shop, OWASP crAPI, and an owned fixture target) on isolated Docker
@@ -44,7 +46,7 @@ flowchart LR
     end
 
     subgraph scan_net["appsec-scan-net (internal: no gateway, no egress)"]
-        scanners["Scanner containers<br/>Semgrep, Trivy<br/>(no Docker socket, non-root,<br/>read-only rootfs)"]
+        scanners["Scanner containers<br/>Semgrep, Trivy, ZAP baseline,<br/>Nuclei, BOLA checker<br/>(no Docker socket, non-root,<br/>read-only rootfs)"]
     end
 
     proxy["Egress proxy / ScopeGuard<br/>canonicalise URL, resolve+pinned IP,<br/>allowlist, token-bucket rate limit, audit"]
@@ -109,6 +111,14 @@ uv run pytest tests/lab -m lab -q
 #    See docs/runbooks/lab.md §"End-to-end with the real worker".
 ```
 
+Dynamic scanners are requested by target ID with no upload: `zap` runs against
+`lab-juice-shop`, `nuclei` against `lab-scope-fixture` (or another allowlisted
+target), and `bola` against `lab-crapi` (start crAPI with
+`scripts/lab_up.sh --with-crapi`). The BOLA checker reads its two lab users
+from `CRAPI_BOLA_*` environment variables in the worker process; variable
+names (never values) are stored in `config/bola_crapi.yaml`. See
+[docs/runbooks/lab.md](docs/runbooks/lab.md) §"Dynamic scanners".
+
 The API and worker both live in the `appsec-platform:local` image:
 
 ```bash
@@ -125,13 +135,13 @@ CLI commands: `create-token`, `revoke-token`, `verify-audit` (verifies the
 
 | Suite | Command | Needs Docker | Result (this session) |
 |---|---|---|---|
-| Unit | `uv run pytest tests/unit -q` | No | 236 passed |
-| Integration (Postgres container) | `uv run pytest tests/integration -q` | Yes (Postgres) | 63 passed |
+| Unit | `uv run pytest tests/unit -q` | No | 352 passed |
+| Integration (Postgres container) | `uv run pytest tests/integration -q` | Yes (Postgres + lab for the 6 real-worker tests) | 72 passed |
 | Lab scope bypass | `uv run pytest tests/lab -m lab -q` | Yes (lab stack) | 28 passed |
-| Real-worker e2e | `uv run pytest tests/integration/test_real_worker_lab.py -q` | Yes (lab + Trivy DB) | 2 passed |
+| Real-worker e2e | `uv run pytest tests/integration/test_real_worker_lab.py -q` | Yes (lab + crAPI + Trivy DB) | 6 passed |
 | Lint | `uv run ruff check src tests` | No | All checks passed |
-| Format | `uv run ruff format --check src tests` | No | 77 files formatted |
-| Type check | `uv run mypy src` | No | 48 source files, no issues |
+| Format | `uv run ruff format --check src tests` | No | 88 files already formatted |
+| Type check | `uv run mypy src` | No | 54 source files, no issues |
 
 Lab tests are marked `pytest.mark.lab` and **skip** (never pass) with a
 `NOT_ASSESSED:` reason when Docker or the lab stack is missing.
@@ -256,6 +266,139 @@ Response (`GET /api/v1/jobs/{job_id}` after the worker ran both scanners):
 The report endpoint (`GET /api/v1/jobs/{job_id}/report?format=html`) returns
 `501 Not Implemented` until M4.
 
+### 5.1 Dynamic scanners — real output
+
+All three jobs below were run through the real API + worker + digest-pinned
+scan containers on `appsec-scan-net`, through the egress proxy. None needs an
+upload (`upload_id: null`).
+
+**ZAP baseline** — `POST /api/v1/jobs {"target_id":"lab-juice-shop","scanners":["zap"]}`:
+
+```json
+{
+  "job": { "id": "01a2b662-e8f9-7e95-9313-33df225c0c78", "target_id": "lab-juice-shop",
+           "scanners": ["zap"], "upload_id": null, "status": "completed" },
+  "runs": [{
+    "id": "01a2b662-e8f9-75de-b930-42536e2b44bc", "scanner": "zap",
+    "profile": "baseline-passive", "status": "completed", "exit_code": 2,
+    "reason": "15 finding(s)", "tool_version": "2.17.1",
+    "image_ref": "ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c"
+  }],
+  "checks": [{ "check_key": "zap:baseline-passive", "status": "FAIL", "reason": "15 finding(s)" }],
+  "findings_count": 15
+}
+```
+
+The 15 finding instances come from three ZAP alert rules in the baseline
+report: `10038` Content Security Policy (CSP) Header Not Set (medium, CWE-693),
+`10098` Cross-Domain Misconfiguration (medium, CWE-264) and `10109` Modern Web
+Application (info). Instances pointing at the same normalised endpoint share a
+fingerprint (13 unique fingerprints across 15 instances). Example finding
+(trimmed; `evidence` is empty for this alert, `remediation` and `references`
+are populated from ZAP):
+
+```json
+{
+  "title": "Content Security Policy (CSP) Header Not Set",
+  "severity": "medium",
+  "confidence": "high",
+  "cwe": [693],
+  "target": { "target_id": "lab-juice-shop", "scheme": "http", "host": "juice-shop", "port": 3000 },
+  "location": { "kind": "endpoint", "url": "http://juice-shop:3000/ftp", "method": "GET" },
+  "sources": [{ "tool": "zap", "tool_version": "2.17.1", "rule_id": "10038",
+                "scan_run_id": "01a2b662-e8f9-75de-b930-42536e2b44bc" }]
+}
+```
+
+**Nuclei** — `POST /api/v1/jobs {"target_id":"lab-scope-fixture","scanners":["nuclei"]}`:
+
+```json
+{
+  "job": { "id": "01a2b663-8a23-72dc-87c3-194fa9559364", "target_id": "lab-scope-fixture",
+           "scanners": ["nuclei"], "upload_id": null, "status": "completed" },
+  "runs": [{
+    "scanner": "nuclei", "profile": "bundled-allowlist", "status": "completed",
+    "exit_code": 0, "reason": "1 finding(s)", "tool_version": "3.11.1",
+    "image_ref": "projectdiscovery/nuclei@sha256:582d5546902e67052097cb2d07296c642d50a1afc5e44623cb038845df9a32eb"
+  }],
+  "checks": [{ "check_key": "nuclei:bundled-allowlist", "status": "FAIL", "reason": "1 finding(s)" }],
+  "findings_count": 1
+}
+```
+
+The only finding comes from the reviewed lab template
+`rules/nuclei/lab-fixture-ok.yaml` (sha256 pinned in
+`rules/nuclei/allowlist.yaml`), which matched the owned fixture's `/ok`
+endpoint; no other template is mounted into the container.
+
+Example finding (trimmed):
+
+```json
+{
+  "title": "Lab Fixture OK Marker",
+  "description": "Harmless lab-only check that matches the fixture's OK marker.",
+  "severity": "low",
+  "confidence": "unknown",
+  "location": { "kind": "endpoint", "url": "http://test-target:8000/ok", "method": "GET" },
+  "evidence": {
+    "notes": "template: lab-fixture-ok\ntags: lab, fixture",
+    "request_redacted": "GET /ok HTTP/1.1\r\nHost: test-target:8000\r\n...",
+    "response_redacted": "HTTP/1.0 200 OK\r\n...\r\n{\"ok\": true, \"path\": \"/ok\"}"
+  },
+  "sources": [{ "tool": "nuclei", "tool_version": "3.11.1", "rule_id": "lab-fixture-ok" }]
+}
+```
+
+**BOLA** — `POST /api/v1/jobs {"target_id":"lab-crapi","scanners":["bola"]}` with
+the four `CRAPI_BOLA_*` lab credentials exported in the worker environment:
+
+```json
+{
+  "job": { "id": "01a2b663-8c61-7662-89f8-056eae6e8a0f", "target_id": "lab-crapi",
+           "scanners": ["bola"], "upload_id": null, "status": "completed" },
+  "runs": [{
+    "scanner": "bola", "profile": "crapi-bola", "status": "completed", "exit_code": 0,
+    "reason": "1 finding(s)", "tool_version": "3.12.16",
+    "image_ref": "python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76"
+  }],
+  "checks": [{ "check_key": "bola:crapi-bola", "status": "FAIL", "reason": "1 finding(s)" }],
+  "findings_count": 1
+}
+```
+
+The owner user's `GET /identity/api/v2/vehicle/vehicles` listed vehicle uuid
+`1929186d-…`; the attacker user then requested
+`GET /identity/api/v2/vehicle/<that uuid>/location` and received HTTP 200 with
+the owner's `carId`, `email`, `fullName` and `vehicleLocation`. The stored
+finding keeps only masked identifiers and redacted evidence. Example finding
+(trimmed):
+
+```json
+{
+  "title": "Another user's vehicle location is readable (BOLA)",
+  "severity": "high",
+  "confidence": "high",
+  "cwe": [639],
+  "target": { "target_id": "lab-crapi", "scheme": "http", "host": "crapi-web", "port": 80 },
+  "location": {
+    "kind": "endpoint",
+    "url": "http://crapi-web:80/identity/api/v2/vehicle/1929186d…/location",
+    "method": "GET"
+  },
+  "evidence": {
+    "notes": "rule: bola:crapi-object-read; attacker token read an object owned by the owner user; object identifiers masked to the first 8 characters + '…'; object id: 1929186d…; response object id: 1929186d…",
+    "request_redacted": "GET /identity/api/v2/vehicle/1929186d…/location HTTP/1.1\nHost: crapi-web:80\nAccept: application/json\nAuthorization: [REDACTED]\n",
+    "response_redacted": "HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\n  \"carId\": \"1929186d…\",\n  \"email\": \"[REDACTED_EMAIL]\",\n  \"fullName\": \"[REDACTED]\",\n  \"vehicleLocation\": {\n    \"latitude\": \"[REDACTED]\",\n    \"longitude\": \"[REDACTED]\"\n  }\n}"
+  },
+  "sources": [{ "tool": "bola", "tool_version": "3.12.16", "rule_id": "crapi-object-read" }]
+}
+```
+
+When the `CRAPI_BOLA_*` variables are missing, the same BOLA job completes with
+the run and check `NOT_ASSESSED` (`bola_user_config_missing`), `exit_code: null`
+and 0 findings — never `PASS`. Real outputs captured from these runs are kept
+under `data/m3-samples/` (gitignored) in the working copy used for this text.
+
 ## 6. Mocked vs real testing
 
 | What | How it is tested | Real? |
@@ -264,12 +407,17 @@ The report endpoint (`GET /api/v1/jobs/{job_id}/report?format=html`) returns
 | Egress proxy decisions, rate limits, audit | Unit tests with injectable resolver | Mocked (no network) |
 | Upload validation (hostile zip fixtures) | Unit tests | Mocked (filesystem only) |
 | Semgrep / Trivy adapters | Unit tests against captured pinned-tool output | Fixtures from real tools |
+| ZAP / Nuclei adapters, proxy-failure detection | Unit tests against captured pinned-tool output and captured failure logs | Fixtures from real tools |
+| Nuclei template allowlist | Unit tests: tampered hash, missing file, id mismatch, traversal, non-http protocol, Interactsh use all rejected before the runner is called | Mocked (temporary allowlist files) |
+| crAPI BOLA checker | Unit tests with an injected fake crAPI API + real captured outcome fixture; PASS/FAIL/ERROR/NOT_ASSESSED cases | Mocked transport (real JSON fixture) |
+| Evidence redaction and byte caps | Unit tests with seeded canary tokens and id masking | Mocked (no network) |
 | DB models, migrations, audit chain | Integration tests against digest-pinned Postgres | Real Postgres container |
 | Auth, jobs, uploads, rate limits via API | Integration tests with TestClient | Real FastAPI app + Postgres |
-| Scanner container flags | Lab tests via `docker inspect` | Real Docker containers |
+| Scanner container flags (all five scanners) | Unit tests on argv + lab tests via `docker inspect` | Real Docker containers |
 | Direct-access bypass (no route, no DNS) | Lab tests from a probe container | Real Docker network |
 | Proxy allow/block/redirect/429/audit chain | Lab tests through running proxy | Real proxy + lab targets |
 | Real Semgrep + Trivy containers end-to-end | `tests/integration/test_real_worker_lab.py` | Real pinned images + Trivy DB |
+| Real ZAP baseline vs Juice Shop, Nuclei vs fixture, BOLA vs crAPI | `tests/integration/test_real_worker_lab.py` | Real pinned images + proxy + lab targets |
 
 Every check has at least one **passing fixture** and one **failing fixture**;
 error/lack-of-permission results are `ERROR` or `NOT_ASSESSED`, never `PASS`.
@@ -283,14 +431,17 @@ error/lack-of-permission results are `ERROR` or `NOT_ASSESSED`, never `PASS`.
 - **Report endpoint is a 501 stub** until M4 (HTML/PDF rendering).
 - **Shared host uid**: scanner containers run as `$(id -u):$(id -g)`; output dirs are created by the worker so the non-root container can write.
 - **Trivy DB is unsigned / refresh cadence**: the offline DB bundle is fetched by the digest-pinned Trivy image; `metadata.json` records `NextUpdate` (2026-12-27T07:15Z for the captured DB).
-- **ZAP, Nuclei, BOLA** not implemented (M3).
+- **ZAP is baseline (passive) only**: `zap-baseline.py` (spider + passive checks) runs through the egress proxy; the optional ZAP active profile is **not implemented** — ZAP sends no attack requests in v1. Baseline starts from the allowlist-derived target URL and follows links the proxy permits.
+- **Nuclei runs only reviewed, bundled templates**: templates live in `rules/nuclei/`, are pinned by sha256 in `rules/nuclei/allowlist.yaml` (id/file/sha256/reviewed/reason), and only listed files are mounted read-only. Template updates and registry downloads are disabled; `-ni` disables Interactsh callbacks. No community template set is used.
+- **BOLA check is crAPI vehicle-location specific**: only target `lab-crapi` is supported (`bola_target_unsupported` otherwise) and only the cross-user `GET /identity/api/v2/vehicle/{object_id}/location` read is checked. Lab users come from `CRAPI_BOLA_*` environment variables in the worker process (names only in `config/bola_crapi.yaml`); missing variables or missing proxy wiring produce `NOT_ASSESSED`, never `PASS`.
+- **Dynamic target URLs are allowlist-derived**: scheme/host/port come from the allowlist entry, with `/` or the first allowed path prefix as the start URL. Job input cannot supply an arbitrary URL, Host header or header. BOLA preflight validates every endpoint against `ScopeGuard` before the checker container is launched.
 - Scanner images and GitHub Actions pinned by digest/SHA; `uv.lock` locks Python deps.
 
 ## 8. Security
 
 See [SECURITY.md](SECURITY.md) for how to report issues, what is in and out of
 scope, and known limitations. See [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md)
-for the threat model, abuse cases S1–S10/A1–A11/C1–C5, and accepted residual
-risks.
+for the threat model, abuse cases S1–S10, A1–A11, D1–D7 and C1–C5, and
+accepted residual risks.
 
 License: [MIT](LICENSE) — Copyright (c) 2026 Joseph Mark.

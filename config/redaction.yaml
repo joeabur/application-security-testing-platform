@@ -1,0 +1,28 @@
+# Redaction applied to tool/target-derived evidence before it is stored in a
+# finding. Patterns are Python regular expressions applied in order; replacement
+# strings may reference capture groups. Keep this file free of real secrets.
+version: 1
+replacement: "[REDACTED]"
+# Per-string cap for evidence fields (UTF-8 bytes) and the marker appended when
+# a value is truncated.
+max_evidence_bytes: 4096
+truncation_marker: "…[truncated]"
+rules:
+  - name: http_auth_headers
+    pattern: '(?im)^(authorization|proxy-authorization|cookie|set-cookie|x-api-key|x-auth-token)\s*:\s*[^\r\n]*'
+    replacement: '\1: [REDACTED]'
+  - name: bearer_token
+    pattern: '(?i)\b(bearer)\s+[A-Za-z0-9._~+/=-]{4,}'
+    replacement: '\1 [REDACTED]'
+  - name: basic_auth
+    pattern: '(?i)\b(basic)\s+[A-Za-z0-9+/=]{6,}'
+    replacement: '\1 [REDACTED]'
+  - name: jwt
+    pattern: '\beyJ[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}\b'
+    replacement: '[REDACTED]'
+  - name: key_value_secrets
+    pattern: '(?i)(["'']?)\b(password|passwd|pwd|secret|api[_-]?key|access[_-]?token|refresh[_-]?token|id[_-]?token|auth[_-]?token|token)\b\1(\s*[:=]\s*["'']?)([^"''\s,;&}]+)'
+    replacement: '\1\2\1\3[REDACTED]'
+  - name: email
+    pattern: '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+    replacement: '[REDACTED_EMAIL]'

@@ -16,12 +16,21 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def test_real_scanners_config_is_pinned() -> None:
     config = load_scanners_config(ROOT / "config/scanners.yaml")
-    assert set(config.scanners) == {"semgrep", "trivy"}
+    assert set(config.scanners) == {"semgrep", "trivy", "zap", "nuclei", "bola"}
     for name, scanner in config.scanners.items():
         assert re.match(r"^[\w./-]+(:[\w.-]+)?@sha256:[0-9a-f]{64}$", scanner.image), name
-        assert scanner.timeout_seconds == 300
+    assert config.default_scanners == ["semgrep", "trivy"]
     assert config.scanners["semgrep"].rules_file == "python-dangerous.yaml"
+    assert config.scanners["semgrep"].timeout_seconds == 300
     assert config.scanners["trivy"].cache_subdir == "trivy-cache"
+    assert config.scanners["trivy"].timeout_seconds == 300
+    assert config.scanners["zap"].timeout_seconds == 300
+    assert config.scanners["zap"].profile == "baseline-passive"
+    assert config.scanners["nuclei"].timeout_seconds == 120
+    assert config.scanners["nuclei"].profile == "bundled-allowlist"
+    assert config.scanners["nuclei"].templates_allowlist == "allowlist.yaml"
+    assert config.scanners["bola"].timeout_seconds == 60
+    assert config.scanners["bola"].profile == "crapi-bola"
 
 
 @pytest.mark.parametrize(
@@ -41,7 +50,40 @@ def test_scanner_image_without_digest_is_rejected(image: str) -> None:
 def test_unknown_scanner_key_is_rejected(tmp_path: Path) -> None:
     path = tmp_path / "scanners.yaml"
     path.write_text(
-        "version: 1\nscanners:\n  zap:\n    image: ghcr.io/x/y@sha256:" + "0" * 64 + "\n"
+        "version: 1\ndefault_scanners: [semgrep]\nscanners:\n"
+        "  semgrep:\n    image: semgrep/semgrep@sha256:" + "0" * 64 + "\n"
+        "    tool_version: '1'\n    timeout_seconds: 10\n"
+        "  masscan:\n    image: ghcr.io/x/y@sha256:" + "0" * 64 + "\n"
+        "    tool_version: '1'\n    timeout_seconds: 10\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValidationError):
+        load_scanners_config(path)
+
+
+def test_extra_scanner_config_key_is_rejected(tmp_path: Path) -> None:
+    path = tmp_path / "scanners.yaml"
+    path.write_text(
+        "version: 1\ndefault_scanners: [semgrep]\nscanners:\n"
+        "  semgrep:\n    image: semgrep/semgrep@sha256:" + "0" * 64 + "\n"
+        "    tool_version: '1'\n    timeout_seconds: 10\n    rate_limit: 5\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValidationError):
+        load_scanners_config(path)
+
+
+@pytest.mark.parametrize(
+    "default_scanners",
+    ["[]", "[semgrep, semgrep]", "[semgrep, nuclei]"],
+)
+def test_invalid_default_scanners_are_rejected(tmp_path: Path, default_scanners: str) -> None:
+    path = tmp_path / "scanners.yaml"
+    path.write_text(
+        "version: 1\n"
+        f"default_scanners: {default_scanners}\n"
+        "scanners:\n"
+        "  semgrep:\n    image: semgrep/semgrep@sha256:" + "0" * 64 + "\n"
         "    tool_version: '1'\n    timeout_seconds: 10\n",
         encoding="utf-8",
     )
@@ -74,6 +116,7 @@ def test_dockerfile_base_image_is_pinned() -> None:
 
 
 def test_lab_images_lock_entries_are_pinned() -> None:
+    entries: dict[str, str] = {}
     for line in (ROOT / "lab/images.lock").read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
@@ -82,8 +125,12 @@ def test_lab_images_lock_entries_are_pinned() -> None:
         if len(parts) == 2:
             name, image = parts
             assert "@sha256:" in image and len(image.rsplit("@sha256:", 1)[1]) == 64, name
+            entries[name] = image
         else:
             assert "(built locally" in line, line
+    config = load_scanners_config(ROOT / "config/scanners.yaml")
+    for tool in ("semgrep", "trivy", "zap", "nuclei"):
+        assert entries[tool] == config.scanners[tool].image
 
 
 def test_allowlist_has_expected_targets() -> None:

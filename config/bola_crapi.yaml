@@ -1,0 +1,42 @@
+# BOLA check configuration for the local OWASP crAPI lab.
+#
+# No secrets are stored here: the two lab users are read from environment
+# variables at runtime (names only). The checker runs inside a scanner
+# container on the internal scan network and can only reach crAPI through the
+# egress proxy; every request path below is re-checked against the allowlist.
+#
+# Endpoint confirmation (2026-12-27), not invented:
+#   - OWASP/crAPI repository OpenAPI spec (openapi-spec/crapi-openapi-spec.json,
+#     info: "OWASP crAPI API 1-oas3"):
+#       POST /identity/api/auth/login
+#       GET  /identity/api/v2/vehicle/vehicles
+#       GET  /identity/api/v2/vehicle/{vehicleId}/location
+#   - OWASP/crAPI docs/challengeSolutions.md, "Challenge 1 - Access details of
+#     another user's vehicle": GET /identity/api/v2/vehicle/<vehicleid>/location
+#     returns vehicle location data for another user's vehicle id.
+#   - Verified against the running lab (crapi-web): a seeded owner user's
+#     vehicle list returned uuid 1929186d-... and a second seeded user received
+#     HTTP 200 with the owner's carId/location when requesting that vehicle's
+#     location endpoint.
+#
+# Lab users (synthetic crAPI seed accounts, exported in the worker environment):
+#   owner:    CRAPI_BOLA_OWNER_EMAIL / CRAPI_BOLA_OWNER_PASSWORD
+#   attacker: CRAPI_BOLA_ATTACKER_EMAIL / CRAPI_BOLA_ATTACKER_PASSWORD
+version: 1
+target_id: lab-crapi
+users:
+  owner:
+    email_env: CRAPI_BOLA_OWNER_EMAIL
+    password_env: CRAPI_BOLA_OWNER_PASSWORD
+  attacker:
+    email_env: CRAPI_BOLA_ATTACKER_EMAIL
+    password_env: CRAPI_BOLA_ATTACKER_PASSWORD
+check:
+  rule_id: crapi-object-read
+  name: Another user's vehicle location is readable (BOLA)
+  login_endpoint: /identity/api/auth/login
+  owner_objects_endpoint: /identity/api/v2/vehicle/vehicles
+  object_read_endpoint: /identity/api/v2/vehicle/{object_id}/location
+  object_id_field: uuid
+  response_object_id_field: carId
+  expected_denied_statuses: [401, 403, 404]

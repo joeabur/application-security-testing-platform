@@ -17,6 +17,7 @@ from appsec_platform.audit.service import verify_audit_chain
 from appsec_platform.core.config import Settings
 from appsec_platform.core.security import IssuedToken
 from appsec_platform.db.models import AuditEvent, CheckResult, Finding, Job, ScanRun
+from appsec_platform.findings.redact import load_redactor
 from appsec_platform.jobs.execution import (
     DockerScannerExecutor,
     ExecutionRequest,
@@ -24,6 +25,7 @@ from appsec_platform.jobs.execution import (
 )
 from appsec_platform.jobs.runner import ProcessResult
 from appsec_platform.jobs.worker import Worker
+from appsec_platform.scanners.bola import parse_bola_output
 from appsec_platform.scanners.config import load_scanners_config
 from appsec_platform.scanners.semgrep import parse_semgrep_output
 from appsec_platform.scanners.trivy import parse_trivy_output
@@ -450,3 +452,224 @@ def test_unconfigured_scanner_in_db_is_error(
     assert detail["job"]["status"] == "failed"
     assert detail["checks"][0]["status"] == "ERROR"
     assert detail["checks"][0]["reason"] == f"scanner_not_configured_{scanner}"
+
+
+# ------------------------------------------------------------ dynamic scanners
+
+
+class RecordingExecutor:
+    def __init__(self, outcome: ScanOutcome | None = None) -> None:
+        self.requests: list[ExecutionRequest] = []
+        self.outcome = outcome or ScanOutcome("completed", "PASS", "no findings", 0)
+
+    def execute(self, request: ExecutionRequest) -> ScanOutcome:
+        self.requests.append(request)
+        return self.outcome
+
+
+def test_worker_dynamic_scanners_run_without_upload(
+    client: TestClient,
+    writer_token: IssuedToken,
+    settings: Settings,
+    session_factory: sessionmaker[Session],
+) -> None:
+    headers = auth_header(writer_token)
+    response = client.post(
+        "/api/v1/jobs",
+        headers=headers,
+        json={"target_id": "lab-juice-shop", "scanners": ["zap", "nuclei"]},
+    )
+    assert response.status_code == 201, response.text
+    job_id = uuid.UUID(response.json()["job"]["id"])
+    executor = RecordingExecutor()
+    worker = _make_worker(settings, session_factory, executor)
+    assert worker.run_once() is True
+
+    detail = client.get(f"/api/v1/jobs/{job_id}", headers=headers).json()
+    assert detail["job"]["status"] == "completed"
+    assert detail["job"]["upload_id"] is None
+    runs = {run["scanner"]: run for run in detail["runs"]}
+    assert runs["zap"]["status"] == "completed"
+    assert runs["zap"]["profile"] == "baseline-passive"
+    assert runs["zap"]["tool_version"] == "2.17.1"
+    assert runs["nuclei"]["status"] == "completed"
+    assert runs["nuclei"]["profile"] == "bundled-allowlist"
+    assert runs["nuclei"]["tool_version"] == "3.11.1"
+    checks = {check["check_key"]: check for check in detail["checks"]}
+    assert checks["zap:baseline-passive"]["status"] == "PASS"
+    assert checks["nuclei:bundled-allowlist"]["status"] == "PASS"
+    assert {request.scanner for request in executor.requests} == {"zap", "nuclei"}
+    for request in executor.requests:
+        assert request.target_url == "http://juice-shop:3000/"
+        assert request.bola_config is None
+        assert request.bola_config_path is None
+    with session_factory() as session:
+        assert verify_audit_chain(session).ok is True
+
+
+def test_worker_dynamic_scanner_uses_first_allowed_prefix(
+    client: TestClient,
+    writer_token: IssuedToken,
+    settings: Settings,
+    session_factory: sessionmaker[Session],
+) -> None:
+    headers = auth_header(writer_token)
+    response = client.post(
+        "/api/v1/jobs",
+        headers=headers,
+        json={"target_id": "lab-scope-fixture", "scanners": ["nuclei"]},
+    )
+    assert response.status_code == 201, response.text
+    job_id = uuid.UUID(response.json()["job"]["id"])
+    executor = RecordingExecutor()
+    worker = _make_worker(settings, session_factory, executor)
+    assert worker.run_once() is True
+    assert [request.target_url for request in executor.requests] == ["http://test-target:8000/ok"]
+    detail = client.get(f"/api/v1/jobs/{job_id}", headers=headers).json()
+    assert detail["job"]["status"] == "completed"
+    assert detail["checks"][0]["status"] == "PASS"
+
+
+def test_worker_bola_on_unsupported_target_is_not_assessed(
+    client: TestClient,
+    writer_token: IssuedToken,
+    settings: Settings,
+    session_factory: sessionmaker[Session],
+) -> None:
+    headers = auth_header(writer_token)
+    response = client.post(
+        "/api/v1/jobs",
+        headers=headers,
+        json={"target_id": "lab-juice-shop", "scanners": ["bola"]},
+    )
+    assert response.status_code == 201, response.text
+    job_id = uuid.UUID(response.json()["job"]["id"])
+
+    class MustNotRun:
+        def __init__(self) -> None:
+            self.requests: list[ExecutionRequest] = []
+
+        def execute(self, request: ExecutionRequest) -> ScanOutcome:
+            self.requests.append(request)
+            raise AssertionError("BOLA executor must not run on a non-crAPI target")
+
+    executor = MustNotRun()
+    worker = _make_worker(settings, session_factory, executor)
+    assert worker.run_once() is True
+    detail = client.get(f"/api/v1/jobs/{job_id}", headers=headers).json()
+    assert detail["job"]["status"] == "completed"
+    assert executor.requests == []
+    run = detail["runs"][0]
+    assert (run["status"], run["reason"]) == ("not_assessed", "bola_target_unsupported")
+    check = detail["checks"][0]
+    assert (check["check_key"], check["status"], check["reason"]) == (
+        "bola:crapi-bola",
+        "NOT_ASSESSED",
+        "bola_target_unsupported",
+    )
+    assert detail["findings_count"] == 0
+
+
+def test_worker_bola_prepares_config_and_persists_fixture_finding(
+    client: TestClient,
+    writer_token: IssuedToken,
+    settings: Settings,
+    session_factory: sessionmaker[Session],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    secrets = {
+        "CRAPI_BOLA_OWNER_EMAIL": "canary-owner@example.com",
+        "CRAPI_BOLA_OWNER_PASSWORD": "CanaryOwnerPassword!1",
+        "CRAPI_BOLA_ATTACKER_EMAIL": "canary-attacker@example.com",
+        "CRAPI_BOLA_ATTACKER_PASSWORD": "CanaryAttackerPassword!2",
+    }
+    for name, value in secrets.items():
+        monkeypatch.setenv(name, value)
+
+    headers = auth_header(writer_token)
+    response = client.post(
+        "/api/v1/jobs",
+        headers=headers,
+        json={"target_id": "lab-crapi", "scanners": ["bola"]},
+    )
+    assert response.status_code == 201, response.text
+    job_id = uuid.UUID(response.json()["job"]["id"])
+    run_id = response.json()["runs"][0]["id"]
+    redactor = load_redactor(ROOT / "config/redaction.yaml")
+
+    class BolaExecutor:
+        def __init__(self) -> None:
+            self.requests: list[ExecutionRequest] = []
+
+        def execute(self, request: ExecutionRequest) -> ScanOutcome:
+            self.requests.append(request)
+            assert request.bola_config is not None
+            return parse_bola_output(
+                (FIXTURES / "scanners/bola/fail.json").read_bytes(),
+                exit_code=0,
+                timed_out=False,
+                target=request.target,
+                scan_run_id=request.run_id,
+                tool_version=request.config.tool_version,
+                redactor=redactor,
+                check=request.bola_config.check,
+                target_base_url=request.target_url,
+            )
+
+    executor = BolaExecutor()
+    worker = _make_worker(settings, session_factory, executor)
+    assert worker.run_once() is True
+
+    assert len(executor.requests) == 1
+    request = executor.requests[0]
+    assert request.target_url == "http://crapi-web:80/"
+    assert request.target.target_id == "lab-crapi"
+    assert (request.target.scheme, request.target.host, request.target.port) == (
+        "http",
+        "crapi-web",
+        80,
+    )
+    assert request.bola_config is not None
+    assert request.bola_config.target_id == "lab-crapi"
+    expected_config_path = settings.data_dir / "runs" / run_id / "bola-config.json"
+    assert request.bola_config_path == expected_config_path
+    written = expected_config_path.read_text(encoding="utf-8")
+    prepared = json.loads(written)
+    assert prepared["base_url"] == "http://crapi-web:80"
+    assert prepared["users"]["owner"] == {
+        "email_env": "CRAPI_BOLA_OWNER_EMAIL",
+        "password_env": "CRAPI_BOLA_OWNER_PASSWORD",
+    }
+    assert prepared["users"]["attacker"] == {
+        "email_env": "CRAPI_BOLA_ATTACKER_EMAIL",
+        "password_env": "CRAPI_BOLA_ATTACKER_PASSWORD",
+    }
+    assert prepared["check"]["object_read_endpoint"] == (
+        "/identity/api/v2/vehicle/{object_id}/location"
+    )
+    for secret in secrets.values():
+        assert secret not in written
+
+    detail = client.get(f"/api/v1/jobs/{job_id}", headers=headers)
+    findings_response = client.get(f"/api/v1/jobs/{job_id}/findings", headers=headers)
+    assert detail.status_code == 200 and findings_response.status_code == 200
+    for secret in secrets.values():
+        assert secret not in detail.text
+        assert secret not in findings_response.text
+    body = detail.json()
+    assert body["job"]["status"] == "completed"
+    run = body["runs"][0]
+    assert (run["status"], run["exit_code"], run["reason"]) == ("completed", 0, "1 finding(s)")
+    check = body["checks"][0]
+    assert (check["check_key"], check["status"]) == ("bola:crapi-bola", "FAIL")
+    assert body["findings_count"] == 1
+    finding = findings_response.json()["findings"][0]
+    assert list(VALIDATOR.iter_errors(finding)) == []
+    assert finding["title"] == "Another user's vehicle location is readable (BOLA)"
+    assert finding["sources"][0]["tool"] == "bola"
+    assert finding["sources"][0]["rule_id"] == "crapi-object-read"
+    assert finding["sources"][0]["scan_run_id"] == run_id
+    assert "1929186d…" in finding["evidence"]["notes"]
+    assert "1929186d-8b67-4163-a208-de52a41f7301" not in findings_response.text
+    with session_factory() as session:
+        assert verify_audit_chain(session).ok is True

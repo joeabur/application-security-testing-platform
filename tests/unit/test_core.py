@@ -106,6 +106,36 @@ def test_api_rate_limiter_token_bucket_and_retry_after() -> None:
     clock.now += 2.0
     assert limiter.check_target("lab-juice-shop") is None
 
+    # Invalid-auth buckets are separate from valid token buckets (burst 2 here).
+    assert limiter.check_invalid("client") is None
+    assert limiter.check_invalid("client") is None
+    assert limiter.check_invalid("client") == 1.0
+    assert limiter.check_token("fresh") is None
+
+
+def test_api_rate_limiter_buckets_are_bounded_lru() -> None:
+    clock = FakeClock()
+    limiter = ApiRateLimiter(
+        token_rate=1.0,
+        token_burst=1,
+        target_rate=1.0,
+        target_burst=1,
+        clock=clock,
+        max_buckets=2,
+    )
+    for key in ("a", "b", "c", "d", "e"):
+        assert limiter.check_token(key) is None
+    assert list(limiter._token_buckets) == ["d", "e"]
+    # Accessing a key marks it most-recently used, so the oldest is evicted.
+    assert limiter.check_token("d") == 1.0
+    assert limiter.check_token("f") is None
+    assert list(limiter._token_buckets) == ["d", "f"]
+    assert len(limiter._token_buckets) == 2
+    for index in range(10):
+        limiter.check_invalid(f"client-{index}")
+    assert len(limiter._invalid_buckets) == 2
+    assert len(limiter._target_buckets) == 0
+
 
 def test_scan_outcome_invariants() -> None:
     finding = {"id": "x"}

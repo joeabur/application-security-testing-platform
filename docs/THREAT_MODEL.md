@@ -87,19 +87,20 @@ never exposed to scanner containers.
 | Area | Control | Evidence |
 |---|---|---|
 | Scope model | Deny-by-default allowlist, exact host/port, path prefixes, methods, per-target rate limit, required `lab_cidrs` | `src/appsec_platform/scope/`, `tests/unit/test_allowlist.py`, `test_guard.py` |
-| URL canonicalisation | Rejects ambiguity instead of cleaning: userinfo, backslashes, `%`-encoded authority, non-ASCII dot variants, IPv4 shorthand/hex/octal/decimal, IPv4-mapped IPv6, zone IDs, default-port guessing | `tests/unit/test_canonical.py` |
-| Egress proxy | Re-validates every request; resolves the hostname itself and pins the resolved IP for the connection; rejects if any resolved address is outside `lab_cidrs`; does not follow redirects; per-target token bucket returns 429 with `Retry-After` | `src/appsec_platform/proxy/`, `tests/unit/test_proxy.py` |
+| URL canonicalisation | Rejects ambiguity instead of cleaning: userinfo, backslashes, `%`-encoded authority, non-ASCII characters (including dot and port variants), ASCII-only ports, CONNECT authorities with fragments/userinfo/extra separators, IPv4 shorthand/hex/octal/decimal, IPv4-mapped IPv6, zone IDs, default-port guessing | `tests/unit/test_canonical.py`, `tests/unit/test_proxy.py` |
+| Egress proxy | Re-validates every request; resolves the hostname itself and pins the resolved IP for the connection; rejects if any resolved address is outside `lab_cidrs`; does not follow redirects; per-target token bucket returns 429 with `Retry-After`; allowed HTTP/CONNECT decisions are audited before traffic is forwarded and an audit-sink failure aborts with `503 audit_unavailable` | `src/appsec_platform/proxy/`, `tests/unit/test_proxy.py` |
 | Network isolation | `scan-net` and `lab-net` are Docker `internal: true` networks; scanners are started only with `--network appsec-scan-net`; the proxy is the only container on both; UI ports are loopback-only forwarders | `lab/docker-compose.lab.yml`, `scripts/lab_up.sh` |
-| Container hardening | Fixed argv: digest-pinned image, `--cap-drop ALL`, `--security-opt no-new-privileges`, `--read-only`, tmpfs `/tmp`, pids/memory/CPU limits, non-root uid/gid, source/rules/DB read-only, no Docker socket, proxy env only | `src/appsec_platform/jobs/docker.py`, `tests/unit/test_docker_argv.py`, lab tests |
-| No shell | The runner accepts only non-empty `list[str]` with string elements and uses `create_subprocess_exec`; all scanner arguments come from fixed flags, enums or validated config | `src/appsec_platform/jobs/runner.py`, `tests/unit/test_runner.py` |
+| Container hardening | Fixed argv: digest-pinned image, `--cap-drop ALL`, `--security-opt no-new-privileges`, `--read-only`, tmpfs `/tmp`, pids/memory/CPU limits, non-root uid/gid (worker refuses uid/gid 0), source/rules/DB read-only, no Docker socket, proxy env only; the only read-write mount is the per-run `out/` subdirectory, and worker logs live outside it | `src/appsec_platform/jobs/docker.py`, `src/appsec_platform/jobs/execution.py`, `tests/unit/test_docker_argv.py`, `tests/unit/test_execution.py`, lab tests |
+| No shell | The runner accepts only non-empty `list[str]` with string elements and uses `Popen` with `shell=False`; all scanner arguments come from fixed flags, enums or validated config; stdout/stderr are drained continuously by reader threads and only the capped prefix is retained | `src/appsec_platform/jobs/runner.py`, `tests/unit/test_runner.py` |
+| Scanner output handling | Tool output is untrusted: only `out/` is mounted into the scanner; output files are opened with `O_NOFOLLOW` + `O_NONBLOCK`, must be regular files under 64 MiB, and worker log writes use `O_NOFOLLOW`; a symlinked artifact directory is refused before the runner starts | `src/appsec_platform/jobs/execution.py`, `tests/unit/test_execution.py` |
 | Upload handling | Zip only, size caps (compressed, extracted, file count), rejects traversal, absolute/backslash/colon names, duplicates, symlinks, special files, encrypted entries and empty archives; extracts in memory and writes only regular files under a server-generated id | `src/appsec_platform/jobs/uploads.py`, `tests/unit/test_uploads.py` |
 | API authentication | Bearer tokens (`ast_<16 hex>_<secret>`), Argon2id storage, revocable, per-scope authorisation; auth failures audited without raw tokens | `src/appsec_platform/core/security.py`, `api/auth.py`, `tests/integration/test_api.py` |
-| API rate limits | Per-token and per-target token buckets in the API process; 429 with `Retry-After`; rate-limit decisions audited | `src/appsec_platform/api/ratelimit.py`, `tests/integration/test_api.py` |
+| API rate limits | Per-token, per-target and invalid-attempt token buckets in the API process in bounded LRU maps (4096 keys each); token buckets are consumed only after successful verification; 429 with `Retry-After`; rate-limit decisions audited | `src/appsec_platform/api/ratelimit.py`, `src/appsec_platform/api/auth.py`, `tests/unit/test_core.py`, `tests/integration/test_api.py` |
 | Audit | PostgreSQL `audit_events` is append-only via trigger (UPDATE/DELETE/TRUNCATE rejected) and hash-chained; concurrent appends serialise on an advisory lock; `verify-audit` CLI detects edits, deletions and reordering. Proxy JSONL audit is hash-chained too. | `src/appsec_platform/audit/`, `migrations/versions/0001_initial.py`, `tests/integration/test_audit_db.py` |
 | State honesty | Missing Docker, missing Trivy DB, missing upload, cancellation and scanner errors never become PASS; they become `NOT_ASSESSED` or `ERROR` with a reason | `src/appsec_platform/scanners/`, `jobs/worker.py`, adapter tests |
 | Supply chain | Base/scanner/lab images pinned by digest; scanner images and rules are verified by tests; uv lockfile; GitHub Actions pinned to commit SHAs | `Dockerfile`, `config/scanners.yaml`, `lab/docker-compose.lab.yml`, `.github/workflows/ci.yml` |
-| Dedup and OWASP mapping (M4) | Dedup by stored fingerprint for unaliased findings; aliased findings recompute `sha256(rule_key, target_id, location_key, parameter)`; merge max severity/confidence, union CWEs/references/sources, deterministic primary by source priority; strict alias/map validation; unmapped stays empty | `policy/rule_aliases.yaml`, `policy/owasp_map.yaml`, `src/appsec_platform/findings/`, `tests/unit/test_dedup.py`, `test_owasp_map.py` |
-| Reports (M4) | Jinja2 autoescape + `StrictUndefined`, no `\|safe`; only validated `http(s)` references become links; CSP meta + headers `default-src 'none'; style-src 'unsafe-inline'`, nosniff, no-referrer, no-store; no remote assets; pure-Python ReportLab PDF with escaped text, no links/JS/embedded files; canary server zero-fetch tests | `src/appsec_platform/reports/`, `src/appsec_platform/api/jobs.py`, `tests/unit/test_reports.py`, `tests/integration/test_api.py`, `test_real_worker_lab.py` |
+| Dedup and OWASP mapping (M4) | Dedup by stored fingerprint for unaliased findings; aliased findings recompute `sha256(rule_key, target_id, location_key, parameter)`; merge max severity/confidence, union CWEs/references/sources and distinct redacted evidence values (byte-capped), deterministic primary by source priority; strict alias/map validation; unmapped stays empty | `policy/rule_aliases.yaml`, `policy/owasp_map.yaml`, `src/appsec_platform/findings/`, `tests/unit/test_dedup.py`, `test_owasp_map.py` |
+| Reports (M4) | Jinja2 autoescape + `StrictUndefined`, no `\|safe`; only validated `http(s)` references become links; CSP meta + headers `default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'`, `X-Frame-Options: DENY`, nosniff, no-referrer, no-store; no remote assets; pure-Python ReportLab PDF with escaped text, no links/JS/embedded files; canary server zero-fetch tests | `src/appsec_platform/reports/`, `src/appsec_platform/api/jobs.py`, `tests/unit/test_reports.py`, `tests/integration/test_api.py`, `test_real_worker_lab.py` |
 
 ## 6. Abuse cases and mitigations
 
@@ -111,12 +112,13 @@ never exposed to scanner containers.
 | S2 | Redirect from an allowed target to a non-allowlisted host/port/IP | Proxy never follows redirects; a redirect-following client sends a new request that is re-validated and denied + audited | `tests/unit/test_proxy.py`, lab bypass tests |
 | S3 | DNS rebinding between check and connect | Proxy resolves once, requires all answers inside `lab_cidrs`, connects to the pinned IP | `tests/unit/test_proxy.py` |
 | S4 | Hostname resolves to a mix of allowed and disallowed addresses | All resolved addresses must be inside `lab_cidrs`; otherwise reject and audit | `tests/unit/test_proxy.py` |
-| S5 | Ambiguous URL encodings bypass host matching | Canonicaliser rejects userinfo, backslash, `%` in authority, non-canonical IP forms, zone IDs, unicode dots, control chars, default-port guessing | `tests/unit/test_canonical.py` |
+| S5 | Ambiguous URL encodings bypass host matching | Canonicaliser rejects userinfo, backslash, `%` in authority, non-ASCII characters/ports, non-canonical IP forms, zone IDs, unicode dots, control chars, default-port guessing, and malformed CONNECT authorities | `tests/unit/test_canonical.py`, `tests/unit/test_proxy.py` |
 | S6 | Disallowed method or path outside allowed prefixes (including dot-segment traversal) | Path is normalised and prefix-checked; method must be listed | `tests/unit/test_guard.py`, `test_proxy.py` |
 | S7 | `CONNECT` to a non-allowlisted host, or HTTPS path/method smuggling | `CONNECT` is checked against the allowlist; HTTPS entries are explicitly host-level-only and cannot carry path/method rules | `tests/unit/test_allowlist.py`, `test_proxy.py` |
 | S8 | Request flood or rate-limit breach | Per-target token bucket in proxy returns 429 with `Retry-After` and writes an audit entry; API also limits per-target job creation | `tests/unit/test_proxy.py`, lab rate-limit test, `tests/integration/test_api.py` |
-| S9 | Proxy crash or unwritable audit sink lets traffic through unaudited | Audit write failures raise and the request fails closed; proxy has a healthcheck | `tests/unit/test_proxy.py`, `tests/unit/test_audit_chain.py` |
-| S10 | Container escape from a scanner | Non-root, `--cap-drop ALL`, `no-new-privileges`, read-only rootfs, no Docker socket, pids/memory/CPU limits | `tests/unit/test_docker_argv.py`, lab inspect test |
+| S9 | Proxy crash or unwritable audit sink lets traffic through unaudited | Allowed HTTP records an `allow`/`forwarding` event before connecting upstream and CONNECT records `allow` before sending `200`; audit write failures raise, the connection is not forwarded and the client gets `503 audit_unavailable`; proxy healthcheck also verifies the audit directory is writable | `tests/unit/test_proxy.py` (failing-sink fixture, working-sink fixture), `tests/unit/test_audit_chain.py`, `tests/lab/test_lab_bypass.py` |
+| S10 | Container escape from a scanner | Non-root (uid/gid 0 refused), `--cap-drop ALL`, `no-new-privileges`, read-only rootfs, no Docker socket, pids/memory/CPU limits | `tests/unit/test_docker_argv.py`, lab inspect test |
+| S11 | Compromised scanner plants symlinks in the read-write output mount to overwrite or read host files | Only the per-run `out/` subdirectory is mounted; worker logs and config are outside it; output is read with `O_NOFOLLOW`/regular-file/size checks and logs are written with `O_NOFOLLOW`; a symlinked directory is refused before launch | `tests/unit/test_execution.py` (symlinked output/log/artifact-dir fixtures, regular-output passing fixture), `tests/unit/test_docker_argv.py` |
 
 ### 6.2 API and data
 
@@ -126,7 +128,7 @@ never exposed to scanner containers.
 | A2 | Low-privilege token performs privileged actions | Explicit scope dependency on every route; 403 `insufficient_scope` + audit; role separation tested | `tests/integration/test_api.py` |
 | A3 | Revoked token still works | `revoked_at` checked on every request | `tests/integration/test_api.py` |
 | A4 | Token/secret echoed in errors or audit | Validation errors strip raw input values; auth audit records only token id/reason; tests assert the raw token never appears in error bodies or audit details; report rendering redacts free text and evidence | `tests/integration/test_api.py`, `test_cli.py`, `tests/unit/test_reports.py` |
-| A5 | Brute force / abuse | Per-token and per-target rate limits, 429 with `Retry-After` | `tests/integration/test_api.py` |
+| A5 | Brute force / abuse | Per-token, per-target and per-client invalid-attempt rate limits in bounded LRU maps; token bucket consumed only after Argon2id verification succeeds; 429 with `Retry-After` | `tests/unit/test_core.py`, `tests/integration/test_api.py` |
 | A6 | Hostile upload escapes the upload directory | In-memory validation then server-named writes; traversal/absolute/symlink/duplicate/encrypted/special entries rejected; caps on compressed/extracted size and count | `tests/unit/test_uploads.py`, `tests/integration/test_api.py` |
 | A7 | Zip bomb / disk exhaustion | `max_upload_bytes`, `max_extracted_bytes`, `max_upload_files`; extraction abort checked against actual written bytes | `tests/unit/test_uploads.py`, `tests/integration/test_api.py` |
 | A8 | User input reaches a shell or docker flag | Request schema is strict with unknown fields forbidden; job params are enums/ids; scanner argv built in code; subprocess always argv list; tests feed shell metacharacters as values | `tests/unit/test_runner.py`, `test_docker_argv.py`, `tests/integration/test_api.py` |
@@ -150,7 +152,7 @@ never exposed to scanner containers.
 
 | # | Abuse case | Mitigation | Test |
 |---|---|---|---|
-| R1 | Hostile target/tool content executes script in the HTML report (XSS, event handlers, `javascript:` links, frames, SVG, CSS `url()` fetches) | Jinja2 autoescape with `select_autoescape` and `StrictUndefined`; no `\|safe`; target/tool strings escaped as text; tag/attribute whitelist; `href` only emitted for `^https?://\S+$` references; CSP meta and response headers; no remote scripts/fonts/images | `tests/unit/test_reports.py` (hostile fixture + HTML parser whitelist + canary), `tests/integration/test_api.py` |
+| R1 | Hostile target/tool content executes script in the HTML report (XSS, event handlers, `javascript:` links, frames, SVG, CSS `url()` fetches) | Jinja2 autoescape with `select_autoescape` and `StrictUndefined`; no `\|safe`; target/tool strings escaped as text; tag/attribute whitelist; `href` only emitted for `^https?://\S+$` references; CSP meta and response headers including `frame-ancestors 'none'` and `X-Frame-Options: DENY`; no remote scripts/fonts/images | `tests/unit/test_reports.py` (hostile fixture + HTML parser whitelist + canary), `tests/integration/test_api.py` |
 | R2 | Report rendering or viewing causes outbound network requests (SSRF / tracking / canary) | HTML contains no external resources (inline CSS only); PDF is built from the sanitised model with ReportLab and never fetches HTML/URLs; canary server records zero hits for both renderers | `tests/unit/test_reports.py` canary tests |
 | R3 | PDF carries active content (JavaScript, launch actions, embedded files, remote links/annotations) | Reportlab flowables only: escaped `Paragraph`, plain-text `Preformatted`, `Table`, no links/annotations/JS; test asserts `/JavaScript`, `/JS`, `/OpenAction`, `/Launch`, `/URI`, `/Annots`, `/AcroForm`, `/EmbeddedFile`, `/RichMedia`, `/XFA` absent | `tests/unit/test_reports.py`, `tests/integration/test_api.py`, `test_real_worker_lab.py` |
 | R4 | Template syntax in finding data (`{{7*7}}`) is evaluated server-side | Jinja2 renders finding data as values, never as template source; test asserts literal `{{7*7}}` appears while `49` does not | `tests/unit/test_reports.py` |
@@ -191,16 +193,21 @@ never exposed to scanner containers.
 ## 8. Accepted residual risks
 
 1. **Shared host uid for bind mounts.** Scanner containers run with
-   `--user <host uid>:<host gid>` so they can read bind-mounted inputs and
-   write output on Colima/macOS where `/tmp` mounts are not writable by other
-   uids. Enabling user namespaces or a dedicated non-host uid is future work.
+   `--user <host uid>:<host gid>` (the worker refuses uid/gid 0) so they can
+   read bind-mounted inputs and write output on Colima/macOS where `/tmp`
+   mounts are not writable by other uids. The read-write mount is limited to
+   the per-run `out/` subdirectory and symlinks are not followed, but the
+   container user still shares the host uid; enabling user namespaces or a
+   dedicated non-host uid is future work.
 2. **Trivy cache is mounted read-only by path.** Trivy's cache directory is
    host state fetched by `scripts/fetch_trivy_db.sh --apply`; the script does
    not verify a signature on the DB bundle. The image is pulled over TLS from
    the official registry; a digest-pinned DB snapshot can be added later.
 3. **In-memory API rate limits.** `ApiRateLimiter` state is per API process;
-   multiple API replicas would each have their own bucket. The proxy's
-   per-target limiter is separate and per process too.
+   multiple API replicas would each have their own bucket. Bucket maps are
+   bounded LRU caches (evicting the oldest key at 4096 entries), so the cap is
+   a memory bound, not a distributed rate limit. The proxy's per-target limiter
+   is separate and per process too.
 4. **Split audit chains.** The proxy writes a JSONL hash chain
    (`data/proxy-audit/proxy-audit.jsonl`, verifiable with
    `appsec_platform.audit.chain.verify_jsonl_chain`) and the API/worker/CLI

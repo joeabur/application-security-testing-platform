@@ -219,6 +219,88 @@ def test_output_dir_exists_and_is_writable_before_runner_launches(tmp_path: Path
     assert (outcome.run_status, outcome.check_status) == ("error", "ERROR")
 
 
+def _out_dir_from_argv(argv: list[str], suffix: str = ":/out:rw") -> Path:
+    for index, arg in enumerate(argv):
+        if arg == "-v" and argv[index + 1].endswith(suffix):
+            return Path(argv[index + 1].rsplit(suffix, 1)[0])
+    raise AssertionError("no output mount in argv")
+
+
+def test_scanner_mount_is_only_the_out_subdirectory(tmp_path: Path) -> None:
+    runner = FakeRunner(
+        output_name="semgrep.json",
+        output_bytes=(FIXTURES / "semgrep/clean.json").read_bytes(),
+        result=ProcessResult(0, False, False, "", ""),
+    )
+    request = _request(tmp_path, "semgrep", runner=runner)
+    outcome = DockerScannerExecutor().execute(request)
+    assert outcome.check_status == "PASS"
+    mounted = _out_dir_from_argv(runner.calls[0]["argv"])
+    assert mounted == (request.output_dir / "out").resolve()
+    # Worker-written logs live outside the scanner's read-write mount.
+    assert (request.output_dir / "stdout.log").is_file()
+    assert (request.output_dir / "stderr.log").is_file()
+    assert not (request.output_dir / "out" / "stdout.log").exists()
+
+
+def test_symlinked_tool_output_is_not_followed(tmp_path: Path) -> None:
+    victim = tmp_path / "victim.json"
+    victim.write_bytes((FIXTURES / "semgrep/clean.json").read_bytes())
+
+    def runner(argv: list[str], **kwargs: Any) -> ProcessResult:
+        out_dir = _out_dir_from_argv(argv)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "semgrep.json").symlink_to(victim)
+        return ProcessResult(0, False, False, "", "")
+
+    outcome = DockerScannerExecutor().execute(_request(tmp_path, "semgrep", runner=runner))
+    # The symlink is not read: a clean exit without a regular output is an error.
+    assert (outcome.run_status, outcome.check_status, outcome.reason) == (
+        "error",
+        "ERROR",
+        "missing_output",
+    )
+    assert victim.read_bytes() == (FIXTURES / "semgrep/clean.json").read_bytes()
+
+
+def test_symlinked_worker_logs_are_not_followed(tmp_path: Path) -> None:
+    victim = tmp_path / "victim.log"
+    victim.write_text("original content", encoding="utf-8")
+    output_dir = tmp_path / "data/runs" / RUN_ID
+    output_dir.mkdir(parents=True)
+    (output_dir / "stdout.log").symlink_to(victim)
+    (output_dir / "stderr.log").symlink_to(victim)
+    runner = FakeRunner(
+        output_name="semgrep.json",
+        output_bytes=(FIXTURES / "semgrep/clean.json").read_bytes(),
+        result=ProcessResult(0, False, False, "worker stdout", "worker stderr"),
+    )
+    outcome = DockerScannerExecutor().execute(_request(tmp_path, "semgrep", runner=runner))
+    assert outcome.check_status == "PASS"
+    assert victim.read_text(encoding="utf-8") == "original content"
+
+
+def test_symlinked_artifact_directory_is_refused_before_runner(tmp_path: Path) -> None:
+    victim_dir = tmp_path / "victim-dir"
+    victim_dir.mkdir()
+    output_dir = tmp_path / "data/runs" / RUN_ID
+    output_dir.mkdir(parents=True)
+    (output_dir / "out").symlink_to(victim_dir)
+    calls: list[list[str]] = []
+
+    def runner(argv: list[str], **kwargs: Any) -> ProcessResult:
+        calls.append(argv)
+        raise AssertionError("runner must not run with a symlinked artifact directory")
+
+    try:
+        DockerScannerExecutor().execute(_request(tmp_path, "semgrep", runner=runner))
+    except OSError as exc:
+        assert "symlink" in str(exc)
+    else:
+        raise AssertionError("symlinked artifact directory was accepted")
+    assert calls == []
+
+
 # ------------------------------------------------------------- dynamic scanners
 
 

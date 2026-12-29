@@ -21,6 +21,8 @@ _ALLOWED_SCHEMES = ("http", "https")
 _LABEL_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 _NUMERIC_LABEL_RE = re.compile(r"^(?:0x[0-9a-f]+|\d+)$")
 _ENCODED_SEPARATOR_RE = re.compile(r"%(?:2f|5c)", re.IGNORECASE)
+_ASCII_PORT_RE = re.compile(r"^[0-9]{1,5}$")
+_CONNECT_AUTHORITY_FORBIDDEN = frozenset("#?/@\\")
 
 
 @dataclass(frozen=True)
@@ -125,8 +127,8 @@ def canonicalize_url(raw: str) -> CanonicalTarget:
         raise ScopeViolation("invalid_url", "empty URL")
     if len(raw) > MAX_URL_LEN:
         raise ScopeViolation("invalid_url", "URL too long")
-    if any(ord(ch) <= 0x20 or ord(ch) == 0x7F for ch in raw):
-        raise ScopeViolation("invalid_url", "whitespace or control character in URL")
+    if any(ord(ch) <= 0x20 or ord(ch) >= 0x7F for ch in raw):
+        raise ScopeViolation("invalid_url", "non-ASCII, whitespace or control character in URL")
     if "\\" in raw:
         raise ScopeViolation("backslash_not_allowed", "backslash in URL")
 
@@ -167,7 +169,7 @@ def canonicalize_url(raw: str) -> CanonicalTarget:
         raise ScopeViolation("host_not_allowed", "invalid hostname") from exc
 
     if sep:
-        if not port_raw or not port_raw.isdigit() or len(port_raw) > 5:
+        if not _ASCII_PORT_RE.fullmatch(port_raw):
             raise ScopeViolation("port_not_allowed", "invalid port")
         if port_raw != str(int(port_raw)):
             raise ScopeViolation("port_not_allowed", "non-canonical port")
@@ -200,9 +202,13 @@ def canonicalize_url(raw: str) -> CanonicalTarget:
 
 def canonicalize_connect_authority(authority: str) -> CanonicalTarget:
     """Validate the ``host:port`` authority of an HTTP CONNECT request."""
-    if authority.count(":") != 1:
+    if (
+        authority.count(":") != 1
+        or any(ch in _CONNECT_AUTHORITY_FORBIDDEN for ch in authority)
+        or any(ord(ch) <= 0x20 or ord(ch) >= 0x7F for ch in authority)
+    ):
         raise ScopeViolation("invalid_url", "CONNECT requires host:port")
     host, port_raw = authority.split(":", 1)
-    if not port_raw.isdigit():
+    if not host or not _ASCII_PORT_RE.fullmatch(port_raw):
         raise ScopeViolation("port_not_allowed", "invalid port")
     return canonicalize_url(f"https://{host}:{port_raw}/")

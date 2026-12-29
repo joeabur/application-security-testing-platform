@@ -168,10 +168,57 @@ def test_same_rule_from_two_tools_merges_into_one_finding_with_two_sources() -> 
         "https://www.zaproxy.org/docs/alerts/40012/",
         "https://owasp.org/www-community/attacks/xss/",
     ]
-    assert finding["evidence"]["request_redacted"].startswith("GET /search?q=1")
+    # Conflicting redacted evidence from both sources is unioned, not just the
+    # notes: request evidence differs here (trailing slash on nuclei's copy).
+    assert finding["evidence"]["request_redacted"] == (
+        "GET /search?q=1 HTTP/1.1\nHost: juice-shop:3000\nAuthorization: [REDACTED]\n"
+        "\n---\n"
+        "GET /search/?q=1 HTTP/1.1\nHost: juice-shop:3000\n"
+    )
     assert finding["evidence"]["response_redacted"] == "HTTP/1.1 200 OK\n\n<b>q=1</b>"
     assert finding["evidence"]["notes"] == "zap note\n---\nnuclei note"
     assert finding["owasp"] == [{"framework": "owasp-top10-2025", "id": "A05", "name": "Injection"}]
+
+
+def test_conflicting_same_key_evidence_is_unioned_and_identical_values_deduped() -> None:
+    def row(finding_id: str, tool: str, evidence: dict[str, str]) -> dict[str, Any]:
+        return _endpoint_finding(
+            finding_id=finding_id,
+            tool=tool,
+            rule_id="cross-site-scripting" if tool == "zap" else "xss-reflected",
+            rule_key="web:reflected-xss",
+            evidence=evidence,
+        )
+
+    first = row(
+        "01900000-0000-7000-8000-000000000201",
+        "zap",
+        {
+            "request_redacted": "GET /search?q=1 HTTP/1.1\n\n",
+            "response_redacted": "HTTP/1.1 200 OK\n\nfirst response",
+            "notes": "zap note",
+        },
+    )
+    second = row(
+        "01900000-0000-7000-8000-000000000202",
+        "nuclei",
+        {
+            "request_redacted": "GET /search?q=2 HTTP/1.1\n\n",
+            "response_redacted": "HTTP/1.1 200 OK\n\nsecond response",
+            "notes": "zap note",
+        },
+    )
+    merged = dedupe_findings([second, first], aliases=_aliases(), owasp_map=OWASP_MAP)
+    assert len(merged) == 1
+    evidence = merged[0]["evidence"]
+    assert evidence["request_redacted"] == (
+        "GET /search?q=1 HTTP/1.1\n\n\n---\nGET /search?q=2 HTTP/1.1\n\n"
+    )
+    assert evidence["response_redacted"] == (
+        "HTTP/1.1 200 OK\n\nfirst response\n---\nHTTP/1.1 200 OK\n\nsecond response"
+    )
+    # Identical note values are kept once.
+    assert evidence["notes"] == "zap note"
 
 
 def test_merge_is_deterministic_regardless_of_input_order() -> None:

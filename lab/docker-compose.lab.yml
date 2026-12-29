@@ -39,6 +39,10 @@ services:
       dockerfile: Dockerfile
     image: appsec-platform:local
     container_name: appsec-egress-proxy
+    # lab_up.sh exports the host uid/gid and creates data/proxy-audit owned by
+    # them, so the non-root proxy can append to the bind-mounted audit log on a
+    # fresh Linux checkout. The default keeps the image's non-root uid 10001.
+    user: "${APPSEC_LAB_UID:-10001}:${APPSEC_LAB_GID:-10001}"
     command:
       - python
       - -m
@@ -71,7 +75,7 @@ services:
         - CMD
         - python
         - -c
-        - "import socket; s=socket.create_connection(('127.0.0.1', 8080), 2); s.close()"
+        - "import os, socket, tempfile; s=socket.create_connection(('127.0.0.1', 8080), 2); s.close(); f=tempfile.NamedTemporaryFile(dir='/var/log/appsec', delete=True); f.close(); assert os.access('/var/log/appsec', os.W_OK)"
       interval: 3s
       timeout: 3s
       retries: 20

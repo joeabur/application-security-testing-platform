@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Security scan report - 01a2bb5d-62bf-76bd-9a9a-4532c25968ad</title>
+<title>Security scan report - 01a2c01c-0a40-79e2-9f33-81068428e831</title>
 <style>
   :root { color-scheme: light; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -42,16 +42,16 @@
 <body>
 <header>
   <h1>Application Security Scan Report</h1>
-  <p class="muted">Generated 2026-12-28T06:37:17.611317Z</p>
+  <p class="muted">Generated 2026-12-29T04:43:57.351720Z</p>
   <table class="meta">
     <tbody>
-      <tr><th>Job ID</th><td><code>01a2bb5d-62bf-76bd-9a9a-4532c25968ad</code></td></tr>
+      <tr><th>Job ID</th><td><code>01a2c01c-0a40-79e2-9f33-81068428e831</code></td></tr>
       <tr><th>Target</th><td>lab-juice-shop</td></tr>
       <tr><th>Job status</th><td>completed</td></tr>
       <tr><th>Scanners</th><td>semgrep, trivy, zap, nuclei, bola</td></tr>
-      <tr><th>Created</th><td>2026-12-28T06:36:29.247498Z</td></tr>
-      <tr><th>Started</th><td>2026-12-28T06:36:29.282044Z</td></tr>
-      <tr><th>Finished</th><td>2026-12-28T06:37:17.421862Z</td></tr>
+      <tr><th>Created</th><td>2026-12-29T04:43:12.832149Z</td></tr>
+      <tr><th>Started</th><td>2026-12-29T04:43:12.860108Z</td></tr>
+      <tr><th>Finished</th><td>2026-12-29T04:43:57.100735Z</td></tr>
     </tbody>
   </table>
 </header>
@@ -113,7 +113,7 @@
         <td><code>bola:crapi-bola</code></td>
         <td>NOT_ASSESSED</td>
         <td>bola_target_unsupported</td>
-        <td>2026-12-28T06:36:29.290694Z</td>
+        <td>2026-12-29T04:43:12.868729Z</td>
         <td>-</td>
       </tr>
       
@@ -126,7 +126,7 @@
   <h2>Findings</h2>
   
   
-  <article class="finding" id="finding-01a2bb5d-726f-7f40-a8d3-d3141480cf81">
+  <article class="finding" id="finding-01a2c01c-18b3-7888-a2dc-f5e7b96485d5">
     <h3>CVE-2019-14234 in django</h3>
     <p>
       <span class="badge sev-critical">critical</span>
@@ -142,7 +142,7 @@
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 1.11.23, 2.1.11, 2.2.4)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-726f-7f40-a8d3-d3141480cf81</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b3-7888-a2dc-f5e7b96485d5</code></dd>
       <dt>Fingerprint</dt><dd><code>03a8c94aa95ea6fd2ca0c18b061ae307889a7bf44328e5b1e17d97015da96ea5</code></dd>
     </dl>
     
@@ -215,14 +215,14 @@
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2019-14234</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-726f-7b87-b98f-1cc47c3c6252">
+  <article class="finding" id="finding-01a2c01c-18b3-767e-aec5-774da01d4659">
     <h3>CVE-2019-19844 in django</h3>
     <p>
       <span class="badge sev-critical">critical</span>
@@ -238,7 +238,7 @@
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 1.11.27, 2.2.9, 3.0.1)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-726f-7b87-b98f-1cc47c3c6252</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b3-767e-aec5-774da01d4659</code></dd>
       <dt>Fingerprint</dt><dd><code>fa061e740820e73e06c18d2c9e35fa7fd6ca979d25d5fd315732ffc5ae577614</code></dd>
     </dl>
     
@@ -319,14 +319,14 @@
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2019-19844</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-726f-7401-b00e-9db3623bd5e6">
+  <article class="finding" id="finding-01a2c01c-18b3-7866-bb6d-5bf42899a188">
     <h3>CVE-2020-7471 in django</h3>
     <p>
       <span class="badge sev-critical">critical</span>
@@ -342,7 +342,7 @@
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 1.11.28, 2.2.10, 3.0.3)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-726f-7401-b00e-9db3623bd5e6</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b3-7866-bb6d-5bf42899a188</code></dd>
       <dt>Fingerprint</dt><dd><code>d4e872f0aee0bc18c3aa82eb6fc1f9a8e661dcf95ee1f1e0147e6fdb9c66a531</code></dd>
     </dl>
     
@@ -423,14 +423,14 @@
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2020-7471</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-726f-7edd-ad4c-18d339aeabf9">
+  <article class="finding" id="finding-01a2c01c-18b3-78ea-bb74-7395bb9e2784">
     <h3>CVE-2022-28346 in django</h3>
     <p>
       <span class="badge sev-critical">critical</span>
@@ -446,7 +446,7 @@
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.28, 3.2.13, 4.0.4)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-726f-7edd-ad4c-18d339aeabf9</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b3-78ea-bb74-7395bb9e2784</code></dd>
       <dt>Fingerprint</dt><dd><code>ed218fb46b52f5a3ed0eac21835edea3803e21b08b1aed12d0df984f690e1aaf</code></dd>
     </dl>
     
@@ -525,14 +525,14 @@
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2022-28346</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-726f-7b26-959c-a69f2961f712">
+  <article class="finding" id="finding-01a2c01c-18b3-7ab0-bfe0-ea53d68b279c">
     <h3>CVE-2022-28347 in django</h3>
     <p>
       <span class="badge sev-critical">critical</span>
@@ -548,7 +548,7 @@
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.28, 3.2.13, 4.0.4)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-726f-7b26-959c-a69f2961f712</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b3-7ab0-bfe0-ea53d68b279c</code></dd>
       <dt>Fingerprint</dt><dd><code>e796660c52c4a46e1b8f43d1ac23970359f380b918ef6cf5aade3a41f8534e31</code></dd>
     </dl>
     
@@ -619,14 +619,14 @@
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2022-28347</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-726f-7052-b202-bcfbe8cc87aa">
+  <article class="finding" id="finding-01a2c01c-18b3-7de9-82c8-4a321643a844">
     <h3>CVE-2025-64459 in django</h3>
     <p>
       <span class="badge sev-critical">critical</span>
@@ -645,7 +645,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.8, 5.1.14, 4.2.26)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-726f-7052-b202-bcfbe8cc87aa</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b3-7de9-82c8-4a321643a844</code></dd>
       <dt>Fingerprint</dt><dd><code>ea497c22cd67705fb391616049e314e856aa04bb0ad6ce0f2749b1713e4e9028</code></dd>
     </dl>
     
@@ -710,14 +710,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2025-64459</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-78ea-8aea-8abfb5d4a75b">
+  <article class="finding" id="finding-01a2c01c-18b5-755a-89b1-bc75666b6464">
     <h3>CVE-2018-18074 in requests</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -733,7 +733,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip requests@2.19.0 (fixed: 2.20.0)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-78ea-8aea-8abfb5d4a75b</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-755a-89b1-bc75666b6464</code></dd>
       <dt>Fingerprint</dt><dd><code>c7e656209d8b87a1a50cdc4229410ce066023fbe273253679e464c66884dde74</code></dd>
     </dl>
     
@@ -854,14 +854,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2018-18074</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-726f-7310-beba-0eba665a06e1">
+  <article class="finding" id="finding-01a2c01c-18b3-7ab4-ae8b-5ff0216b6549">
     <h3>CVE-2019-14232 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -877,7 +877,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 1.11.23, 2.1.11, 2.2.4)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-726f-7310-beba-0eba665a06e1</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b3-7ab4-ae8b-5ff0216b6549</code></dd>
       <dt>Fingerprint</dt><dd><code>27eb555bb67a9795e69e67f43386223b60122aa9e634a7f16c6bcfb51cf07b48</code></dd>
     </dl>
     
@@ -958,14 +958,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2019-14232</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-726f-7026-a231-b7c84d37b2d3">
+  <article class="finding" id="finding-01a2c01c-18b3-7d85-abd9-91a1f3f08668">
     <h3>CVE-2019-14233 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -981,7 +981,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 1.11.23, 2.1.11, 2.2.4)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-726f-7026-a231-b7c84d37b2d3</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b3-7d85-abd9-91a1f3f08668</code></dd>
       <dt>Fingerprint</dt><dd><code>ae86448b1fb7d1f794cc5f51fda8b69acac3e34c47f937d4724596b08d95d1ce</code></dd>
     </dl>
     
@@ -1050,14 +1050,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2019-14233</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-726f-7601-9712-c35738feeb4e">
+  <article class="finding" id="finding-01a2c01c-18b3-76b9-b793-a847b4394407">
     <h3>CVE-2019-14235 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -1073,7 +1073,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 1.11.23, 2.1.11, 2.2.4)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-726f-7601-9712-c35738feeb4e</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b3-76b9-b793-a847b4394407</code></dd>
       <dt>Fingerprint</dt><dd><code>d2e8c7446df503e42fddcd3112376144d67cb410aad091909acdf89fe7a61532</code></dd>
     </dl>
     
@@ -1142,14 +1142,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2019-14235</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-726f-76bc-b31a-ef610a904409">
+  <article class="finding" id="finding-01a2c01c-18b3-7277-a428-f75a0cef429a">
     <h3>CVE-2019-19118 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -1165,7 +1165,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.1.15, 2.2.8)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-726f-76bc-b31a-ef610a904409</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b3-7277-a428-f75a0cef429a</code></dd>
       <dt>Fingerprint</dt><dd><code>b22fa207ef8b91c214e9896eed191254e5f6bcab7ec9e71745cd2ce807ad79b9</code></dd>
     </dl>
     
@@ -1230,14 +1230,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2019-19118</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-726f-758e-97ad-05e9d7996f9b">
+  <article class="finding" id="finding-01a2c01c-18b3-7f34-bca7-83a30a1a4883">
     <h3>CVE-2020-13254 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -1253,7 +1253,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.13, 3.0.7)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-726f-758e-97ad-05e9d7996f9b</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b3-7f34-bca7-83a30a1a4883</code></dd>
       <dt>Fingerprint</dt><dd><code>7e06d54951c496738b3660f9c1b81ac293305106e145f67458f11fd7692f4897</code></dd>
     </dl>
     
@@ -1330,14 +1330,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2020-13254</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-726f-749e-a6d8-4513bb23bbe6">
+  <article class="finding" id="finding-01a2c01c-18b4-75aa-84c9-065b381ac884">
     <h3>CVE-2020-24583 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -1353,7 +1353,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.16, 3.0.10, 3.1.1)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-726f-749e-a6d8-4513bb23bbe6</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b4-75aa-84c9-065b381ac884</code></dd>
       <dt>Fingerprint</dt><dd><code>10be1d662e16a0b259427516cc9056afcae3287bdd28849f39c774dae06286c1</code></dd>
     </dl>
     
@@ -1434,14 +1434,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2020-24583</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7270-7344-90aa-69bce7921709">
+  <article class="finding" id="finding-01a2c01c-18b4-79aa-835b-705e27bc7769">
     <h3>CVE-2020-9402 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -1457,7 +1457,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 1.11.29, 2.2.11, 3.0.4)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7270-7344-90aa-69bce7921709</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b4-79aa-835b-705e27bc7769</code></dd>
       <dt>Fingerprint</dt><dd><code>9e936af607efc8445d95786e84c2684225efa437ede1cd401cd5368eea503151</code></dd>
     </dl>
     
@@ -1534,14 +1534,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2020-9402</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7270-7d66-bdb8-457b6cc94bb4">
+  <article class="finding" id="finding-01a2c01c-18b4-7f1c-a6be-7edbdc1b8875">
     <h3>CVE-2021-31542 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -1557,7 +1557,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.21, 3.1.9, 3.2.1)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7270-7d66-bdb8-457b6cc94bb4</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b4-7f1c-a6be-7edbdc1b8875</code></dd>
       <dt>Fingerprint</dt><dd><code>afefda6c1b13efb89cb5e31dce3e6c4980f7982cfd22db8aa1eb945c257ca157</code></dd>
     </dl>
     
@@ -1636,14 +1636,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2021-31542</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7270-7201-a990-a74b3d4305a3">
+  <article class="finding" id="finding-01a2c01c-18b4-7955-9926-a1ac4d433500">
     <h3>CVE-2021-33571 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -1659,7 +1659,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.24, 3.1.12, 3.2.4)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7270-7201-a990-a74b3d4305a3</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b4-7955-9926-a1ac4d433500</code></dd>
       <dt>Fingerprint</dt><dd><code>186e79fb0e2c638f112f76707a0d60945f3423ecb48af29963446aecefaccc6c</code></dd>
     </dl>
     
@@ -1726,14 +1726,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2021-33571</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7270-7976-b279-d18d1586a233">
+  <article class="finding" id="finding-01a2c01c-18b4-70fb-98b9-c344ee71ac70">
     <h3>CVE-2021-45115 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -1747,7 +1747,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.26, 3.2.11, 4.0.1)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7270-7976-b279-d18d1586a233</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b4-70fb-98b9-c344ee71ac70</code></dd>
       <dt>Fingerprint</dt><dd><code>4c56329ff540e5134975f902cfa677630c48df43a23eeef5e7b5be83fb358dda</code></dd>
     </dl>
     
@@ -1812,14 +1812,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2021-45115</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7270-76f5-b608-0fbbbd5930bc">
+  <article class="finding" id="finding-01a2c01c-18b4-7ed7-b375-1a4bc57abc16">
     <h3>CVE-2021-45116 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -1835,7 +1835,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.26, 3.2.11, 4.0.1)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7270-76f5-b608-0fbbbd5930bc</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b4-7ed7-b375-1a4bc57abc16</code></dd>
       <dt>Fingerprint</dt><dd><code>6ae6b56986cb5f16d376093d3016e3e902d5ba86fbcea68f74d26b86080c664f</code></dd>
     </dl>
     
@@ -1900,14 +1900,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2021-45116</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7270-7091-9052-3861f6da7ce1">
+  <article class="finding" id="finding-01a2c01c-18b4-714c-b63f-eaeadfd9fe3c">
     <h3>CVE-2022-23833 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -1923,7 +1923,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.27, 3.2.12, 4.0.2)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7270-7091-9052-3861f6da7ce1</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b4-714c-b63f-eaeadfd9fe3c</code></dd>
       <dt>Fingerprint</dt><dd><code>3a5104017524979a9e6d656978e14600b23aafeb0c9e83db3633397f8235efea</code></dd>
     </dl>
     
@@ -1992,14 +1992,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2022-23833</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7270-7dfa-9621-d0ab6ebd12cd">
+  <article class="finding" id="finding-01a2c01c-18b4-7a1a-817d-43578171b1e3">
     <h3>CVE-2022-36359 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -2015,7 +2015,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 3.2.15, 4.0.7)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7270-7dfa-9621-d0ab6ebd12cd</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b4-7a1a-817d-43578171b1e3</code></dd>
       <dt>Fingerprint</dt><dd><code>c71c0c05b221be1557b1b16047deb60715798acd7d1cf886a45699a1f1177da0</code></dd>
     </dl>
     
@@ -2082,14 +2082,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2022-36359</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7270-76dc-b392-be976d9460b1">
+  <article class="finding" id="finding-01a2c01c-18b4-73d6-bb30-0a4e7573254b">
     <h3>CVE-2025-57833 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -2105,7 +2105,7 @@ Django would like to thank cyberstan for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 4.2.24, 5.1.12, 5.2.6)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7270-76dc-b392-be976d9460b1</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b4-73d6-bb30-0a4e7573254b</code></dd>
       <dt>Fingerprint</dt><dd><code>bb799d3f35ec9207ceefcc333738945ab6a2ad014cda4437c45409a4856242d2</code></dd>
     </dl>
     
@@ -2168,14 +2168,14 @@ Django would like to thank cyberstan for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2025-57833</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7270-733f-80be-7188a6dd1d91">
+  <article class="finding" id="finding-01a2c01c-18b4-7e78-afe3-8c6f723f1207">
     <h3>CVE-2025-64458 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -2194,7 +2194,7 @@ Django would like to thank Seokchan Yoon for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.8, 5.1.14, 4.2.26)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7270-733f-80be-7188a6dd1d91</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b4-7e78-afe3-8c6f723f1207</code></dd>
       <dt>Fingerprint</dt><dd><code>c75c45bcebc35dea531a87d7f5020a9b3f6db072c44ad4f6de60bd8eb7a3c5b7</code></dd>
     </dl>
     
@@ -2251,14 +2251,14 @@ Django would like to thank Seokchan Yoon for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2025-64458</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7270-731d-9295-437893c8e32a">
+  <article class="finding" id="finding-01a2c01c-18b4-7334-9a60-c958f029b3ee">
     <h3>CVE-2026-15307 in django</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -2277,7 +2277,7 @@ Django would like to thank Bence Nagy, localhost-detect, and kimchunbok_ for rep
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.17, 6.0.8)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7270-731d-9295-437893c8e32a</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b4-7334-9a60-c958f029b3ee</code></dd>
       <dt>Fingerprint</dt><dd><code>dda2c31349e7cc9dc21e5750ac6cbf453569cdb5f91df6013bb3a59b25d25fd8</code></dd>
     </dl>
     
@@ -2334,14 +2334,14 @@ Django would like to thank Bence Nagy, localhost-detect, and kimchunbok_ for rep
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2026-15307</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-1ed8-7323-ae41-af319d80dd25">
+  <article class="finding" id="finding-01a2c01c-b713-7535-8b0c-39577146179b">
     <h3>Content Security Policy (CSP) Header Not Set</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -2357,7 +2357,7 @@ Django would like to thank Bence Nagy, localhost-detect, and kimchunbok_ for rep
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/ftp</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-1ed8-7323-ae41-af319d80dd25</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-b713-7535-8b0c-39577146179b</code></dd>
       <dt>Fingerprint</dt><dd><code>09b460e2b10a96e2f6a0f010fe56c6b00b2807483bdd6b883ee9c54c57bdf61c</code></dd>
     </dl>
     
@@ -2394,14 +2394,14 @@ Django would like to thank Bence Nagy, localhost-detect, and kimchunbok_ for rep
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10038</code></td>
-          <td><code>01a2bb5d-62c6-75cf-a22c-0744f663cf48</code></td>
+          <td><code>01a2c01c-0a45-7c68-a403-e567316d37bb</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-1ed8-7eb3-a802-b83cfbd81329">
+  <article class="finding" id="finding-01a2c01c-b714-704b-99b4-2881893886bd">
     <h3>Content Security Policy (CSP) Header Not Set</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -2417,7 +2417,7 @@ Django would like to thank Bence Nagy, localhost-detect, and kimchunbok_ for rep
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/ftp/quarantine</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-1ed8-7eb3-a802-b83cfbd81329</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-b714-704b-99b4-2881893886bd</code></dd>
       <dt>Fingerprint</dt><dd><code>1283559e88dc4c1f9c3bccd326bf9ea442d37c1a4118de1512fbdf6a3622fe1c</code></dd>
     </dl>
     
@@ -2454,14 +2454,14 @@ Django would like to thank Bence Nagy, localhost-detect, and kimchunbok_ for rep
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10038</code></td>
-          <td><code>01a2bb5d-62c6-75cf-a22c-0744f663cf48</code></td>
+          <td><code>01a2c01c-0a45-7c68-a403-e567316d37bb</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-1ed8-79e0-b2da-b363da80a316">
+  <article class="finding" id="finding-01a2c01c-b713-7ce4-b367-34e958941b97">
     <h3>Content Security Policy (CSP) Header Not Set</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -2477,7 +2477,7 @@ Django would like to thank Bence Nagy, localhost-detect, and kimchunbok_ for rep
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-1ed8-79e0-b2da-b363da80a316</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-b713-7ce4-b367-34e958941b97</code></dd>
       <dt>Fingerprint</dt><dd><code>2275be5dd49bc78d06447e39e08f8f8a005444abbc2bb7db8525bb7608d1e367</code></dd>
     </dl>
     
@@ -2514,14 +2514,14 @@ Django would like to thank Bence Nagy, localhost-detect, and kimchunbok_ for rep
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10038</code></td>
-          <td><code>01a2bb5d-62c6-75cf-a22c-0744f663cf48</code></td>
+          <td><code>01a2c01c-0a45-7c68-a403-e567316d37bb</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-1ed8-7906-a240-1658e0d61d59">
+  <article class="finding" id="finding-01a2c01c-b713-798c-b53c-66aa00943305">
     <h3>Content Security Policy (CSP) Header Not Set</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -2537,7 +2537,7 @@ Django would like to thank Bence Nagy, localhost-detect, and kimchunbok_ for rep
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/ftp/coupons_2013.md.bak</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-1ed8-7906-a240-1658e0d61d59</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-b713-798c-b53c-66aa00943305</code></dd>
       <dt>Fingerprint</dt><dd><code>3f9caf611feb9d83d81b27109b0ce5c171cbd8f1c28666be12e6e3b2fbf9d818</code></dd>
     </dl>
     
@@ -2574,14 +2574,14 @@ Django would like to thank Bence Nagy, localhost-detect, and kimchunbok_ for rep
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10038</code></td>
-          <td><code>01a2bb5d-62c6-75cf-a22c-0744f663cf48</code></td>
+          <td><code>01a2c01c-0a45-7c68-a403-e567316d37bb</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-1ed8-786f-b18e-d8ef2fc142da">
+  <article class="finding" id="finding-01a2c01c-b714-7cd2-b694-a01d20d661dd">
     <h3>Content Security Policy (CSP) Header Not Set</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -2597,7 +2597,7 @@ Django would like to thank Bence Nagy, localhost-detect, and kimchunbok_ for rep
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/sitemap.xml</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-1ed8-786f-b18e-d8ef2fc142da</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-b714-7cd2-b694-a01d20d661dd</code></dd>
       <dt>Fingerprint</dt><dd><code>ef2f8eb273a5113261202d328963c842083f4317af599e6060583ebe30361755</code></dd>
     </dl>
     
@@ -2634,14 +2634,14 @@ Django would like to thank Bence Nagy, localhost-detect, and kimchunbok_ for rep
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10038</code></td>
-          <td><code>01a2bb5d-62c6-75cf-a22c-0744f663cf48</code></td>
+          <td><code>01a2c01c-0a45-7c68-a403-e567316d37bb</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-1ed8-77e4-9f4c-aade5291d453">
+  <article class="finding" id="finding-01a2c01c-b714-7076-8806-2dd29dce663a">
     <h3>Cross-Domain Misconfiguration</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -2657,7 +2657,7 @@ Django would like to thank Bence Nagy, localhost-detect, and kimchunbok_ for rep
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-1ed8-77e4-9f4c-aade5291d453</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-b714-7076-8806-2dd29dce663a</code></dd>
       <dt>Fingerprint</dt><dd><code>10986fc85534543f5241eaa830196d17f352cc4ce07358d0bbeede4a3d274221</code></dd>
     </dl>
     
@@ -2689,14 +2689,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10098</code></td>
-          <td><code>01a2bb5d-62c6-75cf-a22c-0744f663cf48</code></td>
+          <td><code>01a2c01c-0a45-7c68-a403-e567316d37bb</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-1ed9-72a5-8919-e289f46e427d">
+  <article class="finding" id="finding-01a2c01c-b714-7a03-b76f-25362bc15f8e">
     <h3>Cross-Domain Misconfiguration</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -2712,7 +2712,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/sitemap.xml</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-1ed9-72a5-8919-e289f46e427d</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-b714-7a03-b76f-25362bc15f8e</code></dd>
       <dt>Fingerprint</dt><dd><code>2b40abce9a211213e8c8de48977c12dc401a439641f56e14e2af289b119be390</code></dd>
     </dl>
     
@@ -2744,14 +2744,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10098</code></td>
-          <td><code>01a2bb5d-62c6-75cf-a22c-0744f663cf48</code></td>
+          <td><code>01a2c01c-0a45-7c68-a403-e567316d37bb</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-1ed9-7b64-80e4-7b72de8c7a7c">
+  <article class="finding" id="finding-01a2c01c-b714-7893-a5e4-b98b59355209">
     <h3>Cross-Domain Misconfiguration</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -2767,7 +2767,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/ftp</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-1ed9-7b64-80e4-7b72de8c7a7c</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-b714-7893-a5e4-b98b59355209</code></dd>
       <dt>Fingerprint</dt><dd><code>882124b841e71a7c8f3fcbd92034dbb8fc84e5587a9572d6ca206d550012569f</code></dd>
     </dl>
     
@@ -2799,14 +2799,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10098</code></td>
-          <td><code>01a2bb5d-62c6-75cf-a22c-0744f663cf48</code></td>
+          <td><code>01a2c01c-0a45-7c68-a403-e567316d37bb</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-1ed8-732a-ab27-0f20d92ab9fd">
+  <article class="finding" id="finding-01a2c01c-b714-71c8-98b3-37038c36938d">
     <h3>Cross-Domain Misconfiguration</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -2822,7 +2822,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/assets/public/favicon_js.ico</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-1ed8-732a-ab27-0f20d92ab9fd</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-b714-71c8-98b3-37038c36938d</code></dd>
       <dt>Fingerprint</dt><dd><code>d28e33143805f03158cb74d5530da824c4bbe34284becc132a6baf3e528454cd</code></dd>
     </dl>
     
@@ -2854,14 +2854,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10098</code></td>
-          <td><code>01a2bb5d-62c6-75cf-a22c-0744f663cf48</code></td>
+          <td><code>01a2c01c-0a45-7c68-a403-e567316d37bb</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-1ed9-7e7f-a7ac-eaf68b67cbf2">
+  <article class="finding" id="finding-01a2c01c-b714-7e2b-aa08-dab90b2ff3a1">
     <h3>Cross-Domain Misconfiguration</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -2877,7 +2877,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/robots.txt</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-1ed9-7e7f-a7ac-eaf68b67cbf2</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-b714-7e2b-aa08-dab90b2ff3a1</code></dd>
       <dt>Fingerprint</dt><dd><code>d3836584956e3e0e77b7ac999e5ce69b253b516c2fe04d1dd218a089943e3474</code></dd>
     </dl>
     
@@ -2909,14 +2909,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10098</code></td>
-          <td><code>01a2bb5d-62c6-75cf-a22c-0744f663cf48</code></td>
+          <td><code>01a2c01c-0a45-7c68-a403-e567316d37bb</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7270-7933-b197-e0d16713ce2d">
+  <article class="finding" id="finding-01a2c01c-18b4-7d7f-8f88-51d070c39d4a">
     <h3>CVE-2019-11358 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -2932,7 +2932,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.1.9, 2.2.2)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7270-7933-b197-e0d16713ce2d</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b4-7d7f-8f88-51d070c39d4a</code></dd>
       <dt>Fingerprint</dt><dd><code>0f0951e7472e4dbffc0cf3fc15b32ea73bb9d7a93590f5239cf580126b55d1be</code></dd>
     </dl>
     
@@ -3401,14 +3401,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2019-11358</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7270-7792-b68b-5abcf55999dd">
+  <article class="finding" id="finding-01a2c01c-18b4-78c9-bdda-b3b046c26517">
     <h3>CVE-2019-12308 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -3424,7 +3424,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 1.11.21, 2.1.9, 2.2.2)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7270-7792-b68b-5abcf55999dd</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b4-78c9-bdda-b3b046c26517</code></dd>
       <dt>Fingerprint</dt><dd><code>cdffd3c53fae023223203db11906e1cda8197768dd7e9197b55a2aa1edc6dcc6</code></dd>
     </dl>
     
@@ -3525,14 +3525,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2019-12308</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7270-76f9-9512-fc5b378f9ef5">
+  <article class="finding" id="finding-01a2c01c-18b5-7ccf-905f-c8c6e2249417">
     <h3>CVE-2019-12781 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -3548,7 +3548,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.1.10, 2.2.3, 1.11.22)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7270-76f9-9512-fc5b378f9ef5</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7ccf-905f-c8c6e2249417</code></dd>
       <dt>Fingerprint</dt><dd><code>1ca91f4cb58312bffb3b068f5838bcb6ceee4c2625092009d817849bdb6e7618</code></dd>
     </dl>
     
@@ -3623,14 +3623,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2019-12781</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7270-7968-9bb2-545f6c44015a">
+  <article class="finding" id="finding-01a2c01c-18b5-7d3e-a375-4a84f7701a3b">
     <h3>CVE-2020-13596 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -3646,7 +3646,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.13, 3.0.7)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7270-7968-9bb2-545f6c44015a</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7d3e-a375-4a84f7701a3b</code></dd>
       <dt>Fingerprint</dt><dd><code>624fa1a0d12b4edf3b9e6e380e388635867bb789bc09d98972bb96abbb9ce360</code></dd>
     </dl>
     
@@ -3723,14 +3723,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2020-13596</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-7e19-979a-2b5fb891755a">
+  <article class="finding" id="finding-01a2c01c-18b5-729b-a0e6-2d7ecf7411cb">
     <h3>CVE-2020-24584 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -3746,7 +3746,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.16, 3.0.10, 3.1.1)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-7e19-979a-2b5fb891755a</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-729b-a0e6-2d7ecf7411cb</code></dd>
       <dt>Fingerprint</dt><dd><code>f8fd8962e08039836b3a263cb8ecabacba5ed8e1a7b6da561d187615d4a74b53</code></dd>
     </dl>
     
@@ -3833,14 +3833,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2020-24584</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-78c8-ace2-1ed3027d45ac">
+  <article class="finding" id="finding-01a2c01c-18b5-7512-bea4-5e8f7bca2c23">
     <h3>CVE-2021-28658 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -3856,7 +3856,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.20, 3.0.14, 3.1.8)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-78c8-ace2-1ed3027d45ac</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7512-bea4-5e8f7bca2c23</code></dd>
       <dt>Fingerprint</dt><dd><code>58f54f7acc5030b0e76a3befeb451f6590a90af889ad65d5bc2df6b8d2b04d3a</code></dd>
     </dl>
     
@@ -3921,14 +3921,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2021-28658</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-727f-a753-23d61ed5c955">
+  <article class="finding" id="finding-01a2c01c-18b5-7d5a-bf36-a68983019421">
     <h3>CVE-2021-32052 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -3944,7 +3944,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.22, 3.1.10, 3.2.2)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-727f-a753-23d61ed5c955</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7d5a-bf36-a68983019421</code></dd>
       <dt>Fingerprint</dt><dd><code>c4057e0370c9ef6cc9690917a20c1021191e216bdf9c39bd34847247e537b2b3</code></dd>
     </dl>
     
@@ -4013,14 +4013,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2021-32052</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-7713-aa45-a9544f10faa5">
+  <article class="finding" id="finding-01a2c01c-18b5-74b2-b285-4125e7158edb">
     <h3>CVE-2021-3281 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -4036,7 +4036,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.18, 3.1.6, 3.0.12)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-7713-aa45-a9544f10faa5</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-74b2-b285-4125e7158edb</code></dd>
       <dt>Fingerprint</dt><dd><code>5904aba2d29430b5ae09018be9f27563277736c73ea866d333d5ce8873d00eaa</code></dd>
     </dl>
     
@@ -4107,14 +4107,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2021-3281</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-773b-9fd9-bc742cf31e5a">
+  <article class="finding" id="finding-01a2c01c-18b5-7514-a4eb-22055bf057a5">
     <h3>CVE-2021-33203 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -4130,7 +4130,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.24, 3.1.12, 3.2.4)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-773b-9fd9-bc742cf31e5a</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7514-a4eb-22055bf057a5</code></dd>
       <dt>Fingerprint</dt><dd><code>fe06d6dc92ee9e42194a92e9c8cc4d67ac4bd3c626badb73be95487fa3bebcf0</code></dd>
     </dl>
     
@@ -4201,14 +4201,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2021-33203</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-72ae-a45e-1136fb8f046d">
+  <article class="finding" id="finding-01a2c01c-18b5-7fb8-b384-0acec681092b">
     <h3>CVE-2021-44420 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -4222,7 +4222,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.25, 3.1.14, 3.2.10)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-72ae-a45e-1136fb8f046d</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7fb8-b384-0acec681092b</code></dd>
       <dt>Fingerprint</dt><dd><code>370ef095f21ba91f7248c03ddbcbcce73006e89ab369444f4454ff8542820828</code></dd>
     </dl>
     
@@ -4289,14 +4289,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2021-44420</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-75e8-8efb-83d9a49aa446">
+  <article class="finding" id="finding-01a2c01c-18b5-7c7a-8fff-df20deb3fc55">
     <h3>CVE-2021-45452 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -4312,7 +4312,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.26, 3.2.11, 4.0.1)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-75e8-8efb-83d9a49aa446</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7c7a-8fff-df20deb3fc55</code></dd>
       <dt>Fingerprint</dt><dd><code>bf94995f5c96eeb6a7917edb1b6e19786b99b937aac499fdafd1b7ed98fcc620</code></dd>
     </dl>
     
@@ -4377,14 +4377,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2021-45452</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-71b1-b8f4-7c7e04ae2d72">
+  <article class="finding" id="finding-01a2c01c-18b5-7264-aa7b-dad9bfc25caf">
     <h3>CVE-2022-22818 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -4400,7 +4400,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 2.2.27, 3.2.12, 4.0.2)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-71b1-b8f4-7c7e04ae2d72</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7264-aa7b-dad9bfc25caf</code></dd>
       <dt>Fingerprint</dt><dd><code>f037d3182f082f041efdacf175e4cc65f1c358ba0768b46a1f2815c1dbcd3bca</code></dd>
     </dl>
     
@@ -4469,14 +4469,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2022-22818</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-751e-b5b4-787971a44a10">
+  <article class="finding" id="finding-01a2c01c-18b6-716c-8eaf-e3b46d71e45c">
     <h3>CVE-2023-32681 in requests</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -4492,7 +4492,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip requests@2.19.0 (fixed: 2.31.0)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-751e-b5b4-787971a44a10</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b6-716c-8eaf-e3b46d71e45c</code></dd>
       <dt>Fingerprint</dt><dd><code>abc536b7a1e28102e2390398fde2ba8f498a96893ffe27bc4f8c521c719c6d5b</code></dd>
     </dl>
     
@@ -4569,14 +4569,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2023-32681</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-75f9-a8ab-428342aeb350">
+  <article class="finding" id="finding-01a2c01c-18b6-7a2c-8203-3b952981ac74">
     <h3>CVE-2024-35195 in requests</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -4592,7 +4592,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip requests@2.19.0 (fixed: 2.32.0)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-75f9-a8ab-428342aeb350</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b6-7a2c-8203-3b952981ac74</code></dd>
       <dt>Fingerprint</dt><dd><code>9723d9d1bd3391de5948a94f4eeaf592e834db3dffd9f93196b736913ee4cd08</code></dd>
     </dl>
     
@@ -4659,14 +4659,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2024-35195</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-7721-a418-e0b8a7d62838">
+  <article class="finding" id="finding-01a2c01c-18b5-7b15-a76e-7d82c2164199">
     <h3>CVE-2024-45231 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -4682,7 +4682,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.1.1, 5.0.9, 4.2.16)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-7721-a418-e0b8a7d62838</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7b15-a76e-7d82c2164199</code></dd>
       <dt>Fingerprint</dt><dd><code>9a52f79653d745a5db5d59dd562fc0d9319a96a493a2f93e0feeebb8610017ba</code></dd>
     </dl>
     
@@ -4733,14 +4733,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2024-45231</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7272-7b15-8b87-398eeccda671">
+  <article class="finding" id="finding-01a2c01c-18b6-7d93-b91c-0fea385f7acc">
     <h3>CVE-2024-47081 in requests</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -4756,7 +4756,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip requests@2.19.0 (fixed: 2.32.4)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7272-7b15-8b87-398eeccda671</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b6-7d93-b91c-0fea385f7acc</code></dd>
       <dt>Fingerprint</dt><dd><code>3b7a0b55a8a05b1c672b798629259b5b0a6150429f7ba67e278ba0711e8d8d01</code></dd>
     </dl>
     
@@ -4841,14 +4841,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2024-47081</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-7d9b-bff8-ac22da61971a">
+  <article class="finding" id="finding-01a2c01c-18b5-7f7f-9346-6190c3f69b6d">
     <h3>CVE-2025-48432 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -4864,7 +4864,7 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.2, 5.1.10, 4.2.22)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-7d9b-bff8-ac22da61971a</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7f7f-9346-6190c3f69b6d</code></dd>
       <dt>Fingerprint</dt><dd><code>9c080c931333b6be1435cab34819a80ad4186683f904e7cda77bdfb58dee9b4c</code></dd>
     </dl>
     
@@ -4927,14 +4927,14 @@ otherinfo: The CORS misconfiguration on the web server permits cross-domain read
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2025-48432</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-7bdd-b38b-eef609b73ee5">
+  <article class="finding" id="finding-01a2c01c-18b5-7c2e-95ce-2009864449be">
     <h3>CVE-2026-114582 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -4953,7 +4953,7 @@ Django would like to thank Adraca for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.19, 6.0.10, 6.1.3)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-7bdd-b38b-eef609b73ee5</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7c2e-95ce-2009864449be</code></dd>
       <dt>Fingerprint</dt><dd><code>06970e598dae7367051f6f6a6a338468f91dd276ea21461f0c4235a9ce203373</code></dd>
     </dl>
     
@@ -5010,14 +5010,14 @@ Django would like to thank Adraca for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2026-114582</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-704b-9871-2807aa44d100">
+  <article class="finding" id="finding-01a2c01c-18b5-72d1-80cb-a9ebd4d9e463">
     <h3>CVE-2026-15830 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -5036,7 +5036,7 @@ Django would like to thank Andrew MacPherson and kimchunbok_ for reporting this 
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.17, 6.0.8, 6.1.1)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-704b-9871-2807aa44d100</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-72d1-80cb-a9ebd4d9e463</code></dd>
       <dt>Fingerprint</dt><dd><code>5a5528ed2ab793aadd8c9953995234962f42995d0455268992648ed42edecbd2</code></dd>
     </dl>
     
@@ -5101,14 +5101,14 @@ Django would like to thank Andrew MacPherson and kimchunbok_ for reporting this 
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2026-15830</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7272-78ea-be17-3f4a239514ea">
+  <article class="finding" id="finding-01a2c01c-18b6-7bc1-8aaa-c343b566643a">
     <h3>CVE-2026-25645 in requests</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -5124,7 +5124,7 @@ Django would like to thank Andrew MacPherson and kimchunbok_ for reporting this 
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip requests@2.19.0 (fixed: 2.33.0)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7272-78ea-be17-3f4a239514ea</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b6-7bc1-8aaa-c343b566643a</code></dd>
       <dt>Fingerprint</dt><dd><code>b86f28cdf89df4f852804f70d41649498a6fa7614fd5757efea28ea7d51ee0ff</code></dd>
     </dl>
     
@@ -5167,14 +5167,14 @@ Django would like to thank Andrew MacPherson and kimchunbok_ for reporting this 
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2026-25645</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-7b88-ae59-7e6b89923e90">
+  <article class="finding" id="finding-01a2c01c-18b5-7987-aa4d-8820b82078b7">
     <h3>CVE-2026-53877 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -5193,7 +5193,7 @@ Django would like to thank Bence Nagy for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.16, 6.0.7)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-7b88-ae59-7e6b89923e90</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7987-aa4d-8820b82078b7</code></dd>
       <dt>Fingerprint</dt><dd><code>48ad6bf841906d830fcf75b1ea28e69698a20cd72adee8bbd62f3cca8f575de8</code></dd>
     </dl>
     
@@ -5246,14 +5246,14 @@ Django would like to thank Bence Nagy for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2026-53877</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-70c8-8b8d-772d23313f09">
+  <article class="finding" id="finding-01a2c01c-18b5-7b5b-aaec-96f45b40cd44">
     <h3>CVE-2026-53878 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -5272,7 +5272,7 @@ Django would like to thank Bence Nagy for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.16, 6.0.7)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-70c8-8b8d-772d23313f09</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7b5b-aaec-96f45b40cd44</code></dd>
       <dt>Fingerprint</dt><dd><code>5ca9e578b97c07e40849a1a6f7b0df2ce3139cb89c25b75aa70d16e8b2189a0e</code></dd>
     </dl>
     
@@ -5323,14 +5323,14 @@ Django would like to thank Bence Nagy for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2026-53878</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-76b8-9caf-5d724ccaae5a">
+  <article class="finding" id="finding-01a2c01c-18b5-706a-b9df-3e7d13f1409b">
     <h3>CVE-2026-77050 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -5352,7 +5352,7 @@ Django would like to thank Gleb Lizunov for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.18, 6.0.9, 6.1.2)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-76b8-9caf-5d724ccaae5a</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-706a-b9df-3e7d13f1409b</code></dd>
       <dt>Fingerprint</dt><dd><code>85466420d775dec7979ff5f93b210127b2c626d2c7cb261fab67fe45af0ff1a9</code></dd>
     </dl>
     
@@ -5409,14 +5409,14 @@ Django would like to thank Gleb Lizunov for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2026-77050</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-71b2-b122-0a7f550cfcb9">
+  <article class="finding" id="finding-01a2c01c-18b5-73be-a7c7-f80d24675d55">
     <h3>CVE-2026-84429 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -5435,7 +5435,7 @@ Django would like to thank Jisung Chae for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.18, 6.0.9, 6.1.2)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-71b2-b122-0a7f550cfcb9</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-73be-a7c7-f80d24675d55</code></dd>
       <dt>Fingerprint</dt><dd><code>9be495a3f1b5461981c73198b1d1de7f5c0089dc1f39a186e17bfd36d3319058</code></dd>
     </dl>
     
@@ -5492,14 +5492,14 @@ Django would like to thank Jisung Chae for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2026-84429</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-7a1f-b4fd-74af229b7aef">
+  <article class="finding" id="finding-01a2c01c-18b5-7975-9978-47272b2f6124">
     <h3>CVE-2026-87890 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -5518,7 +5518,7 @@ Django would like to thank sicksec for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.18, 6.0.9, 6.1.2)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-7a1f-b4fd-74af229b7aef</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7975-9978-47272b2f6124</code></dd>
       <dt>Fingerprint</dt><dd><code>59b0b909feb1a921631c34473d419e4af156d9904df65098062afde79e5f0335</code></dd>
     </dl>
     
@@ -5575,14 +5575,14 @@ Django would like to thank sicksec for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2026-87890</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-79d8-89be-7d0f24cc7637">
+  <article class="finding" id="finding-01a2c01c-18b5-760c-b3d4-d73f569fd16d">
     <h3>CVE-2026-87975 in django</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -5601,7 +5601,7 @@ Django would like to thank Seonggwon Yoon for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.18, 6.0.9, 6.1.2)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-79d8-89be-7d0f24cc7637</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-760c-b3d4-d73f569fd16d</code></dd>
       <dt>Fingerprint</dt><dd><code>02e5358a4dbcc3d9e2e7473b33f8f36afc99a7edc19eae26ba66232bbf94ffc1</code></dd>
     </dl>
     
@@ -5658,14 +5658,14 @@ Django would like to thank Seonggwon Yoon for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2026-87975</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-7bd3-b7b9-35f465ee5809">
+  <article class="finding" id="finding-01a2c01c-18b5-78e5-974e-6db8298c0aa9">
     <h3>CVE-2026-113593 in django</h3>
     <p>
       <span class="badge sev-low">low</span>
@@ -5684,7 +5684,7 @@ Django would like to thank Andrew Gonzalez for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.19, 6.0.10, 6.1.3)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-7bd3-b7b9-35f465ee5809</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-78e5-974e-6db8298c0aa9</code></dd>
       <dt>Fingerprint</dt><dd><code>aef0580b5497f7cbbc8ec049a58467490823fa57fda7784d630e169e07be1487</code></dd>
     </dl>
     
@@ -5741,14 +5741,14 @@ Django would like to thank Andrew Gonzalez for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2026-113593</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-74ab-afed-6b5e1742cf13">
+  <article class="finding" id="finding-01a2c01c-18b5-73f1-a2a5-3f0d7b7a4026">
     <h3>CVE-2026-48587 in django</h3>
     <p>
       <span class="badge sev-low">low</span>
@@ -5767,7 +5767,7 @@ Django would like to thank Navid Rezazadeh for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.15, 6.0.6)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-74ab-afed-6b5e1742cf13</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-73f1-a2a5-3f0d7b7a4026</code></dd>
       <dt>Fingerprint</dt><dd><code>5248740de77b07b7e468ddaf1eb88c3ec13642ba9fa50dda5a179b645104f6e7</code></dd>
     </dl>
     
@@ -5822,14 +5822,14 @@ Django would like to thank Navid Rezazadeh for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2026-48587</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-74d5-bfb5-cc7e11977abf">
+  <article class="finding" id="finding-01a2c01c-18b5-7dc9-9fd2-7a5bec1bbb85">
     <h3>CVE-2026-48588 in django</h3>
     <p>
       <span class="badge sev-low">low</span>
@@ -5848,7 +5848,7 @@ Django would like to thank Chris Whyland for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.16, 6.0.7)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-74d5-bfb5-cc7e11977abf</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7dc9-9fd2-7a5bec1bbb85</code></dd>
       <dt>Fingerprint</dt><dd><code>10518f46a186b5df1e335235e927ea1b4674e5ed7db2132576bb84d6ec6e119a</code></dd>
     </dl>
     
@@ -5903,14 +5903,14 @@ Django would like to thank Chris Whyland for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2026-48588</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-7b0d-988e-5c30c168cee0">
+  <article class="finding" id="finding-01a2c01c-18b5-7bc5-ae84-1608e49dc495">
     <h3>CVE-2026-6873 in django</h3>
     <p>
       <span class="badge sev-low">low</span>
@@ -5929,7 +5929,7 @@ Django would like to thank Peng Zhou for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.15, 6.0.6)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-7b0d-988e-5c30c168cee0</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7bc5-ae84-1608e49dc495</code></dd>
       <dt>Fingerprint</dt><dd><code>921aae7dad290da6c0ae726fe568a7e08bf48fc8f6e79855b00f6a05cc5d4dea</code></dd>
     </dl>
     
@@ -5984,14 +5984,14 @@ Django would like to thank Peng Zhou for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2026-6873</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-7271-7737-87a4-a9d08b47dfd4">
+  <article class="finding" id="finding-01a2c01c-18b5-7af0-8b54-205595ae3fe9">
     <h3>CVE-2026-8404 in django</h3>
     <p>
       <span class="badge sev-low">low</span>
@@ -6010,7 +6010,7 @@ Django would like to thank Ahmed Badawe for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>dependency: requirements.txt - pip django@2.2.0 (fixed: 5.2.15, 6.0.6)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-7271-7737-87a4-a9d08b47dfd4</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-18b5-7af0-8b54-205595ae3fe9</code></dd>
       <dt>Fingerprint</dt><dd><code>eed32fbf7618c479176b8e9c95c4a40f03bec929af03a89a98a3d3d15badcf69</code></dd>
     </dl>
     
@@ -6067,14 +6067,14 @@ Django would like to thank Ahmed Badawe for reporting this issue.</p>
           <td>trivy</td>
           <td>0.77.0</td>
           <td><code>CVE-2026-8404</code></td>
-          <td><code>01a2bb5d-62c3-7f9b-bf4f-285d2c434ad9</code></td>
+          <td><code>01a2c01c-0a43-70d8-bf7e-ae34148000dd</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5d-64ea-7c2e-95f4-64ccf175f9e3">
+  <article class="finding" id="finding-01a2c01c-0bf9-7759-a76c-25120aac6891">
     <h3>Lab Fixture OK Marker</h3>
     <p>
       <span class="badge sev-low">low</span>
@@ -6088,7 +6088,7 @@ Django would like to thank Ahmed Badawe for reporting this issue.</p>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5d-64ea-7c2e-95f4-64ccf175f9e3</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-0bf9-7759-a76c-25120aac6891</code></dd>
       <dt>Fingerprint</dt><dd><code>0dbdcda38ab0532b9b13ee03cabc6caec8b4f593499e2403029631fca75991f8</code></dd>
     </dl>
     
@@ -6097,7 +6097,7 @@ Django would like to thank Ahmed Badawe for reporting this issue.</p>
     <h5>Request (redacted)</h5>
     <pre>GET / HTTP/1.1
 Host: juice-shop:3000
-User-Agent: Mozilla/5.0 (ZZ; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36
+User-Agent: Mozilla/5.0 (X11; Linux i686; rv:1.9.6.20) Gecko/ Firefox/3.6.9
 Accept: */*
 Accept-Language: en
 Accept-Encoding: gzip
@@ -6112,7 +6112,7 @@ Accept-Ranges: bytes
 Access-Control-Allow-Origin: *
 Cache-Control: public, max-age=0
 Content-Type: text/html; charset=UTF-8
-Date: Mon, 28 Dec 2026 06:36:29 GMT
+Date: Tue, 29 Dec 2026 04:43:13 GMT
 Etag: W/&#34;2700-1a28d308cf8&#34;
 Last-Modified: Sat, 19 Dec 2026 07:24:59 GMT
 Permissions-Policy: payment=(self)
@@ -6167,14 +6167,14 @@ tags: lab, fixture</pre>
           <td>nuclei</td>
           <td>3.11.1</td>
           <td><code>lab-fixture-ok</code></td>
-          <td><code>01a2bb5d-62c7-701a-aab3-f91b0c031e86</code></td>
+          <td><code>01a2c01c-0a46-70a4-a327-5a7642a827f1</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-1ed9-79d3-ae24-3a64728a0ae0">
+  <article class="finding" id="finding-01a2c01c-b715-70bc-b9d4-e2eba601ab29">
     <h3>Modern Web Application</h3>
     <p>
       <span class="badge sev-info">info</span>
@@ -6188,7 +6188,7 @@ tags: lab, fixture</pre>
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/juice-shop/build/routes/fileServer.js:68:18</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-1ed9-79d3-ae24-3a64728a0ae0</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-b715-70bc-b9d4-e2eba601ab29</code></dd>
       <dt>Fingerprint</dt><dd><code>329de7963a73d5ef10b1034efc3a5dd3074a28828f4e24412d09387644317a55</code></dd>
     </dl>
     
@@ -6222,14 +6222,14 @@ otherinfo: No links have been found while there are scripts, which is an indicat
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10109</code></td>
-          <td><code>01a2bb5d-62c6-75cf-a22c-0744f663cf48</code></td>
+          <td><code>01a2c01c-0a45-7c68-a403-e567316d37bb</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-1ed9-75f7-955a-4f2cb42ee41a">
+  <article class="finding" id="finding-01a2c01c-b715-7a01-b270-27778d5064bb">
     <h3>Modern Web Application</h3>
     <p>
       <span class="badge sev-info">info</span>
@@ -6243,7 +6243,7 @@ otherinfo: No links have been found while there are scripts, which is an indicat
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/ftp/</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-1ed9-75f7-955a-4f2cb42ee41a</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-b715-7a01-b270-27778d5064bb</code></dd>
       <dt>Fingerprint</dt><dd><code>5ecd18438c1626d4c8fff746f6dd498faa2428adf56fa2102548c32ca775cb4c</code></dd>
     </dl>
     
@@ -6268,14 +6268,14 @@ otherinfo: Links have been found that do not have traditional href attributes, w
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10109</code></td>
-          <td><code>01a2bb5d-62c6-75cf-a22c-0744f663cf48</code></td>
+          <td><code>01a2c01c-0a45-7c68-a403-e567316d37bb</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-1ed9-7b7a-b73c-bd0ca29f9de2">
+  <article class="finding" id="finding-01a2c01c-b715-7f98-96b0-85c3bd45364f">
     <h3>Modern Web Application</h3>
     <p>
       <span class="badge sev-info">info</span>
@@ -6289,7 +6289,7 @@ otherinfo: Links have been found that do not have traditional href attributes, w
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-1ed9-7b7a-b73c-bd0ca29f9de2</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-b715-7f98-96b0-85c3bd45364f</code></dd>
       <dt>Fingerprint</dt><dd><code>d646cf11adc45648eec0a5af04cb8144b95f10d841cc44dd137e868d37173673</code></dd>
     </dl>
     
@@ -6323,14 +6323,14 @@ otherinfo: No links have been found while there are scripts, which is an indicat
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10109</code></td>
-          <td><code>01a2bb5d-62c6-75cf-a22c-0744f663cf48</code></td>
+          <td><code>01a2c01c-0a45-7c68-a403-e567316d37bb</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-1ed9-788c-87bc-0e437185033a">
+  <article class="finding" id="finding-01a2c01c-b715-7c84-bb4a-b12df3605b9d">
     <h3>Modern Web Application</h3>
     <p>
       <span class="badge sev-info">info</span>
@@ -6344,7 +6344,7 @@ otherinfo: No links have been found while there are scripts, which is an indicat
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/juice-shop/build/routes/fileServer.js:52:13</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-1ed9-788c-87bc-0e437185033a</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-b715-7c84-bb4a-b12df3605b9d</code></dd>
       <dt>Fingerprint</dt><dd><code>df99cc6360539e2a9b20f67b22c3a59c585ec42bfc4c76c62a9aebddb295335e</code></dd>
     </dl>
     
@@ -6378,14 +6378,14 @@ otherinfo: No links have been found while there are scripts, which is an indicat
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10109</code></td>
-          <td><code>01a2bb5d-62c6-75cf-a22c-0744f663cf48</code></td>
+          <td><code>01a2c01c-0a45-7c68-a403-e567316d37bb</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-1eda-7f3e-91f1-1d92e54e331d">
+  <article class="finding" id="finding-01a2c01c-b715-783a-a719-4bf01e7e8f91">
     <h3>Modern Web Application</h3>
     <p>
       <span class="badge sev-info">info</span>
@@ -6399,7 +6399,7 @@ otherinfo: No links have been found while there are scripts, which is an indicat
     <dl>
       <dt>Target</dt><dd>lab-juice-shop</dd>
       <dt>Location</dt><dd>endpoint: GET http://juice-shop:3000/sitemap.xml</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-1eda-7f3e-91f1-1d92e54e331d</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-b715-783a-a719-4bf01e7e8f91</code></dd>
       <dt>Fingerprint</dt><dd><code>ecc528e5a9eb97b291e60951234fe97716298609466ce30be62d59d95e969d7f</code></dd>
     </dl>
     
@@ -6433,7 +6433,7 @@ otherinfo: No links have been found while there are scripts, which is an indicat
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10109</code></td>
-          <td><code>01a2bb5d-62c6-75cf-a22c-0744f663cf48</code></td>
+          <td><code>01a2c01c-0a45-7c68-a403-e567316d37bb</code></td>
         </tr>
         
       </tbody>
@@ -6456,7 +6456,7 @@ otherinfo: No links have been found while there are scripts, which is an indicat
         <td>NOT_ASSESSED</td>
         <td>bola_target_unsupported</td>
         <td>-</td>
-        <td>2026-12-28T06:36:29.290694Z</td>
+        <td>2026-12-29T04:43:12.868729Z</td>
       </tr>
       
       <tr>
@@ -6465,7 +6465,7 @@ otherinfo: No links have been found while there are scripts, which is an indicat
         <td>FAIL</td>
         <td>1 finding(s)</td>
         <td>0</td>
-        <td>2026-12-28T06:36:29.802863Z</td>
+        <td>2026-12-29T04:43:13.273351Z</td>
       </tr>
       
       <tr>
@@ -6474,7 +6474,7 @@ otherinfo: No links have been found while there are scripts, which is an indicat
         <td>PASS</td>
         <td>no findings</td>
         <td>0</td>
-        <td>2026-12-28T06:36:32.899835Z</td>
+        <td>2026-12-29T04:43:16.121411Z</td>
       </tr>
       
       <tr>
@@ -6483,7 +6483,7 @@ otherinfo: No links have been found while there are scripts, which is an indicat
         <td>FAIL</td>
         <td>54 vulnerability finding(s)</td>
         <td>0</td>
-        <td>2026-12-28T06:36:33.266194Z</td>
+        <td>2026-12-29T04:43:16.534260Z</td>
       </tr>
       
       <tr>
@@ -6492,7 +6492,7 @@ otherinfo: No links have been found while there are scripts, which is an indicat
         <td>FAIL</td>
         <td>15 finding(s)</td>
         <td>2</td>
-        <td>2026-12-28T06:37:17.402337Z</td>
+        <td>2026-12-29T04:43:57.077796Z</td>
       </tr>
       
     </tbody>

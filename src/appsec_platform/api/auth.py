@@ -80,6 +80,32 @@ def authenticate(request: Request, authorization: str | None, session: Session) 
     if token_id is None:
         raise _unauthorized(session, reason="malformed_token")
 
+    token_row = session.get(ApiToken, token_id)
+    if (
+        token_row is None
+        or token_row.revoked_at is not None
+        or not verify_token(token_row.token_hash, raw_token)
+    ):
+        client_key = request.client.host if request.client else "unknown"
+        retry_after = limiter.check_invalid(client_key)
+        if retry_after is not None:
+            session.rollback()
+            audit(
+                session,
+                actor=f"token:{token_id}",
+                event_type="auth.rate_limited",
+                decision="deny",
+                reason="invalid_auth_rate_limit",
+            )
+            session.commit()
+            raise ApiError(
+                429,
+                "rate_limited",
+                "authentication failure rate limit exceeded",
+                headers={"Retry-After": str(int(retry_after)), **_NO_STORE},
+            )
+        raise _unauthorized(session, reason="invalid_token", actor=f"token:{token_id}")
+
     retry_after = limiter.check_token(token_id)
     if retry_after is not None:
         session.rollback()
@@ -97,14 +123,6 @@ def authenticate(request: Request, authorization: str | None, session: Session) 
             "token rate limit exceeded",
             headers={"Retry-After": str(int(retry_after)), **_NO_STORE},
         )
-
-    token_row = session.get(ApiToken, token_id)
-    if (
-        token_row is None
-        or token_row.revoked_at is not None
-        or not verify_token(token_row.token_hash, raw_token)
-    ):
-        raise _unauthorized(session, reason="invalid_token", actor=f"token:{token_id}")
 
     principal = Principal(token_id=token_row.id, scopes=frozenset(token_row.scopes))
     token_row.last_used_at = utcnow()

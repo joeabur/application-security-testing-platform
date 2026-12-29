@@ -110,3 +110,31 @@ def test_output_is_capped() -> None:
     assert result.stdout.startswith("A" * 100)
     assert result.stdout.endswith("…[truncated]")
     assert len(result.stdout) < 200
+
+
+def test_large_continuous_output_is_drained_without_deadlock_or_growth() -> None:
+    script = (
+        "import sys\n"
+        "chunk = b'B' * 65536\n"
+        "for _ in range(160):\n"  # 10 MiB on each pipe, far above the 64 KiB pipe buffer
+        "    sys.stdout.buffer.write(chunk)\n"
+        "    sys.stderr.buffer.write(chunk)\n"
+        "sys.stdout.buffer.flush(); sys.stderr.buffer.flush()\n"
+    )
+    result = run_command([sys.executable, "-c", script], timeout=20, max_output_chars=500)
+    assert result.exit_code == 0, result.stderr
+    assert result.timed_out is False
+    assert result.stdout.startswith("B" * 500)
+    assert result.stderr.startswith("B" * 500)
+    assert result.stdout.endswith("…[truncated]")
+    assert result.stderr.endswith("…[truncated]")
+    assert len(result.stdout) < 600
+    assert len(result.stderr) < 600
+
+
+def test_negative_output_cap_is_rejected() -> None:
+    with pytest.raises(ValueError):
+        run_command([sys.executable, "-c", "pass"], timeout=1, max_output_chars=-1)
+    result = run_command([sys.executable, "-c", "print('ok')"], timeout=10, max_output_chars=0)
+    assert result.exit_code == 0
+    assert result.stdout == "…[truncated]"

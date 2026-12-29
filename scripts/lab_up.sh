@@ -36,7 +36,14 @@ compose() {
   fi
 }
 
+# The proxy writes its audit log to this bind mount. Create it as the host
+# user and run the proxy container as that same uid/gid so a fresh checkout on
+# Linux is writable without chown/sudo. On Docker Desktop the ownership is
+# mapped by the VM but the same credentials are still valid.
 mkdir -p data/proxy-audit
+chmod 0750 data/proxy-audit
+export APPSEC_LAB_UID="$(id -u)"
+export APPSEC_LAB_GID="$(id -g)"
 compose up -d --build
 
 # Wait for the two services that gate the lab tests. Anything not healthy is

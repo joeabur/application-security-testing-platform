@@ -290,6 +290,38 @@ def test_token_rate_limit_returns_429_with_retry_after(
     assert events.count("auth.success") == 2
 
 
+def test_wrong_secret_does_not_consume_real_token_bucket(
+    settings: Settings,
+    session_factory: sessionmaker[Session],
+    make_token: Callable[..., IssuedToken],
+) -> None:
+    clock = FakeClock()
+    limiter = ApiRateLimiter(
+        token_rate=1.0, token_burst=1, target_rate=100.0, target_burst=100, clock=clock
+    )
+    app = create_app(settings=settings, session_factory=session_factory, limiter=limiter)
+    issued = make_token()
+    wrong = {"Authorization": f"Bearer ast_{issued.token_id}_{'A' * 32}"}
+    job_url = f"/api/v1/jobs/{uuid.uuid4()}"
+    with TestClient(app) as client:
+        # Invalid attempts for the real token id are allowed one per burst, then
+        # rate-limited by client key; they never touch the real token's bucket.
+        assert client.get(job_url, headers=wrong).status_code == 401
+        limited_invalid = client.get(job_url, headers=wrong)
+        assert limited_invalid.status_code == 429
+        assert limited_invalid.json()["error"]["code"] == "rate_limited"
+
+        assert client.get(job_url, headers=auth_header(issued)).status_code == 404
+        limited_real = client.get(job_url, headers=auth_header(issued))
+        assert limited_real.status_code == 429
+        assert limited_real.headers["Retry-After"] == "1"
+
+    rows = _audit_rows(session_factory)
+    rate_limited_reasons = [r.reason for r in rows if r.event_type == "auth.rate_limited"]
+    assert rate_limited_reasons == ["invalid_auth_rate_limit", "token_rate_limit"]
+    assert [r.reason for r in rows if r.event_type == "auth.failure"] == ["invalid_token"]
+
+
 def test_target_rate_limit_returns_429_and_is_audited(
     settings: Settings,
     session_factory: sessionmaker[Session],
@@ -745,8 +777,11 @@ def test_report_renders_html_and_pdf_with_headers_and_audit(
 
     report_headers = auth_header(reports)
     expected_headers = {
-        "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'",
+        "content-security-policy": (
+            "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'"
+        ),
         "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
         "referrer-policy": "no-referrer",
         "cache-control": "no-store",
     }

@@ -27,13 +27,17 @@ async def _run(allowlist_path: str, host: str, port: int, audit_log: str) -> Non
         await proxy.close()
 
 
-def main() -> None:
+def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Allowlisting egress proxy")
     parser.add_argument("--allowlist", required=True)
-    parser.add_argument("--host", default="0.0.0.0")  # noqa: S104 - binding inside container
+    parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--audit-log", default="/var/log/appsec/proxy-audit.jsonl")
-    args = parser.parse_args()
+    return parser
+
+
+def main() -> None:
+    args = _build_parser().parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     with contextlib.suppress(KeyboardInterrupt):
         asyncio.run(_run(args.allowlist, args.host, args.port, args.audit_log))

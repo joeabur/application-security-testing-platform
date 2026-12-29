@@ -1,7 +1,7 @@
 # Plan — application-security-testing-platform
 
-Status: **approved** (2026-12-26). Prompt 2D complete (M4 dedup, OWASP mapping, HTML/PDF reports, full lab evidence). Ready to stop before 2E.
-Last updated: 2026-12-28. Real check output recorded in README §4–§5.
+Status: **approved** (2026-12-26). M0–M4 complete; Review prompt completed 2026-12-29; review findings remediated 2026-12-29 (§15).
+Last updated: 2026-12-29. Real check output recorded in README §4–§5.
 
 ## 1. Problem
 
@@ -609,3 +609,30 @@ unfinished, then Joseph commits. Do not start the next task until then.
 - OWASP Juice Shop Docker image (`bkimminich/juice-shop`, port 3000) — https://hub.docker.com/r/bkimminich/juice-shop
 - OWASP Top 10:2025 (current release) — https://owasp.org/Top10/2025/
 - OWASP API Security Top 10:2023 — https://owasp.org/API-Security/editions/2023/en/0x11-t10/
+
+## 15. Review remediation (2026-12-29)
+
+Review prompt completed read-only; findings ranked in the review report. Remediation plan:
+
+- [x] **Critical — scanner-controlled symlinks.** Mount only a per-run `out/` subdirectory into the scanner; write worker logs outside that mount; read tool output and write logs with regular-file/no-follow checks. Failing fixture: symlink output/log pointing at a host victim file; passing fixture: regular output. Tests in `test_execution.py`, `test_docker_argv.py`.
+- [x] **High — fail-open plain-HTTP audit.** Record an `allow`/`forwarding` audit event before connecting upstream for allowed HTTP; abort on audit failure. CONNECT audits before sending 200/piping. Failing fixture: failing audit sink (no upstream request, no tunnel); passing fixture: working sink. Tests in `test_proxy.py`.
+- [x] **Medium — fresh lab audit directory permissions.** `lab_up.sh` prepares `data/proxy-audit` for the proxy's uid/gid via compose user override; healthcheck also checks writability. Lab test asserts proxy can write the audit directory.
+- [x] **Medium — lab bypass false passes.** Positive probe control in no-direct-route test; resolve test marks success explicitly (`NO_DIRECT_ROUTE`) and fails on missing `getent`/probe failure. Tests in `test_lab_bypass.py`.
+- [x] **Medium — API rate limiter.** Bounded LRU buckets; token bucket checked only after successful token verification; invalid attempts limited per client key. Unit + integration tests (lockout via wrong secret no longer consumes real token bucket; bucket cap).
+- [x] **Medium — runner output buffering.** Drain stdout/stderr continuously with bounded in-memory retention; large output cannot balloon worker memory or deadlock. Unit tests.
+- [x] **Low — canonicalisation/proxy error handling.** ASCII-only ports, reject non-ASCII URLs, validate CONNECT authority (no fragment), ASCII Content-Length; invalid input is a denied/audited 4xx, never an unaudited 500. Unit tests.
+- [x] **Low — dedup evidence union.** Merge distinct `request_redacted`/`response_redacted` values (not just notes) before the byte cap; test conflicting same-key evidence.
+- [x] **Low — report framing headers.** Add `frame-ancestors 'none'` to CSP and `X-Frame-Options: DENY`; update unit/integration header tests and docs.
+- [x] **Low — root worker hardening.** Refuse to build scanner argv when worker uid/gid is 0; test failing (uid 0) and passing cases.
+- [x] **Low — proxy CLI default host.** Default `--host` to `127.0.0.1` (compose passes `0.0.0.0` explicitly); unit test.
+- [x] **Low — regression tests.** Proxy tests for failing sink, chunked TE, malformed/oversized headers, non-ASCII port, malformed CONNECT; symlink tests above.
+- [x] **Docs.** Remove stale "Prompt 2E" wording; update threat model rows (S9, rate limits, reports, container/output hardening, runner), README limitations and lab runbook.
+- [x] **Verification.** `ruff format --check`, `ruff check`, `mypy`, unit, integration, lab tests; record real output and report before commit/push.
+Verification (2026-12-29, real output):
+
+- `uv run ruff format --check` — 107 files already formatted.
+- `uv run ruff check` — all checks passed.
+- `uv run mypy src` — success, no issues in 62 source files.
+- `uv run pytest tests/unit -p no:warnings` — 426 passed.
+- `APPSEC_SAMPLES_DIR=docs/samples uv run pytest tests/integration -p no:warnings` — 77 passed (includes real pinned Semgrep/Trivy/ZAP/Nuclei/BOLA/full-lab runs and regenerated `docs/samples/`).
+- Lab stack rebuilt with `scripts/lab_up.sh` (proxy healthy, audit-directory write healthcheck); `uv run pytest tests/lab -m lab -p no:warnings` — 29 passed.

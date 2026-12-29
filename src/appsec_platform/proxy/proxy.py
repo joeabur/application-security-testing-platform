@@ -16,6 +16,7 @@ import contextlib
 import hashlib
 import json
 import logging
+import re
 import time
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
@@ -43,6 +44,7 @@ class AuditWriteError(RuntimeError):
 StreamPair = tuple[asyncio.StreamReader, asyncio.StreamWriter]
 Connector = Callable[[str, int], Awaitable[StreamPair]]
 Clock = Callable[[], float]
+_ASCII_DIGITS_RE = re.compile(r"^[0-9]+$")
 
 _HOP_BY_HOP = frozenset(
     {
@@ -65,6 +67,7 @@ _REASONS = {
     429: "Too Many Requests",
     500: "Internal Server Error",
     502: "Bad Gateway",
+    503: "Service Unavailable",
 }
 
 
@@ -249,7 +252,7 @@ class EgressProxy:
         values = [value for name, value in lowered if name == "content-length"]
         if not values:
             return b""
-        if len(set(values)) != 1 or not values[0].isdigit():
+        if len(set(values)) != 1 or not _ASCII_DIGITS_RE.fullmatch(values[0]):
             raise ScopeViolation("malformed_header", "invalid Content-Length")
         length = int(values[0])
         if length > self._max_body_bytes:
@@ -276,11 +279,27 @@ class EgressProxy:
             if not request_line:
                 return
             if len(request_line) > 8192:
+                self._audit(
+                    decision="block",
+                    reason="request_line_too_long",
+                    method="",
+                    target=None,
+                    status=400,
+                    request_hash=self._hash_request("", None, ""),
+                )
                 await self._send_json(writer, 400, {"error": "request_line_too_long"})
                 return
             text = request_line.decode("latin-1").rstrip("\r\n")
             parts = text.split(" ")
             if len(parts) != 3 or parts[2] not in ("HTTP/1.1", "HTTP/1.0"):
+                self._audit(
+                    decision="block",
+                    reason="malformed_request_line",
+                    method="",
+                    target=None,
+                    status=400,
+                    request_hash=self._hash_request("", None, text),
+                )
                 await self._send_json(writer, 400, {"error": "malformed_request_line"})
                 return
             method, raw_target, _version = parts
@@ -289,6 +308,13 @@ class EgressProxy:
                 await self._handle_connect(reader, writer, raw_target)
             else:
                 await self._handle_http(reader, writer, method, raw_target, headers)
+        except AuditWriteError:
+            # Fail closed: the allow/deny decision could not be audited, so the
+            # request must not be forwarded; tell the client the proxy is unable
+            # to serve it.
+            logger.error("proxy request refused because the audit sink is unavailable")
+            with contextlib.suppress(ConnectionError, OSError, RuntimeError):
+                await self._send_json(writer, 503, {"error": "audit_unavailable"})
         except ScopeViolation as exc:
             status = 400 if exc.reason in {"malformed_header", "headers_too_large"} else 403
             await self._deny(writer, exc, method=method, raw_target=raw_target, status=status)
@@ -384,6 +410,18 @@ class EgressProxy:
         request_hash = self._hash_request(method, target, raw_target)
 
         upstream_writer: asyncio.StreamWriter | None = None
+        # Record the allow decision before any upstream bytes are sent: if the
+        # audit sink is unwritable, no traffic reaches the target unaudited.
+        self._audit(
+            decision="allow",
+            reason="forwarding",
+            method=method,
+            target=target,
+            entry_id=entry_id,
+            resolved_ip=pinned,
+            status=None,
+            request_hash=request_hash,
+        )
         try:
             upstream_reader, upstream_writer = await self._connector(pinned, target.port)
             upstream_writer.write(head + body)
@@ -476,6 +514,18 @@ class EgressProxy:
             )
             return
 
+        # Record the allow decision before contacting the upstream: if the audit
+        # sink is unwritable, no tunnel is opened.
+        self._audit(
+            decision="allow",
+            reason="ok",
+            method="CONNECT",
+            target=target,
+            entry_id=entry_id,
+            resolved_ip=pinned,
+            status=200,
+            request_hash=self._hash_request("CONNECT", target, authority),
+        )
         upstream_writer: asyncio.StreamWriter | None = None
         try:
             upstream_reader, upstream_writer = await self._connector(pinned, target.port)
@@ -492,18 +542,9 @@ class EgressProxy:
             )
             return
 
-        writer.write(b"HTTP/1.1 200 Connection Established\r\n\r\n")
-        await writer.drain()
-        self._audit(
-            decision="allow",
-            reason="ok",
-            method="CONNECT",
-            target=target,
-            entry_id=entry_id,
-            resolved_ip=pinned,
-            status=200,
-            request_hash=self._hash_request("CONNECT", target, authority),
-        )
+        with contextlib.suppress(ConnectionError, OSError):
+            writer.write(b"HTTP/1.1 200 Connection Established\r\n\r\n")
+            await writer.drain()
 
         async def pipe(src: asyncio.StreamReader, dst: asyncio.StreamWriter) -> None:
             try:
@@ -532,6 +573,6 @@ class EgressProxy:
 def _parse_status(chunk: bytes) -> int | None:
     first_line = chunk.split(b"\r\n", 1)[0].decode("latin-1", "replace")
     parts = first_line.split(" ")
-    if len(parts) >= 2 and parts[1].isdigit():
+    if len(parts) >= 2 and _ASCII_DIGITS_RE.fullmatch(parts[1]):
         return int(parts[1])
     return None

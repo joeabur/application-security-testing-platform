@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Security scan report - 01a2bb5e-259f-7730-9141-486bd161d1ec</title>
+<title>Security scan report - 01a2c01c-bdb5-7e89-a8a0-5891a8ecadc8</title>
 <style>
   :root { color-scheme: light; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -42,16 +42,16 @@
 <body>
 <header>
   <h1>Application Security Scan Report</h1>
-  <p class="muted">Generated 2026-12-28T06:37:45.039240Z</p>
+  <p class="muted">Generated 2026-12-29T04:44:23.780000Z</p>
   <table class="meta">
     <tbody>
-      <tr><th>Job ID</th><td><code>01a2bb5e-259f-7730-9141-486bd161d1ec</code></td></tr>
+      <tr><th>Job ID</th><td><code>01a2c01c-bdb5-7e89-a8a0-5891a8ecadc8</code></td></tr>
       <tr><th>Target</th><td>lab-crapi</td></tr>
       <tr><th>Job status</th><td>completed</td></tr>
       <tr><th>Scanners</th><td>semgrep, trivy, zap, nuclei, bola</td></tr>
-      <tr><th>Created</th><td>2026-12-28T06:37:19.135886Z</td></tr>
-      <tr><th>Started</th><td>2026-12-28T06:37:19.164792Z</td></tr>
-      <tr><th>Finished</th><td>2026-12-28T06:37:44.896299Z</td></tr>
+      <tr><th>Created</th><td>2026-12-29T04:43:58.773458Z</td></tr>
+      <tr><th>Started</th><td>2026-12-29T04:43:58.802362Z</td></tr>
+      <tr><th>Finished</th><td>2026-12-29T04:44:23.644479Z</td></tr>
     </tbody>
   </table>
 </header>
@@ -110,7 +110,7 @@
   <h2>Findings</h2>
   
   
-  <article class="finding" id="finding-01a2bb5e-2a46-71cd-86dd-1e6e6afdac6c">
+  <article class="finding" id="finding-01a2c01c-c23a-7467-b53c-e423a43dfd00">
     <h3>Another user&#39;s vehicle location is readable (BOLA)</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -126,7 +126,7 @@
     <dl>
       <dt>Target</dt><dd>lab-crapi</dd>
       <dt>Location</dt><dd>endpoint: GET http://crapi-web:80/identity/api/v2/vehicle/1929186d…/location</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-2a46-71cd-86dd-1e6e6afdac6c</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-c23a-7467-b53c-e423a43dfd00</code></dd>
       <dt>Fingerprint</dt><dd><code>1e358ab5097c61823b196090ea9b74fb62bed747cb09d7652f95c0bf804f7fc4</code></dd>
     </dl>
     
@@ -180,14 +180,14 @@ Content-Type: application/json
           <td>bola</td>
           <td>3.12.16</td>
           <td><code>crapi-object-read</code></td>
-          <td><code>01a2bb5e-25a7-70dc-9188-a40961358324</code></td>
+          <td><code>01a2c01c-bdbd-736c-bf7a-1fece7d8e7cb</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-37e5-780b-8cf6-931249cb795b">
+  <article class="finding" id="finding-01a2c01c-cf9a-76e3-be27-6477aee3e0a0">
     <h3>python-subprocess-shell-true</h3>
     <p>
       <span class="badge sev-high">high</span>
@@ -203,7 +203,7 @@ Content-Type: application/json
     <dl>
       <dt>Target</dt><dd>lab-crapi</dd>
       <dt>Location</dt><dd>file: app.py:4:12</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-37e5-780b-8cf6-931249cb795b</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-cf9a-76e3-be27-6477aee3e0a0</code></dd>
       <dt>Fingerprint</dt><dd><code>ef32f461cd4eaa5342cab351af9ac916a500732d63e0f1efcc85942c5bbd47fc</code></dd>
     </dl>
     
@@ -225,14 +225,14 @@ Content-Type: application/json
           <td>semgrep</td>
           <td>1.189.0</td>
           <td><code>python-subprocess-shell-true</code></td>
-          <td><code>01a2bb5e-259f-76e6-bfbf-da48d579c761</code></td>
+          <td><code>01a2c01c-bdb5-7761-86d8-20105e033b4b</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-8a2c-7835-8607-1a20b9bcb6e3">
+  <article class="finding" id="finding-01a2c01d-1eca-77b8-ba3e-0d8a0e79047b">
     <h3>Content Security Policy (CSP) Header Not Set</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -248,7 +248,7 @@ Content-Type: application/json
     <dl>
       <dt>Target</dt><dd>lab-crapi</dd>
       <dt>Location</dt><dd>endpoint: GET http://crapi-web:80/</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-8a2c-7835-8607-1a20b9bcb6e3</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01d-1eca-77b8-ba3e-0d8a0e79047b</code></dd>
       <dt>Fingerprint</dt><dd><code>658abdfddd68d6cbc2aeb5d096451e27ba6aaaa1429b4eece19703d21849d691</code></dd>
     </dl>
     
@@ -285,14 +285,14 @@ Content-Type: application/json
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10038</code></td>
-          <td><code>01a2bb5e-25a5-73b5-931e-83cf844323d4</code></td>
+          <td><code>01a2c01c-bdba-7d8b-a0f8-5ec9e9a1750b</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-8a2c-7a77-9aae-f504f1604ff9">
+  <article class="finding" id="finding-01a2c01d-1eca-7fe1-8625-a773c8c30f48">
     <h3>Missing Anti-clickjacking Header</h3>
     <p>
       <span class="badge sev-medium">medium</span>
@@ -308,7 +308,7 @@ Content-Type: application/json
     <dl>
       <dt>Target</dt><dd>lab-crapi</dd>
       <dt>Location</dt><dd>endpoint: GET http://crapi-web:80/ (parameter: x-frame-options)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-8a2c-7a77-9aae-f504f1604ff9</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01d-1eca-7fe1-8625-a773c8c30f48</code></dd>
       <dt>Fingerprint</dt><dd><code>b418810c1a6c144d8c6be3a24c1da583996d4e84729ed11304bde8852792cf87</code></dd>
     </dl>
     
@@ -333,14 +333,14 @@ Content-Type: application/json
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10020</code></td>
-          <td><code>01a2bb5e-25a5-73b5-931e-83cf844323d4</code></td>
+          <td><code>01a2c01c-bdba-7d8b-a0f8-5ec9e9a1750b</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-8a2c-79d2-bcf6-0bac01ed99b4">
+  <article class="finding" id="finding-01a2c01d-1eca-776d-b94a-20d56482c9ee">
     <h3>Server Leaks Version Information via &#34;Server&#34; HTTP Response Header Field</h3>
     <p>
       <span class="badge sev-low">low</span>
@@ -356,7 +356,7 @@ Content-Type: application/json
     <dl>
       <dt>Target</dt><dd>lab-crapi</dd>
       <dt>Location</dt><dd>endpoint: GET http://crapi-web:80/</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-8a2c-79d2-bcf6-0bac01ed99b4</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01d-1eca-776d-b94a-20d56482c9ee</code></dd>
       <dt>Fingerprint</dt><dd><code>46dce02b548492dfea366407a921e35d48d6aea90262f7efed539fa54b7f5951</code></dd>
     </dl>
     
@@ -391,14 +391,14 @@ Content-Type: application/json
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10036</code></td>
-          <td><code>01a2bb5e-25a5-73b5-931e-83cf844323d4</code></td>
+          <td><code>01a2c01c-bdba-7d8b-a0f8-5ec9e9a1750b</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-8a2d-74f3-a84a-eb482dca36d2">
+  <article class="finding" id="finding-01a2c01d-1eca-7c5e-bf5b-81bdc5e4a7ad">
     <h3>X-Content-Type-Options Header Missing</h3>
     <p>
       <span class="badge sev-low">low</span>
@@ -414,7 +414,7 @@ Content-Type: application/json
     <dl>
       <dt>Target</dt><dd>lab-crapi</dd>
       <dt>Location</dt><dd>endpoint: GET http://crapi-web:80/ (parameter: x-content-type-options)</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-8a2d-74f3-a84a-eb482dca36d2</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01d-1eca-7c5e-bf5b-81bdc5e4a7ad</code></dd>
       <dt>Fingerprint</dt><dd><code>e75fdcb348e9b3647d825bdf3563062ea9a0b3b474b65e146704ab8a6d717199</code></dd>
     </dl>
     
@@ -448,14 +448,14 @@ At &#34;High&#34; threshold this scan rule will not alert on client or server er
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10021</code></td>
-          <td><code>01a2bb5e-25a5-73b5-931e-83cf844323d4</code></td>
+          <td><code>01a2c01c-bdba-7d8b-a0f8-5ec9e9a1750b</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-2c2c-7657-bcfd-3e78ef3960cf">
+  <article class="finding" id="finding-01a2c01c-c3f3-74d8-a1a3-31614d179ce6">
     <h3>Lab Fixture OK Marker</h3>
     <p>
       <span class="badge sev-low">low</span>
@@ -469,7 +469,7 @@ At &#34;High&#34; threshold this scan rule will not alert on client or server er
     <dl>
       <dt>Target</dt><dd>lab-crapi</dd>
       <dt>Location</dt><dd>endpoint: GET http://crapi-web:80/</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-2c2c-7657-bcfd-3e78ef3960cf</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01c-c3f3-74d8-a1a3-31614d179ce6</code></dd>
       <dt>Fingerprint</dt><dd><code>08616e355ae59bef95acbc605dcccf5e4521aace666df5247e3ee08c8e86ab2f</code></dd>
     </dl>
     
@@ -478,7 +478,7 @@ At &#34;High&#34; threshold this scan rule will not alert on client or server er
     <h5>Request (redacted)</h5>
     <pre>GET / HTTP/1.1
 Host: crapi-web
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:137.0) Gecko/20100101 Firefox/137.0
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2.1 Safari/605.1.1
 Accept: */*
 Accept-Language: en
 Accept-Encoding: gzip
@@ -491,7 +491,7 @@ Connection: close
 Content-Length: 1207
 Accept-Ranges: bytes
 Content-Type: text/html
-Date: Mon, 28 Dec 2026 06:37:20 GMT
+Date: Tue, 29 Dec 2026 04:44:00 GMT
 Etag: &#34;68d1936b-4b7&#34;
 Last-Modified: Mon, 22 Sep 2025 18:20:27 GMT
 Server: openresty/1.27.1.2
@@ -514,14 +514,14 @@ tags: lab, fixture</pre>
           <td>nuclei</td>
           <td>3.11.1</td>
           <td><code>lab-fixture-ok</code></td>
-          <td><code>01a2bb5e-25a6-7767-8eb0-be55af112afc</code></td>
+          <td><code>01a2c01c-bdbc-737d-9efc-e04b330ce4e5</code></td>
         </tr>
         
       </tbody>
     </table>
   </article>
   
-  <article class="finding" id="finding-01a2bb5e-8a2d-76b7-acad-08df48e46c2b">
+  <article class="finding" id="finding-01a2c01d-1ecb-7c1a-9aa9-363fb8c60a00">
     <h3>Modern Web Application</h3>
     <p>
       <span class="badge sev-info">info</span>
@@ -535,7 +535,7 @@ tags: lab, fixture</pre>
     <dl>
       <dt>Target</dt><dd>lab-crapi</dd>
       <dt>Location</dt><dd>endpoint: GET http://crapi-web:80/</dd>
-      <dt>Finding ID</dt><dd><code>01a2bb5e-8a2d-76b7-acad-08df48e46c2b</code></dd>
+      <dt>Finding ID</dt><dd><code>01a2c01d-1ecb-7c1a-9aa9-363fb8c60a00</code></dd>
       <dt>Fingerprint</dt><dd><code>44bb07718b8dc48bab333f6909e52c085bc47b9ec4cac4b66295c882f3336294</code></dd>
     </dl>
     
@@ -559,7 +559,7 @@ tags: lab, fixture</pre>
           <td>zap</td>
           <td>2.17.1</td>
           <td><code>10109</code></td>
-          <td><code>01a2bb5e-25a5-73b5-931e-83cf844323d4</code></td>
+          <td><code>01a2c01c-bdba-7d8b-a0f8-5ec9e9a1750b</code></td>
         </tr>
         
       </tbody>
@@ -582,7 +582,7 @@ tags: lab, fixture</pre>
         <td>FAIL</td>
         <td>1 finding(s)</td>
         <td>0</td>
-        <td>2026-12-28T06:37:20.326836Z</td>
+        <td>2026-12-29T04:43:59.930848Z</td>
       </tr>
       
       <tr>
@@ -591,7 +591,7 @@ tags: lab, fixture</pre>
         <td>FAIL</td>
         <td>1 finding(s)</td>
         <td>0</td>
-        <td>2026-12-28T06:37:20.812621Z</td>
+        <td>2026-12-29T04:44:00.372121Z</td>
       </tr>
       
       <tr>
@@ -600,7 +600,7 @@ tags: lab, fixture</pre>
         <td>FAIL</td>
         <td>1 finding(s)</td>
         <td>1</td>
-        <td>2026-12-28T06:37:23.813834Z</td>
+        <td>2026-12-29T04:44:03.355037Z</td>
       </tr>
       
       <tr>
@@ -609,7 +609,7 @@ tags: lab, fixture</pre>
         <td>PASS</td>
         <td>no vulnerable packages found</td>
         <td>0</td>
-        <td>2026-12-28T06:37:24.173722Z</td>
+        <td>2026-12-29T04:44:03.705596Z</td>
       </tr>
       
       <tr>
@@ -618,7 +618,7 @@ tags: lab, fixture</pre>
         <td>FAIL</td>
         <td>5 finding(s)</td>
         <td>2</td>
-        <td>2026-12-28T06:37:44.877565Z</td>
+        <td>2026-12-29T04:44:23.627170Z</td>
       </tr>
       
     </tbody>

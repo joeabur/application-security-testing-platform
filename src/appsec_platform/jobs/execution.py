@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import stat
 import subprocess
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -20,6 +22,7 @@ from appsec_platform.jobs.docker import (
     SEMGREP_OUTPUT_NAME,
     TRIVY_OUTPUT_NAME,
     ZAP_OUTPUT_NAME,
+    artifact_dir,
     build_bola_command,
     build_force_remove_command,
     build_nuclei_command,
@@ -74,6 +77,31 @@ def trivy_db_present(cache_dir: Path) -> bool:
     ).is_file()
 
 
+# Tool output is written by the scanner container and is untrusted input.
+MAX_TOOL_OUTPUT_BYTES = 64 * 1024 * 1024
+_O_NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
+
+
+def _ensure_real_dir(path: Path) -> None:
+    """Create ``path`` as a directory, refusing to follow a symlink at ``path``."""
+    if path.is_symlink():
+        raise OSError(f"refusing symlinked directory: {path}")
+    path.mkdir(parents=True, exist_ok=True)
+    if path.is_symlink() or not path.is_dir():
+        raise OSError(f"not a real directory: {path}")
+
+
+def _write_worker_log(path: Path, text: str) -> None:
+    """Write a worker log without following a symlink planted at ``path``."""
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | _O_NOFOLLOW
+    try:
+        fd = os.open(path, flags, 0o600)
+    except OSError:
+        return
+    with os.fdopen(fd, "w", encoding="utf-8") as handle:
+        handle.write(text)
+
+
 def _load_redactor(settings: Settings) -> Redactor | None:
     """Load redaction rules; ``None`` means invalid config (never run unredacted)."""
     try:
@@ -88,10 +116,12 @@ class DockerScannerExecutor:
     def _run(self, request: ExecutionRequest, argv: list[str]) -> ProcessResult:
         settings = request.settings
         remove_argv = build_force_remove_command(settings, request.run_id)
-        # Create the bind-mounted output directory as the host user *before*
+        # Create the bind-mounted artifact directory as the host user *before*
         # `docker run`; otherwise the Docker daemon creates it (often owned by
         # root) and the non-root scanner container cannot write its output.
-        request.output_dir.mkdir(parents=True, exist_ok=True)
+        # Only the `out/` subdirectory is mounted; worker logs stay outside it.
+        _ensure_real_dir(request.output_dir)
+        _ensure_real_dir(artifact_dir(request.output_dir))
 
         def cancel_hook() -> None:
             # Removing the container stops the actual scanner; terminating the
@@ -110,12 +140,35 @@ class DockerScannerExecutor:
             cancel_check=request.cancel_check,
             cancel_hook=cancel_hook,
         )
-        (request.output_dir / "stdout.log").write_text(result.stdout, encoding="utf-8")
-        (request.output_dir / "stderr.log").write_text(result.stderr, encoding="utf-8")
+        _write_worker_log(request.output_dir / "stdout.log", result.stdout)
+        _write_worker_log(request.output_dir / "stderr.log", result.stderr)
         return result
 
     def _read_output(self, path: Path) -> bytes | None:
-        return path.read_bytes() if path.is_file() else None
+        """Read a regular tool-output file without following symlinks or blocking."""
+        flags = os.O_RDONLY | _O_NOFOLLOW | getattr(os, "O_NONBLOCK", 0)
+        try:
+            fd = os.open(path, flags)
+        except OSError:
+            return None
+        try:
+            info = os.fstat(fd)
+            if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_TOOL_OUTPUT_BYTES:
+                return None
+            chunks: list[bytes] = []
+            remaining = MAX_TOOL_OUTPUT_BYTES + 1
+            while remaining > 0:
+                chunk = os.read(fd, min(65_536, remaining))
+                if not chunk:
+                    break
+                chunks.append(chunk)
+                remaining -= len(chunk)
+            data = b"".join(chunks)
+        except OSError:
+            return None
+        finally:
+            os.close(fd)
+        return data if len(data) <= MAX_TOOL_OUTPUT_BYTES else None
 
     def _execute_zap(self, request: ExecutionRequest) -> ScanOutcome:
         if not request.target_url:
@@ -137,7 +190,7 @@ class DockerScannerExecutor:
         if result.cancelled:
             return ScanOutcome.not_assessed("job_cancelled")
         return parse_zap_output(
-            self._read_output(request.output_dir / ZAP_OUTPUT_NAME),
+            self._read_output(artifact_dir(request.output_dir) / ZAP_OUTPUT_NAME),
             exit_code=result.exit_code,
             timed_out=result.timed_out,
             target=request.target,
@@ -174,7 +227,7 @@ class DockerScannerExecutor:
         if result.cancelled:
             return ScanOutcome.not_assessed("job_cancelled")
         return parse_nuclei_output(
-            self._read_output(request.output_dir / NUCLEI_OUTPUT_NAME),
+            self._read_output(artifact_dir(request.output_dir) / NUCLEI_OUTPUT_NAME),
             exit_code=result.exit_code,
             timed_out=result.timed_out,
             target=request.target,
@@ -208,7 +261,7 @@ class DockerScannerExecutor:
         if result.cancelled:
             return ScanOutcome.not_assessed("job_cancelled")
         return parse_bola_output(
-            self._read_output(request.output_dir / BOLA_OUTPUT_NAME),
+            self._read_output(artifact_dir(request.output_dir) / BOLA_OUTPUT_NAME),
             exit_code=result.exit_code,
             timed_out=result.timed_out,
             target=request.target,
@@ -234,8 +287,7 @@ class DockerScannerExecutor:
             result = self._run(request, argv)
             if result.cancelled:
                 return ScanOutcome.not_assessed("job_cancelled")
-            output_path = request.output_dir / SEMGREP_OUTPUT_NAME
-            output = output_path.read_bytes() if output_path.is_file() else None
+            output = self._read_output(artifact_dir(request.output_dir) / SEMGREP_OUTPUT_NAME)
             return parse_semgrep_output(
                 output,
                 exit_code=result.exit_code,
@@ -260,8 +312,7 @@ class DockerScannerExecutor:
             result = self._run(request, argv)
             if result.cancelled:
                 return ScanOutcome.not_assessed("job_cancelled")
-            output_path = request.output_dir / TRIVY_OUTPUT_NAME
-            output = output_path.read_bytes() if output_path.is_file() else None
+            output = self._read_output(artifact_dir(request.output_dir) / TRIVY_OUTPUT_NAME)
             return parse_trivy_output(
                 output,
                 exit_code=result.exit_code,

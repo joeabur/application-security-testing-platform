@@ -64,6 +64,15 @@ def container_name(run_id: str) -> str:
     return f"appsec-scan-{run_id}"
 
 
+def artifact_dir(output_dir: Path) -> Path:
+    """Host directory mounted read-write into the scanner container.
+
+    It is a subdirectory of the per-run directory so worker-written logs and
+    BOLA config live outside the scanner's bind mount.
+    """
+    return output_dir / "out"
+
+
 def docker_base_argv(
     settings: Settings,
     *,
@@ -81,6 +90,10 @@ def docker_base_argv(
     from the worker process (``docker run -e NAME``), so secret values never
     appear on the command line.
     """
+    uid = os.getuid()
+    gid = os.getgid()
+    if uid == 0 or gid == 0:
+        raise ValueError("refusing to run scanner containers as root; run the worker as non-root")
     argv = [
         settings.docker_bin,
         "run",
@@ -103,7 +116,7 @@ def docker_base_argv(
         "--cpus",
         CPU_LIMIT,
         "--user",
-        f"{os.getuid()}:{os.getgid()}",
+        f"{uid}:{gid}",
         "-e",
         f"HTTP_PROXY={settings.proxy_url}",
         "-e",
@@ -147,7 +160,7 @@ def build_semgrep_command(
         mounts=[
             Mount(source_dir.resolve(), "/src", read_only=True),
             Mount(rules_path, "/rules.yaml", read_only=True),
-            Mount(output_dir.resolve(), "/out", read_only=False),
+            Mount(artifact_dir(output_dir).resolve(), "/out", read_only=False),
         ],
         env={"SEMGREP_SEND_METRICS": "off"},
         entrypoint="semgrep",
@@ -186,7 +199,7 @@ def build_trivy_command(
         mounts=[
             Mount(source_dir.resolve(), "/src", read_only=True),
             Mount(cache_dir.resolve(), "/cache", read_only=True),
-            Mount(output_dir.resolve(), "/out", read_only=False),
+            Mount(artifact_dir(output_dir).resolve(), "/out", read_only=False),
         ],
     )
     argv.extend(
@@ -236,7 +249,7 @@ def build_zap_command(
         settings,
         image=config.image,
         run_id=run_id,
-        mounts=[Mount(output_dir.resolve(), "/zap/wrk", read_only=False)],
+        mounts=[Mount(artifact_dir(output_dir).resolve(), "/zap/wrk", read_only=False)],
         entrypoint="zap-baseline.py",
         tmpfs=ZAP_TMPFS_OPTIONS,
     )
@@ -274,7 +287,7 @@ def build_nuclei_command(
         Mount(template.path, f"/templates/{template.id}.yaml", read_only=True)
         for template in templates
     ]
-    mounts.append(Mount(output_dir.resolve(), "/out", read_only=False))
+    mounts.append(Mount(artifact_dir(output_dir).resolve(), "/out", read_only=False))
     argv = docker_base_argv(
         settings,
         image=config.image,
@@ -327,7 +340,7 @@ def build_bola_command(
         mounts=[
             Mount(config_path.resolve(), BOLA_CONFIG_CONTAINER_PATH, read_only=True),
             Mount(script_path.resolve(), BOLA_SCRIPT_CONTAINER_PATH, read_only=True),
-            Mount(output_dir.resolve(), "/out", read_only=False),
+            Mount(artifact_dir(output_dir).resolve(), "/out", read_only=False),
         ],
         env_passthrough=list(env_names),
         entrypoint="python",

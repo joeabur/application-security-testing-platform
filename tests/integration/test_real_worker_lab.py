@@ -276,7 +276,7 @@ def test_real_semgrep_finds_shell_true_and_real_trivy_passes_good_zip(
     # Raw artefacts are kept per run and the containers were cleaned up.
     for scanner, output_name in (("semgrep", "semgrep.json"), ("trivy", "trivy.json")):
         run_dir = settings.data_dir / "runs" / runs[scanner]["id"]
-        assert (run_dir / output_name).is_file()
+        assert (run_dir / "out" / output_name).is_file()
         assert (run_dir / "stdout.log").is_file()
         assert (run_dir / "stderr.log").is_file()
         leftover = _docker("inspect", f"appsec-scan-{runs[scanner]['id']}")
@@ -390,7 +390,7 @@ def test_real_zap_baseline_finds_juice_shop_alerts(
             assert finding["owasp"] == []
 
     run_dir = settings.data_dir / "runs" / run["id"]
-    assert (run_dir / "zap.json").is_file()
+    assert (run_dir / "out" / "zap.json").is_file()
     assert (run_dir / "stdout.log").is_file()
     assert (run_dir / "stderr.log").is_file()
     leftover = _docker("inspect", f"appsec-scan-{run['id']}")
@@ -443,7 +443,7 @@ def test_real_nuclei_finds_lab_fixture_template(
     assert finding["target"]["target_id"] == "lab-scope-fixture"
 
     run_dir = settings.data_dir / "runs" / run["id"]
-    assert (run_dir / "nuclei.jsonl").is_file()
+    assert (run_dir / "out" / "nuclei.jsonl").is_file()
     leftover = _docker("inspect", f"appsec-scan-{run['id']}")
     assert leftover.returncode != 0, "scanner container was not removed"
 
@@ -525,7 +525,7 @@ def test_real_bola_finds_crapi_cross_user_vehicle_location(
     assert "[REDACTED_EMAIL]" in finding["evidence"]["response_redacted"]
 
     run_dir = settings.data_dir / "runs" / run["id"]
-    assert (run_dir / "bola.json").is_file()
+    assert (run_dir / "out" / "bola.json").is_file()
     assert (run_dir / "bola-config.json").is_file()
     prepared_config = (run_dir / "bola-config.json").read_text(encoding="utf-8")
     for secret in ("test@example.com", "Test!123", "adam007@example.com", "adam007!123"):
@@ -575,8 +575,11 @@ def test_real_bola_without_credentials_is_not_assessed(
 
 def _assert_report_safe(html: Any, pdf: Any) -> None:
     expected_headers = {
-        "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'",
+        "content-security-policy": (
+            "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'"
+        ),
         "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
         "referrer-policy": "no-referrer",
         "cache-control": "no-store",
     }

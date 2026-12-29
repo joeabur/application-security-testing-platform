@@ -98,6 +98,23 @@ def test_only_loopback_ui_ports_are_published(lab: Lab) -> None:
 # ----------------------------------------------------------- direct access fails
 
 
+# A positive control proves the probe container can start and reach the
+# proxy, so a failed direct request is a network-isolation result and not a
+# broken probe (Docker daemon down, image pull failure, missing curl, ...).
+_PROBE_CONTROL = (
+    "-x",
+    PROXY_URL,
+    "-o",
+    "/dev/null",
+    "-w",
+    "%{http_code}",
+    "http://test-target:8000/ok",
+)
+# curl exit codes for a denied direct route: 6 DNS failure, 7 connect failure,
+# 28 timeout. Anything else (125/126/127 docker run failure) is NOT_ASSESSED.
+_DIRECT_ROUTE_CURL_CODES = {6, 7, 28}
+
+
 @pytest.mark.parametrize(
     "url",
     [
@@ -109,18 +126,58 @@ def test_only_loopback_ui_ports_are_published(lab: Lab) -> None:
     ],
 )
 def test_scanner_network_has_no_direct_route(lab: Lab, url: str) -> None:
+    control = lab.curl(*_PROBE_CONTROL, timeout=10)
+    if control.returncode != 0 or control.stdout.strip() != "200":
+        pytest.fail(
+            "NOT_ASSESSED: probe control failed, direct-route result is inconclusive: "
+            f"rc={control.returncode} stdout={control.stdout!r} stderr={control.stderr!r}"
+        )
+
     result = lab.curl(url, timeout=6)
-    assert result.returncode != 0, f"direct request unexpectedly succeeded: {result.stdout}"
+    assert result.returncode in _DIRECT_ROUTE_CURL_CODES, (
+        f"direct request probe did not fail at the network layer: rc={result.returncode} "
+        f"stdout={result.stdout!r} stderr={result.stderr!r}"
+    )
     assert "HTTP/1.1 200" not in result.stdout
     assert result.stdout.strip() == ""
 
 
 def test_scanner_network_cannot_resolve_lab_or_internet_names(lab: Lab) -> None:
-    result = lab.curl_sh(
-        "getent hosts juice-shop; getent hosts test-target; getent hosts example.com"
+    control = lab.curl(*_PROBE_CONTROL, timeout=10)
+    if control.returncode != 0 or control.stdout.strip() != "200":
+        pytest.fail(
+            "NOT_ASSESSED: probe control failed, DNS isolation result is inconclusive: "
+            f"rc={control.returncode} stdout={control.stdout!r} stderr={control.stderr!r}"
+        )
+
+    # The script prints NO_DIRECT_ROUTE only after proving getent exists and
+    # every name returned "not found" (getent exit code 2). A missing binary
+    # (127) or any other error exits non-zero as PROBE_ERROR instead of
+    # silently producing empty stdout that looks like a pass.
+    script = (
+        "command -v getent >/dev/null 2>&1 || { echo PROBE_ERROR_MISSING_GETENT; exit 90; }; "
+        "for name in juice-shop test-target example.com; do "
+        'out="$(getent hosts "$name" 2>&1)"; rc=$?; '
+        'if [ "$rc" -eq 0 ] || [ -n "$out" ]; then echo "RESOLVED $name"; exit 1; fi; '
+        'if [ "$rc" -ne 2 ]; then echo "PROBE_ERROR $name rc=$rc"; exit 2; fi; '
+        "done; echo NO_DIRECT_ROUTE"
     )
-    assert result.returncode != 0
-    assert result.stdout.strip() == "", result.stdout
+    result = lab.curl_sh(script)
+    assert result.returncode == 0, f"probe error: {result.stdout!r} {result.stderr!r}"
+    assert result.stdout.strip() == "NO_DIRECT_ROUTE", result.stdout
+
+
+def test_proxy_can_write_its_audit_directory(lab: Lab) -> None:
+    result = lab.docker(
+        "exec",
+        "appsec-egress-proxy",
+        "python",
+        "-c",
+        "import os, tempfile; f=tempfile.NamedTemporaryFile(dir='/var/log/appsec', delete=True); "
+        "f.write(b'probe'); f.flush(); f.close(); print(os.getuid())",
+    )
+    assert result.returncode == 0, f"proxy cannot write audit dir: {result.stderr}"
+    assert result.stdout.strip() != "0"
 
 
 # ------------------------------------------------------------ proxy allows/blocks
@@ -145,7 +202,9 @@ def test_proxy_allows_allowlisted_target_and_audits(lab: Lab) -> None:
     assert juice.stdout.strip() == "200"
 
     new = _new_audit(lab, before)
-    allowed = [e for e in new if e["decision"] == "allow"]
+    allowed = [e for e in new if e["decision"] == "allow" and e["reason"] == "ok"]
+    # Every allowed request was also recorded before forwarding started.
+    assert len([e for e in new if e["decision"] == "allow" and e["reason"] == "forwarding"]) == 3
     assert [(e["method"], e["host"], e["port"], e["path"]) for e in allowed] == [
         ("GET", "test-target", 8000, "/ok"),
         ("POST", "test-target", 8000, "/echo"),
@@ -214,12 +273,19 @@ def test_redirects_to_disallowed_destinations_are_blocked(
     assert result.stdout.strip() == "403"
 
     new = _new_audit(lab, before)
-    # First the allowed request that returned the redirect, then the blocked hop.
-    assert new[0]["decision"] == "allow"
-    assert new[0]["path"] == path
-    assert new[0]["status"] == 302
-    blocked = new[-1]
-    assert blocked["decision"] == "block"
+    # First the allowed request that returned the redirect (audited as
+    # forwarding before upstream and completed with status 302), then the
+    # blocked hop.
+    assert new[0]["decision"] == "allow" and new[0]["reason"] == "forwarding"
+    completed = [e for e in new if e["decision"] == "allow" and e["reason"] == "ok"]
+    assert len(completed) == 1
+    assert completed[0]["path"] == path
+    assert completed[0]["status"] == 302
+    # The completed-allow event for the first hop and the block for the second
+    # hop are written on separate connections and may interleave; assert both.
+    blocked_events = [e for e in new if e["decision"] == "block"]
+    assert len(blocked_events) == 1
+    blocked = blocked_events[0]
     assert blocked["reason"] == expected_reason
     assert blocked["status"] == 403
     assert blocked["host"] == expected_host
@@ -267,9 +333,11 @@ def test_rate_limit_returns_429_with_retry_after_and_is_audited(lab: Lab) -> Non
 
     new = _new_audit(lab, before)
     limited = [e for e in new if e["reason"] == "rate_limited"]
-    allowed = [e for e in new if e["decision"] == "allow"]
+    allowed = [e for e in new if e["decision"] == "allow" and e["reason"] == "ok"]
     assert len(limited) == codes.count("429")
     assert len(allowed) == codes.count("200")
+    forwarded = [e for e in new if e["decision"] == "allow" and e["reason"] == "forwarding"]
+    assert len(forwarded) == codes.count("200")
     assert all(e["decision"] == "block" and e["status"] == 429 for e in limited)
     assert all(e["target_id"] == "lab-scope-fixture" for e in limited)
 

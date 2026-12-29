@@ -9,8 +9,9 @@ in a tamper-evident audit log.
 
 Status: **M0–M4 complete** (scope enforcement, egress proxy, authenticated job
 API, worker, Semgrep + Trivy, ZAP baseline, Nuclei, BOLA, dedup, OWASP
-mapping, HTML/PDF reports and real full-lab evidence). Prompt 2E has not been
-started — see [docs/PLAN.md](docs/PLAN.md).
+mapping, HTML/PDF reports and real full-lab evidence). The read-only Review
+findings were remediated on 2026-12-29 (see
+[docs/PLAN.md](docs/PLAN.md) §15).
 
 The only targets in scope are deliberately vulnerable local lab applications
 (OWASP Juice Shop, OWASP crAPI, and an owned fixture target) on isolated Docker
@@ -491,9 +492,10 @@ curl -sS -H "Authorization: Bearer $TOKEN" \
 ```
 
 Response headers include
-`Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`,
-`X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` and
-`Cache-Control: no-store`. Every report request is audited (`report.requested`).
+`Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'`,
+`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`,
+`Referrer-Policy: no-referrer` and `Cache-Control: no-store`. Every report
+request is audited (`report.requested`).
 
 ## 6. Mocked vs real testing
 
@@ -510,7 +512,10 @@ Response headers include
 | Dedup/merge rules: same rule from two tools → one finding with two sources; different target/param → distinct; deterministic primary; unaliased rules never merged | `tests/unit/test_dedup.py` with `tests/fixtures/dedup/` passing and invalid fixtures | Mocked (fixtures, no containers) |
 | Rule alias policy validation | Unit tests on `policy/rule_aliases.yaml` + invalid fixtures (version, self-alias, duplicate priority, missing file) | Fixtures |
 | OWASP Top 10:2025 / API Top 10:2023 mapping, rule-before-CWE, unmapped stays unmapped, strict map validation | `tests/unit/test_owasp_map.py` with `tests/fixtures/owasp/` passing and invalid fixtures | Fixtures + real `policy/owasp_map.yaml` |
-| HTML escaping: hostile `<script>`, `<img onerror>`, `<iframe>`, `<svg onload>`, CSS `url()`, template syntax `{{7*7}}`, `javascript:` URLs | `tests/unit/test_reports.py` checks tag/attribute whitelist, no `|safe`, CSP meta; local canary HTTP server records zero requests | Mocked (canary server) |
+| HTML escaping: hostile `<script>`, `<img onerror>`, `<iframe>`, `<svg onload>`, CSS `url()`, template syntax `{{7*7}}`, `javascript:` URLs | `tests/unit/test_reports.py` checks tag/attribute whitelist, no `|safe`, CSP meta (`frame-ancestors 'none'`); local canary HTTP server records zero requests | Mocked (canary server) |
+| Scanner-controlled symlinks in the bind-mounted output directory | `tests/unit/test_execution.py` symlinked tool output/log/artifact-dir fixtures vs regular-output passing fixture; `tests/unit/test_docker_argv.py` asserts the mount is the `out/` subdirectory | Mocked runner (filesystem only) |
+| Proxy audit sink failure on allowed HTTP/CONNECT | `tests/unit/test_proxy.py` failing-sink fixture (503, no upstream connection) vs working sink; forwarding event recorded before upstream | Mocked connector (no network) |
+| Subprocess output bounded drain | `tests/unit/test_runner.py` writes 10 MiB to stdout and stderr with a small cap; completes without deadlock and keeps only the cap | Real subprocess |
 | PDF no-network / no-active-content | `tests/unit/test_reports.py` renders from same sanitised context; canary server zero hits; asserts no `/JavaScript`, `/JS`, `/URI`, `/OpenAction`, `/Annots`, `/Launch`, `/EmbeddedFile` | Pure-Python ReportLab (no browser) |
 | "Tests that did not run" section includes every `ERROR`/`NOT_ASSESSED` with reason/timestamp | `tests/unit/test_reports.py` + `tests/integration/test_api.py` | Fixtures + API |
 | Report service redaction, dedup/OWASP counts, audit summary | `tests/unit/test_reports.py` with seeded canary tokens; audit summary excludes `report.requested` | Mocked |
@@ -529,15 +534,15 @@ error/lack-of-permission results are `ERROR` or `NOT_ASSESSED`, never `PASS`.
 
 ## 7. Limitations (v1)
 
-- **In-memory API rate limits** (`ApiRateLimiter`): per-process only; not shared across worker/API instances. Residual risk, accepted and documented in `docs/THREAT_MODEL.md`.
+- **In-memory API rate limits** (`ApiRateLimiter`): per-process only; not shared across worker/API instances. Bucket maps are bounded LRU caches (4096 keys per map) so attacker-chosen token ids/client keys cannot grow memory without bound; invalid-token attempts are limited per client key only after token verification fails, so a wrong secret cannot consume a real token's bucket. Residual risk, accepted and documented in `docs/THREAT_MODEL.md`.
 - **Split audit chains**: proxy JSONL audit log is hash-chained separately from the `audit_events` DB table; they are not yet merged into one chain.
 - **HTTPS host-level only**: plain HTTP lab targets only. `CONNECT` tunnels expose host/port, not path or method (no TLS interception).
 - **Dedup aliases are curated and empty by default**: `policy/rule_aliases.yaml` sets source priority (`semgrep`, `trivy`, `zap`, `nuclei`, `bola`) but currently defines no cross-tool aliases, so the same issue reported by two tools under different rule IDs stays two findings (same-fingerprint rows from one rule are merged, source priority picks the deterministic primary). Adding an alias is a reviewed policy change; unknown tools/rules keep `<tool>:<rule_id>` and are never merged across tools.
 - **OWASP mapping covers reviewed rules/CWEs only**: `policy/owasp_map.yaml` maps the reviewed rule keys (Semgrep shell=True/eval, ZAP 10038/10098, BOLA object read) and a small CWE set to Top 10:2025 / API Top 10:2023. Anything else is rendered as **Unmapped** (35 of 70 Juice Shop findings and 5 of 8 crAPI findings in the sample run) — never guessed.
 - **PDF is a pure-Python ReportLab fallback, not a browser engine**: WeasyPrint's native pango/cairo libraries were not installed and no system package was added. The PDF is generated from the same sanitised report context/model as the HTML (not by parsing HTML in a browser), with escaped paragraph text, plain-text evidence blocks, no remote assets, no hyperlinks/annotations, no JavaScript/embedded files, and no network access (canary-tested). Layout is a single-column A4 document with built-in fonts only (Helvetica/Courier).
 - **Report contents are read-time derived**: `GET /jobs/{id}/findings` and reports dedup/map stored raw rows at read time; the database keeps raw scanner findings. `findings_count` on job detail is the deduplicated count. The report's scope audit summary excludes `report.requested` so downloading a report does not change the summary shown in that report.
-- **HTML report is a static document**: no JavaScript, remote fonts or images; inline CSS only, CSP meta plus response headers (`default-src 'none'; style-src 'unsafe-inline'`). References are rendered as links only when they match `^https?://\S+$`; everything else is shown as text.
-- **Shared host uid**: scanner containers run as `$(id -u):$(id -g)`; output dirs are created by the worker so the non-root container can write.
+- **HTML report is a static document**: no JavaScript, remote fonts or images; inline CSS only, CSP meta plus response headers (`default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'` and `X-Frame-Options: DENY`). References are rendered as links only when they match `^https?://\S+$`; everything else is shown as text.
+- **Shared host uid**: scanner containers run as `$(id -u):$(id -g)` and the worker refuses to build scanner argv when its uid or gid is 0. Only `data/runs/<run_id>/out/` is mounted read-write into the scanner; worker logs and BOLA config live in the parent directory outside that mount. Tool output is read with `O_NOFOLLOW` + regular-file/size checks and worker logs are written with `O_NOFOLLOW`, so a symlink planted by a compromised scanner is never followed.
 - **Trivy DB is unsigned / refresh cadence**: the offline DB bundle is fetched by the digest-pinned Trivy image; `metadata.json` records `NextUpdate` (2026-12-27T07:15Z for the captured DB).
 - **ZAP is baseline (passive) only**: `zap-baseline.py` (spider + passive checks) runs through the egress proxy; the optional ZAP active profile is **not implemented** — ZAP sends no attack requests in v1. Baseline starts from the allowlist-derived target URL and follows links the proxy permits.
 - **Nuclei runs only reviewed, bundled templates**: templates live in `rules/nuclei/`, are pinned by sha256 in `rules/nuclei/allowlist.yaml` (id/file/sha256/reviewed/reason), and only listed files are mounted read-only. Template updates and registry downloads are disabled; `-ni` disables Interactsh callbacks. No community template set is used.

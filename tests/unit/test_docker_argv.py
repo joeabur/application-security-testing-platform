@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 from typing import Literal
 
+import pytest
+
 from appsec_platform.core.config import Settings
 from appsec_platform.jobs.docker import (
     CPU_LIMIT,
@@ -53,6 +55,32 @@ def _mount_value(argv: list[str], container_path: str) -> str:
             if value.endswith(f":{container_path}:ro") or value.endswith(f":{container_path}:rw"):
                 return value
     raise AssertionError(f"no mount for {container_path}")
+
+
+@pytest.mark.parametrize(("uid", "gid"), [(0, 0), (0, 1000), (1000, 0)])
+def test_root_worker_uid_or_gid_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, uid: int, gid: int
+) -> None:
+    monkeypatch.setattr(os, "getuid", lambda: uid)
+    monkeypatch.setattr(os, "getgid", lambda: gid)
+    with pytest.raises(ValueError, match="non-root"):
+        docker_base_argv(
+            _settings(tmp_path),
+            image=_config("semgrep").image,
+            run_id=RUN_ID,
+            mounts=[],
+        )
+
+
+def test_non_root_worker_uid_is_passed_to_container(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(os, "getuid", lambda: 1234)
+    monkeypatch.setattr(os, "getgid", lambda: 5678)
+    argv = docker_base_argv(
+        _settings(tmp_path), image=_config("semgrep").image, run_id=RUN_ID, mounts=[]
+    )
+    assert _pair(argv, "--user") == ("--user", "1234:5678")
 
 
 def test_semgrep_command_is_hardened_and_uses_fixed_flags(tmp_path: Path) -> None:
@@ -218,7 +246,7 @@ def test_zap_baseline_command_is_passive_and_proxied(tmp_path: Path) -> None:
     assert _pair(argv, "--entrypoint") == ("--entrypoint", "zap-baseline.py")
     assert _pair(argv, "--tmpfs") == ("--tmpfs", ZAP_TMPFS_OPTIONS)
     assert "size=256m" in ZAP_TMPFS_OPTIONS
-    assert _mount_value(argv, "/zap/wrk") == f"{output.resolve()}:/zap/wrk:rw"
+    assert _mount_value(argv, "/zap/wrk") == f"{(output / 'out').resolve()}:/zap/wrk:rw"
     image_index = argv.index(config.image)
     assert argv[image_index + 1 :] == [
         "-t",
@@ -283,7 +311,7 @@ def test_nuclei_command_mounts_only_reviewed_templates(tmp_path: Path) -> None:
     assert _mount_value(argv, "/templates/lab-fixture-ok.yaml") == (
         f"{template_path}:/templates/lab-fixture-ok.yaml:ro"
     )
-    assert _mount_value(argv, "/out") == f"{output.resolve()}:/out:rw"
+    assert _mount_value(argv, "/out") == f"{(output / 'out').resolve()}:/out:rw"
     template_mounts = [
         argv[index + 1]
         for index, arg in enumerate(argv)
@@ -388,7 +416,7 @@ def test_bola_command_passes_credentials_by_env_name_only(tmp_path: Path) -> Non
     assert _pair(argv, "--entrypoint") == ("--entrypoint", "python")
     assert _mount_value(argv, "/in/bola.json") == f"{config_path.resolve()}:/in/bola.json:ro"
     assert _mount_value(argv, "/bola/bola_crapi.py") == (f"{script_path}:/bola/bola_crapi.py:ro")
-    assert _mount_value(argv, "/out") == f"{output.resolve()}:/out:rw"
+    assert _mount_value(argv, "/out") == f"{(output / 'out').resolve()}:/out:rw"
     for name in (
         "CRAPI_BOLA_OWNER_EMAIL",
         "CRAPI_BOLA_OWNER_PASSWORD",

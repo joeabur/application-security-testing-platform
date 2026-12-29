@@ -414,7 +414,7 @@ def test_html_report_includes_csp_meta_and_no_remote_assets() -> None:
     ]
     assert csp == ["Content-Security-Policy"]
     contents = [v for tag, k, v in parsed.attrs if tag == "meta" and k.lower() == "content"]
-    assert "default-src 'none'; style-src 'unsafe-inline'" in contents
+    assert "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'" in contents
     assert ("name", "referrer") in meta
     assert ("content", "no-referrer") in meta
     assert {"script", "iframe", "svg", "img", "link", "object", "embed"}.isdisjoint(parsed.tags)

@@ -180,29 +180,17 @@ def _merge_group(
     )
 
     evidence: dict[str, str] = {}
-    for evidence_key in ("request_redacted", "response_redacted"):
-        value = next(
-            (
-                str(f["evidence"][evidence_key])
-                for f in ordered_findings
-                if isinstance(f.get("evidence"), Mapping)
-                and isinstance(f["evidence"].get(evidence_key), str)
-                and f["evidence"][evidence_key]
-            ),
-            None,
-        )
-        if value is not None:
-            evidence[evidence_key] = cap_text(value)
-    notes: list[str] = []
-    for finding in ordered_findings:
-        raw_evidence = finding.get("evidence")
-        if not isinstance(raw_evidence, Mapping):
-            continue
-        note = raw_evidence.get("notes")
-        if isinstance(note, str) and note and note not in notes:
-            notes.append(note)
-    if notes:
-        evidence["notes"] = cap_text("\n---\n".join(notes))
+    for evidence_key in _EVIDENCE_ORDER:
+        values: list[str] = []
+        for finding in ordered_findings:
+            raw_evidence = finding.get("evidence")
+            if not isinstance(raw_evidence, Mapping):
+                continue
+            value = raw_evidence.get(evidence_key)
+            if isinstance(value, str) and value and value not in values:
+                values.append(value)
+        if values:
+            evidence[evidence_key] = cap_text("\n---\n".join(values))
 
     rule_keys = _rule_keys_for_lookup(ordered, aliases)
     owasp = owasp_map.lookup(rule_keys, cwes)

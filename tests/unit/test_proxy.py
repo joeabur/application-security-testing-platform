@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -210,7 +210,11 @@ async def test_allowed_request_is_forwarded_to_pinned_ip(harness: Harness) -> No
 
     assert harness.connector_calls == [("10.0.0.5", 8081)]
     assert harness.resolver.calls == ["target.test"]
-    allow_events = [e for e in harness.sink.events if e["decision"] == "allow"]
+    assert harness.sink.events[0]["decision"] == "allow"
+    assert harness.sink.events[0]["reason"] == "forwarding"
+    allow_events = [
+        e for e in harness.sink.events if e["decision"] == "allow" and e["reason"] == "ok"
+    ]
     assert len(allow_events) == 1
     assert allow_events[0]["target_id"] == "lab-target"
     assert allow_events[0]["resolved_ip"] == "10.0.0.5"
@@ -281,7 +285,8 @@ async def test_redirect_to_allowed_target_is_followed(harness: Harness) -> None:
         response = await client.get("http://target.test:8081/redirect-allowed")
     assert response.status_code == 200
     assert response.json()["path"] == "/ok"
-    assert [e["decision"] for e in harness.sink.events] == ["allow", "allow"]
+    assert [e["decision"] for e in harness.sink.events] == ["allow", "allow", "allow", "allow"]
+    assert [e["status"] for e in harness.sink.events] == [None, 302, None, 200]
 
 
 @pytest.mark.asyncio
@@ -430,6 +435,160 @@ async def test_upstream_failure_returns_502_and_is_audited() -> None:
     last = sink.events[-1]
     assert last["decision"] == "block"
     assert last["reason"] == "upstream_error"
+
+
+class FailingAuditSink:
+    def record(self, event: Mapping[str, Any]) -> None:
+        raise OSError("audit disk full")
+
+
+@pytest.mark.asyncio
+async def test_allowed_http_request_fails_closed_when_audit_sink_fails() -> None:
+    connector_calls: list[tuple[str, int]] = []
+
+    async def connector(ip: str, port: int) -> StreamPair:
+        connector_calls.append((ip, port))
+        raise AssertionError("upstream must not be contacted without an audit record")
+
+    proxy = EgressProxy(
+        standard_allowlist(),
+        FailingAuditSink(),
+        resolver=FakeResolver({"target.test": ["10.0.0.5"]}),
+        connector=connector,
+    )
+    port = await proxy.start("127.0.0.1", 0)
+    try:
+        response = await raw_request(port, OK_REQUEST)
+    finally:
+        await proxy.close()
+    assert response.startswith(b"HTTP/1.1 503 ")
+    assert b"audit_unavailable" in response
+    assert connector_calls == []
+
+
+@pytest.mark.asyncio
+async def test_connect_fails_closed_when_audit_sink_fails() -> None:
+    connector_calls: list[tuple[str, int]] = []
+
+    async def connector(ip: str, port: int) -> StreamPair:
+        connector_calls.append((ip, port))
+        raise AssertionError("upstream must not be contacted without an audit record")
+
+    proxy = EgressProxy(
+        standard_allowlist(),
+        FailingAuditSink(),
+        resolver=FakeResolver({"secure.test": ["10.0.0.6"]}),
+        connector=connector,
+    )
+    port = await proxy.start("127.0.0.1", 0)
+    try:
+        response = await raw_request(
+            port,
+            b"CONNECT secure.test:443 HTTP/1.1\r\nHost: secure.test:443\r\n\r\n",
+        )
+    finally:
+        await proxy.close()
+    assert response.startswith(b"HTTP/1.1 503 ")
+    assert b"audit_unavailable" in response
+    assert connector_calls == []
+
+
+@pytest.mark.asyncio
+async def test_non_ascii_and_malformed_inputs_are_denied_and_audited(
+    harness: Harness,
+) -> None:
+    cases: list[tuple[bytes, int, str]] = [
+        (
+            b"GET http://target.test:\xb2/ok HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n",
+            403,
+            "invalid_url",
+        ),
+        (
+            "GET http://target.test:8081/😀 HTTP/1.1\r\nHost: x\r\n\r\n".encode(),
+            403,
+            "invalid_url",
+        ),
+        (
+            b"CONNECT secure.test#evil:443 HTTP/1.1\r\nHost: x\r\n\r\n",
+            403,
+            "invalid_url",
+        ),
+        (
+            b"POST http://target.test:8081/echo HTTP/1.1\r\nTransfer-Encoding: chunked\r\n\r\n",
+            400,
+            "chunked_not_supported",
+        ),
+        (
+            b"GET http://target.test:8081/ok HTTP/1.1\r\nBad Header\r\n\r\n",
+            400,
+            "malformed_header",
+        ),
+        (
+            b"GET http://target.test:8081/ok HTTP/1.1\r\nContent-Length: \xb2\r\n\r\n",
+            400,
+            "malformed_header",
+        ),
+        (
+            b"NOT-A-REQUEST-LINE\r\n\r\n",
+            400,
+            "malformed_request_line",
+        ),
+    ]
+    for payload, status, reason in cases:
+        response = await raw_request(harness.proxy_port, payload)
+        head, _, body = response.partition(b"\r\n\r\n")
+        assert head.startswith(f"HTTP/1.1 {status} ".encode()), (payload, response)
+        assert last_reason(harness) == reason, payload
+        if "scope_denied" in body.decode("latin-1"):
+            assert json.loads(body)["reason"] == reason
+    assert harness.connector_calls == []
+
+
+def last_reason(harness: Harness) -> str | None:
+    event = harness.sink.events[-1]
+    assert event["decision"] == "block"
+    return str(event["reason"])
+
+
+@pytest.mark.asyncio
+async def test_oversized_header_and_body_are_denied_and_audited() -> None:
+    sink = MemoryAuditSink()
+    proxy = EgressProxy(
+        standard_allowlist(),
+        sink,
+        resolver=FakeResolver({"target.test": ["10.0.0.5"]}),
+        connector=None,
+        max_header_bytes=128,
+        max_body_bytes=4,
+    )
+    port = await proxy.start("127.0.0.1", 0)
+    try:
+        big_header = (
+            b"GET http://target.test:8081/ok HTTP/1.1\r\nX-Big: " + b"a" * 200 + b"\r\n\r\n"
+        )
+        response = await raw_request(port, big_header)
+        assert response.startswith(b"HTTP/1.1 400 ")
+        assert sink.events[-1]["reason"] == "headers_too_large"
+
+        big_body = b"POST http://target.test:8081/echo HTTP/1.1\r\nContent-Length: 5\r\n\r\nhello"
+        response = await raw_request(port, big_body)
+        assert response.startswith(b"HTTP/1.1 413 ")
+        assert sink.events[-1]["reason"] == "body_too_large"
+        assert sink.events[-1]["decision"] == "block"
+    finally:
+        await proxy.close()
+
+
+def test_proxy_cli_binds_loopback_by_default_and_allows_explicit_override() -> None:
+    from appsec_platform.proxy.__main__ import _build_parser
+
+    parser = _build_parser()
+    default = parser.parse_args(["--allowlist", "config/allowlist.yaml"])
+    assert default.host == "127.0.0.1"
+    explicit = parser.parse_args(
+        ["--allowlist", "config/allowlist.yaml", "--host", "0.0.0.0"]  # noqa: S104
+    )
+    assert explicit.host == "0.0.0.0"  # noqa: S104 - parser default test
 
 
 def test_token_bucket_unit() -> None:

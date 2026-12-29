@@ -49,6 +49,9 @@ def test_default_port_from_scheme() -> None:
         ("http://juice-shop:03000/", "port_not_allowed"),
         ("http://juice-shop:0/", "port_not_allowed"),
         ("http://juice-shop:70000/", "port_not_allowed"),
+        ("http://juice-shop:\u00b2/", "invalid_url"),
+        ("http://juice-shop:\u00b2\u00b2/", "invalid_url"),
+        ("http://juice-shop:8000/\U0001f600", "invalid_url"),
         ("http://juice-shop:3000/a/../admin", "path_traversal"),
         ("http://juice-shop:3000/%2e%2e/admin", "path_traversal"),
         ("http://juice-shop:3000/a%2fb", "encoded_separator_not_allowed"),
@@ -73,6 +76,23 @@ def test_connect_authority() -> None:
         canonicalize_connect_authority("juice-shop")
     with pytest.raises(ScopeViolation):
         canonicalize_connect_authority("127.0.0.1:443")
+
+
+@pytest.mark.parametrize(
+    "authority",
+    [
+        "juice-shop#evil:8443",
+        "juice-shop?x:8443",
+        "juice-shop/path:8443",
+        "user@juice-shop:8443",
+        "juice-shop:\u00b2",
+        ":443",
+        "",
+    ],
+)
+def test_malformed_connect_authority_is_rejected(authority: str) -> None:
+    with pytest.raises(ScopeViolation):
+        canonicalize_connect_authority(authority)
 
 
 def test_normalize_prefix() -> None:

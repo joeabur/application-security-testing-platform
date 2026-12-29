@@ -38,9 +38,15 @@ scripts/fetch_trivy_db.sh
 scripts/fetch_trivy_db.sh --apply
 ```
 
-`scripts/lab_up.sh` waits until `appsec-egress-proxy` and
-`appsec-scope-fixture` report `healthy`; if they do not, it exits non-zero and
-reports `NOT_ASSESSED` with a hint to read `docker logs`.
+`scripts/lab_up.sh` creates `data/proxy-audit` with mode `0750`, exports the
+host uid/gid as `APPSEC_LAB_UID`/`APPSEC_LAB_GID`, and starts
+`appsec-egress-proxy` as that non-root user (default `10001:10001` when compose
+is run without the script) so the bind-mounted audit directory is writable on
+a fresh Linux checkout. The proxy healthcheck verifies it can append in
+`/var/log/appsec`, not just that the port is open. The script then waits until
+`appsec-egress-proxy` and `appsec-scope-fixture` report `healthy`; if they do
+not, it exits non-zero and reports `NOT_ASSESSED` with a hint to read
+`docker logs`.
 
 ## Scope-bypass lab tests
 
@@ -99,10 +105,13 @@ uv run python -m appsec_platform.jobs.worker
 #    runs the digest-pinned Semgrep/Trivy containers on appsec-scan-net.
 ```
 
-The worker runs scanner containers with `--user "$(id -u):$(id -g)"`, so the
-Trivy cache files must be readable by that uid (`scripts/fetch_trivy_db.sh`
-sets `a+rX`). Run output is written under `data/runs/<run_id>/` and raw
-artefacts are kept there.
+The worker runs scanner containers with `--user "$(id -u):$(id -g)"` and
+refuses to start if its uid/gid is 0, so the Trivy cache files must be readable
+by that uid (`scripts/fetch_trivy_db.sh` sets `a+rX`). Run output is written
+under `data/runs/<run_id>/`: worker logs (`stdout.log`, `stderr.log`) and
+`bola-config.json` stay in that directory, while the only path mounted
+read-write into the scanner is `data/runs/<run_id>/out/`, where raw scanner
+artefacts are kept and read with no-follow regular-file checks.
 
 ## Dynamic scanners (ZAP, Nuclei, BOLA)
 
@@ -213,8 +222,9 @@ curl -sS -D report-pdf.headers \
 ```
 
 Both responses carry `Content-Security-Policy: default-src 'none';
-style-src 'unsafe-inline'`, `X-Content-Type-Options: nosniff`,
-`Referrer-Policy: no-referrer` and `Cache-Control: no-store`; the PDF is served
+style-src 'unsafe-inline'; frame-ancestors 'none'`, `X-Frame-Options: DENY`,
+`X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` and
+`Cache-Control: no-store`; the PDF is served
 as `application/pdf` with `Content-Disposition: attachment`. Reports are static
 self-contained documents: inline CSS only, no remote assets/scripts, no PDF
 links/JS/embedded files. Each successful or failed render is audited as
@@ -238,7 +248,7 @@ the API endpoints with a `reports:read` token.
 | Worker check/run says `NOT_ASSESSED` with `trivy_db_missing` | Trivy cache is absent; run `scripts/fetch_trivy_db.sh --apply` |
 | Scanner container exits with permission errors writing `/out` | Check `data/runs` ownership; containers write as the host uid, so the directory must be owned/writable by that uid (the worker creates it) |
 | Lab tests skip with `NOT_ASSESSED: ...` | Docker or a required lab container is missing; start with `scripts/lab_up.sh`; a skip is not a pass |
-| `appsec-egress-proxy` unhealthy | `docker logs appsec-egress-proxy`; the proxy fails closed if its audit log path is unwritable |
+| `appsec-egress-proxy` unhealthy | `docker logs appsec-egress-proxy`; the proxy fails closed if its audit log path is unwritable (allowed requests return `503 audit_unavailable`). Check `data/proxy-audit` ownership/mode against the proxy container uid (`docker exec appsec-egress-proxy id`) and restart with `scripts/lab_up.sh` |
 | UI not reachable on `127.0.0.1:3000` | The `socat` forwarder is on `appsec-edge-net`; check `docker ps` for `appsec-ui-juice-shop` |
 | Trivy DB refresh failed during `--apply` | The script leaves the existing cache in place and prints the last log lines; rerun or override `TRIVY_DB_REPOSITORY` |
 | ZAP or Nuclei check is `NOT_ASSESSED` with `proxy_unavailable` | The egress proxy was unreachable from the scanner container or the proxy chain/URL is wrong; check `appsec-egress-proxy` is running on `appsec-scan-net` and `APPSEC_PROXY_URL` |
@@ -246,7 +256,7 @@ the API endpoints with a `reports:read` token.
 | BOLA run is `ERROR` with `bola_exit_code_1` / timeout | crAPI is not fully healthy or the proxy refused the request; check `docker ps` for the crAPI containers and `docker logs appsec-egress-proxy` |
 | Nuclei check is `ERROR` with `nuclei_allowlist_invalid` | `rules/nuclei/allowlist.yaml` and the template files no longer match (sha256/id/protocol); only reviewed `http` templates listed there are allowed |
 | Dynamic check is `ERROR` with `redaction_config_invalid` | `config/redaction.yaml` is missing or invalid; the scanner is not run unredacted |
-| ZAP check is `ERROR` with `zap_exit_code_mismatch` | ZAP reported WARN/FAIL alerts (or missing output) with a contradictory exit code; inspect `data/runs/<run_id>/stdout.log` and `stderr.log` |
+| ZAP check is `ERROR` with `zap_exit_code_mismatch` | ZAP reported WARN/FAIL alerts (or missing output) with a contradictory exit code; inspect `data/runs/<run_id>/stdout.log` and `stderr.log` (scanner artefacts and any symlink-rejected output are under `data/runs/<run_id>/out/`) |
 | crAPI web UI/API not reachable on `127.0.0.1:8888` | Start crAPI with `scripts/lab_up.sh --with-crapi`; check `docker ps` for `appsec-ui-crapi-web` and the crAPI containers |
 | Report endpoint returns `403 insufficient_scope` | The token lacks `reports:read`; create/use a token with that scope |
 | Report endpoint returns `422` | `format` must be `html` or `pdf` |
